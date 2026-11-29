@@ -1,0 +1,8 @@
+{
+  // Static site served by Cloudflare Workers. Everything in ./public is the site.
+  "name": "globalclock",
+  "compatibility_date": "2026-11-19",
+  "assets": {
+    "directory": "./public"
+  }
+}
