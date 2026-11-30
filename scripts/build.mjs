@@ -223,7 +223,7 @@ function home() {
 <div class="container hero__grid">
 <div class="hero__text">
 <h1 id="h1">The clock is running in every city.</h1>
-<p class="lead">Live, sourced clocks for the carbon budget and 21 American cities.</p>
+<p class="lead">Live, sourced clocks for the carbon budget and ${cities.length} American cities.</p>
 <div class="actions"><a class="btn btn--primary" href="#map" data-focus-find>Find your city</a><a class="btn" href="/about#how">How the clocks work</a></div>
 </div>
 <figure class="sheet" aria-labelledby="clock-title">
@@ -286,7 +286,7 @@ ${pins}
 
 <section class="section" id="cities" aria-labelledby="ix-h">
 <div class="container">
-<div class="headsplit"><h2 id="ix-h">All 21 clocks.</h2><p class="lead">Soonest first. Each one runs live on its own page.</p></div>
+<div class="headsplit"><h2 id="ix-h">All ${cities.length} clocks.</h2><p class="lead">Soonest first. Each one runs live on its own page.</p></div>
 <div class="ixgrid sheet">
 <table class="clocks"><caption>Counting down</caption><thead><tr><th scope="col">City</th><th scope="col" class="num">Time left</th></tr></thead><tbody>
 ${downs.map(row).join('\n')}
@@ -341,8 +341,8 @@ ${pickCards}
 </div>
 </section>`;
   return page({
-    route: '/', title: 'Global Warming Clock: live climate clocks for 21 US cities',
-    desc: 'Live, cited countdowns for the 1.5°C carbon budget and 21 American cities, from New York’s rising harbor to Phoenix’s heat.',
+    route: '/', title: `Global Warming Clock: live climate clocks for ${cities.length} US cities`,
+    desc: `Live, cited countdowns for the 1.5°C carbon budget and ${cities.length} American cities, from New York’s rising harbor to Phoenix’s heat.`,
     body, current: '', og: 'home',
     scripts: [
       '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="__SRI_THREE__" crossorigin="anonymous" defer></script>',
@@ -400,7 +400,18 @@ function related(c) {
 function cityPage(c) {
   const k = c.clock;
   const share = `https://www.linkedin.com/sharing/share-offsite/?url=__ORIGIN_ENC__%2Fcity%2F${c.slug}`;
-  const facts = c.facts.map((f) => `<div><div class="rows__key">${f.n ? `<p class="fact__n">${esc(f.n)}</p>` : ''}<p class="fact__k">${esc(f.k)}</p></div><div class="rows__body"><p>${esc(f.t)}${sup(f.src)}</p></div></div>`).join('\n');
+  const fact = (f) => `<div><div class="rows__key">${f.n ? `<p class="fact__n">${esc(f.n)}</p>` : ''}<p class="fact__k">${esc(f.k)}</p></div><div class="rows__body"><p>${esc(f.t)}${sup(f.src)}</p></div></div>`;
+  // facts can be split into headed groups (New York: Sandy and Ida, then what comes next)
+  let from = 0;
+  const groups = (c.groups || [{ head: 'What the record shows.', count: c.facts.length }]).map((g) => ({ head: g.head, facts: c.facts.slice(from, from += g.count) }));
+  const factSections = groups.map((g, gi) => `<section class="${gi ? 'section' : 'section--s'}" aria-labelledby="facts-h${gi || ''}">
+<div class="container">
+<div class="headsplit"><h2 id="facts-h${gi || ''}">${esc(g.head)}</h2></div>
+<div class="rows facts">
+${g.facts.map(fact).join('\n')}
+</div>
+</div>
+</section>`).join('\n');
   const srcs = c.sources.map((s, i) => `<li id="src-${i + 1}"><a href="${esc(s.u)}" rel="noopener">${esc(s.t)}</a></li>`).join('\n');
   const body = `<section class="hero" aria-labelledby="h1">
 <div class="container hero__grid">
@@ -420,18 +431,11 @@ ${k.mode === 'rate' ? '<p class="panel__next">Next one in <span class="num" id="
 </div>
 </section>
 
-<section class="section--s" aria-labelledby="facts-h">
-<div class="container">
-<div class="headsplit"><h2 id="facts-h">What the record shows.</h2></div>
-<div class="rows facts">
-${facts}
-</div>
-</div>
-</section>
+${factSections}
 ${bars(c)}
 <section class="section" aria-labelledby="more-h">
 <div class="container">
-<div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/#cities">See all 21 clocks</a></p></div>
+<div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/#cities">See all ${cities.length} clocks</a></p></div>
 <table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">What it counts</th><th scope="col" class="num">Clock</th></tr></thead><tbody>
 ${related(c)}
 </tbody></table>

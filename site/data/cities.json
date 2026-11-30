@@ -9,9 +9,9 @@
    40.7128
   ],
   "risk": "sea",
-  "riskLabel": "Sea level",
-  "h1": "New York’s harbor is rising.",
-  "lede": "City scientists expect 14 to 19 more inches by the 2050s.",
+  "riskLabel": "Floods",
+  "h1": "New York floods from sea and sky.",
+  "lede": "Sandy’s surge and Ida’s rain killed at least 57 New Yorkers.",
   "clock": {
    "mode": "countdown",
    "at": "2050-01-01T00:00:00-05:00",
@@ -21,16 +21,37 @@
   },
   "facts": [
    {
+    "n": "13.88 ft",
+    "k": "Sandy, 2012",
+    "t": "Water at the Battery on 29 October 2012, the highest on record. 44 New Yorkers died.",
+    "src": [
+     7,
+     5
+    ]
+   },
+   {
+    "n": "$19B",
+    "k": "Sandy’s cost",
+    "t": "Damage and lost economic activity in the city. 94,000 businesses flooded or lost power.",
+    "src": [
+     5,
+     6
+    ]
+   },
+   {
+    "n": "3.15 in",
+    "k": "Ida, 2021",
+    "t": "Rain in one hour in Central Park, a record. At least 13 died, most in basement apartments.",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
     "k": "Measured",
     "t": "Sea level here has risen over a foot since 1900, about twice the global rate.",
     "src": 1,
     "n": "1 ft+"
-   },
-   {
-    "k": "Recent",
-    "t": "Ida’s rain in one hour in Central Park on 1 September 2021, a record. At least 13 died.",
-    "src": 2,
-    "n": "3.15 in"
    },
    {
     "k": "Projected",
@@ -82,6 +103,28 @@
    {
     "t": "NYC: East Side Coastal Resiliency project background",
     "u": "https://www.nyc.gov/site/escr/about/project-background.page"
+   },
+   {
+    "t": "NYC Office of Climate and Environmental Justice: Sandy and its impacts",
+    "u": "https://www.nyc.gov/site/orr/challenges/sandy-impacts.page"
+   },
+   {
+    "t": "NYC Special Initiative for Rebuilding and Resiliency: what happened during Sandy",
+    "u": "https://www.nyc.gov/site/sirr/about/what-happened-during-sandy-and-why.page"
+   },
+   {
+    "t": "Climate Central: Sandy sets the Battery’s water-level record (30 October 2012)",
+    "u": "https://climatecentral.org/news/hurricane-sandy-paralyzes-new-york-new-jersey-15188"
+   }
+  ],
+  "groups": [
+   {
+    "head": "Two floods, nine years apart.",
+    "count": 3
+   },
+   {
+    "head": "Higher water ahead.",
+    "count": 3
    }
   ]
  },
@@ -1479,6 +1522,803 @@
    {
     "t": "AFP via The Jakarta Post: Alaska heat wave shatters city’s record",
     "u": "https://www.thejakartapost.com/life/2019/07/06/alaska-heat-wave-shatters-citys-record-disrupts-jobs-and-lives.html"
+   }
+  ]
+ },
+ {
+  "slug": "san-antonio",
+  "name": "San Antonio",
+  "short": "San Antonio",
+  "state": "TX",
+  "lonlat": [
+   -98.4936,
+   29.4241
+  ],
+  "risk": "rain",
+  "riskLabel": "Flash floods",
+  "h1": "San Antonio sits in Flash Flood Alley.",
+  "lede": "On 12 June 2025, a flash flood killed 13 people.",
+  "clock": {
+   "mode": "since",
+   "at": "2025-06-12T04:15:00-05:00",
+   "label": "since the Beitel Creek flood",
+   "means": "Over seven inches of rain fell in three hours on the city’s Northeast Side.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "13",
+    "k": "Deaths",
+    "t": "The deadliest single-day flood in San Antonio’s history. Eleven died along Beitel Creek.",
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "n": "1 ft",
+    "k": "Every 10 minutes",
+    "t": "How fast the creek rose, by the San Antonio River Authority’s review.",
+    "src": 0
+   },
+   {
+    "n": "74 days",
+    "k": "Heat too",
+    "t": "At or above 100°F in 2023, shattering the old record of 59 from 2009.",
+    "src": 2
+   }
+  ],
+  "sources": [
+   {
+    "t": "San Antonio Report: June 12 was the deadliest single-day flood in city history",
+    "u": "https://sanantonioreport.org/?p=5414597"
+   },
+   {
+    "t": "Texas Public Radio: all 13 people killed in the June flash flood identified",
+    "u": "https://www.tpr.org/environment/2025-06-30/all-13-people-killed-in-early-june-flash-flood-in-san-antonio-identified"
+   },
+   {
+    "t": "San Antonio Express-News: 100-degree days are happening more often (2023)",
+    "u": "https://s3.documentcloud.org/documents/24852003/austin-temps.pdf"
+   }
+  ]
+ },
+ {
+  "slug": "austin",
+  "name": "Austin",
+  "short": "Austin",
+  "state": "TX",
+  "lonlat": [
+   -97.7431,
+   30.2672
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat",
+  "h1": "Austin broke a heat record from 1923.",
+  "lede": "In 2023 it reached 100°F on 45 straight days.",
+  "clock": {
+   "mode": "since",
+   "at": "2023-07-08T15:00:00-05:00",
+   "label": "since the record run of 100°F days began",
+   "means": "Camp Mabry hit 100°F or more every day from 8 July to 21 August 2023.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "45 days",
+    "k": "Record streak",
+    "t": "In a row at or above 100°F, the longest since Camp Mabry records began in 1898.",
+    "src": 0
+   },
+   {
+    "n": "11 days",
+    "k": "At 105°F",
+    "t": "In a row, twice in 2023. The record before that had stood since 1923.",
+    "src": 0
+   },
+   {
+    "n": "2023",
+    "k": "Hottest year",
+    "t": "The warmest year on record at Camp Mabry, a tenth of a degree above 2017.",
+    "src": 2
+   }
+  ],
+  "chart": {
+   "title": "Days at or above 100°F in Austin’s five hottest years",
+   "unit": "days",
+   "rows": [
+    {
+     "label": "1925",
+     "v": 69
+    },
+    {
+     "label": "2009",
+     "v": 68
+    },
+    {
+     "label": "2011",
+     "v": 90
+    },
+    {
+     "label": "2022",
+     "v": 68
+    },
+    {
+     "label": "2023",
+     "v": 80
+    }
+   ],
+   "src": 1
+  },
+  "sources": [
+   {
+    "t": "Austin American-Statesman: Austin’s hottest and coldest temperatures ever recorded",
+    "u": "https://www.yahoo.com/news/weather-extremes-austin-hottest-coldest-163537441.html"
+   },
+   {
+    "t": "National Weather Service Austin/San Antonio: Camp Mabry temperature rankings",
+    "u": "https://www.weather.gov/media/ewx/climate/ATTtemprankings.pdf"
+   },
+   {
+    "t": "KVUE: 2023 was Austin’s hottest year on record",
+    "u": "https://www.kvue.com/article/weather/texas-drought/austin-hottest-year-on-record-2023/269-8d400ec2-3836-4478-8d3f-68edb0734488"
+   }
+  ]
+ },
+ {
+  "slug": "el-paso",
+  "name": "El Paso",
+  "short": "El Paso",
+  "state": "TX",
+  "lonlat": [
+   -106.485,
+   31.7619
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat",
+  "h1": "El Paso’s summers keep breaking records.",
+  "lede": "In 2023 it reached 100°F on 44 days in a row.",
+  "clock": {
+   "mode": "since",
+   "at": "2023-06-16T15:00:00-06:00",
+   "label": "since the record 44-day run of 100°F began",
+   "means": "From 16 June to 29 July 2023. The old record was 23 days, in 1994.",
+   "src": [
+    0,
+    1
+   ]
+  },
+  "facts": [
+   {
+    "n": "70 days",
+    "k": "Record year",
+    "t": "At or above 100°F in 2023, the most since records began in 1887.",
+    "src": 0
+   },
+   {
+    "n": "26 days",
+    "k": "New normal",
+    "t": "The yearly average from 1991 to 2020. Since 1887 the average is 16.",
+    "src": 0
+   },
+   {
+    "n": "111°F",
+    "k": "July 2023",
+    "t": "Reached on 19 July, in a month almost 3°F hotter than any in 137 years of records.",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "t": "National Weather Service El Paso: triple-digit temperatures in El Paso",
+    "u": "https://weather.gov/epz/elpaso_100_degree_page"
+   },
+   {
+    "t": "National Weather Service El Paso: July 2023 climate digest",
+    "u": "https://www.weather.gov/media/epz/climat/2023JULPDFDigest.pdf"
+   },
+   {
+    "t": "El Paso Matters: El Paso’s record summer heat (September 2023)",
+    "u": "https://elpasomatters.org/2023/09/01/el-paso-record-summer-heat/"
+   }
+  ]
+ },
+ {
+  "slug": "oklahoma-city",
+  "name": "Oklahoma City",
+  "short": "Oklahoma City",
+  "state": "OK",
+  "lonlat": [
+   -97.5164,
+   35.4676
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat",
+  "h1": "Oklahoma had America’s hottest summer on record.",
+  "lede": "Oklahoma City saw 63 days of 100°F in 2011.",
+  "clock": {
+   "mode": "since",
+   "at": "2012-08-03T16:00:00-05:00",
+   "label": "since Oklahoma City’s 113°F",
+   "means": "Its all-time high, matched on 3 August 2012, the summer after the record one.",
+   "src": 1
+  },
+  "facts": [
+   {
+    "n": "63 days",
+    "k": "2011",
+    "t": "At or above 100°F, the city’s record, beating 50 days in 1980.",
+    "src": [
+     0,
+     4
+    ]
+   },
+   {
+    "n": "87.5°F",
+    "k": "Hottest summer",
+    "t": "Oklahoma City’s June to August average in 2011, 1.6°F above the old record.",
+    "src": 2
+   },
+   {
+    "n": "86.9°F",
+    "k": "Statewide",
+    "t": "Oklahoma’s 2011 summer average, the hottest summer of any state since records began in 1895.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "National Weather Service Norman: 2011 weather summary",
+    "u": "https://weather.gov/oun/events-2011summary"
+   },
+   {
+    "t": "National Weather Service Norman: Oklahoma City heat wave records",
+    "u": "https://www.weather.gov/oun/climate-okc-heatwave"
+   },
+   {
+    "t": "Oklahoma Climatological Survey: record August caps the hottest Oklahoma summer",
+    "u": "https://climate.ok.gov/index.php/site/page/news/record_august_puts_exclamation_point_on_hottest_oklahoma_summer"
+   },
+   {
+    "t": "Oklahoma Mesonet: 2011, a year of extremes",
+    "u": "https://m.mesonet.org/news/a-year-of-extremes"
+   },
+   {
+    "t": "News On 6: Wild Weather 2011",
+    "u": "https://newson6.com/story/5e35af0b83eff40362bebbc7/wild-weather-2011:-part-2"
+   }
+  ]
+ },
+ {
+  "slug": "tulsa",
+  "name": "Tulsa",
+  "short": "Tulsa",
+  "state": "OK",
+  "lonlat": [
+   -95.9928,
+   36.154
+  ],
+  "risk": "rain",
+  "riskLabel": "River floods",
+  "h1": "Tulsa’s old levees faced a record test.",
+  "lede": "In May 2019, Keystone Dam released 275,000 cubic feet a second.",
+  "clock": {
+   "mode": "since",
+   "at": "2019-05-29T12:00:00-05:00",
+   "label": "since the Arkansas River crested in Tulsa",
+   "means": "23.51 feet on 29 May 2019, its second-highest level since 1894.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "275,000",
+    "k": "Cubic feet a second",
+    "t": "Keystone Dam’s peak release in May 2019, the most since the 1986 flood.",
+    "src": 1
+   },
+   {
+    "n": "1940s",
+    "k": "The levees",
+    "t": "When Tulsa’s levees were built. State and federal officials watched them through the flood.",
+    "src": 2
+   },
+   {
+    "k": "Why it matters",
+    "t": "Heavy rains and floods are becoming more frequent as the climate warms, testing old levees.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "KJRH: five years after the May 2019 flooding",
+    "u": "https://www.kjrh.com/news/local-news/five-years-later-may-2019-flooding"
+   },
+   {
+    "t": "US Army Corps of Engineers: helping Tulsa during the May 2019 flood",
+    "u": "https://www.army.mil/article/228924/corps_provides_technical_consultation_to_tulsa_tulsa_county_officials_during_may_flood"
+   },
+   {
+    "t": "NASA Earth Observatory: flooding along the Arkansas River (May 2019)",
+    "u": "https://earthobservatory.nasa.gov/images/145108/floods-in-the-arkansas-river-watershed"
+   },
+   {
+    "t": "Axios: historic flooding swamps Oklahoma and Arkansas (May 2019)",
+    "u": "https://www.axios.com/historic-flooding-swamps-oklahoma-relentless-storms-5d14f33d-fc44-4f6f-8b47-b7959bde59e6.html"
+   }
+  ]
+ },
+ {
+  "slug": "san-diego",
+  "name": "San Diego",
+  "short": "San Diego",
+  "state": "CA",
+  "lonlat": [
+   -117.1611,
+   32.7157
+  ],
+  "risk": "rain",
+  "riskLabel": "Flash floods",
+  "h1": "San Diego’s wettest January day ever.",
+  "lede": "On 22 January 2024, 2.73 inches fell at the airport.",
+  "clock": {
+   "mode": "since",
+   "at": "2024-01-22T12:00:00-08:00",
+   "label": "since the 22 January flood",
+   "means": "The city’s fourth-wettest day since at least 1850, and its wettest January day.",
+   "src": [
+    0,
+    1
+   ]
+  },
+  "facts": [
+   {
+    "n": "2.73 in",
+    "k": "In one day",
+    "t": "More than San Diego usually gets in all of January, much of it in a few hours.",
+    "src": 1
+   },
+   {
+    "n": "Hundreds",
+    "k": "Rescued",
+    "t": "From flooded homes in Mountain View and Southcrest, the city reported.",
+    "src": 2
+   },
+   {
+    "n": "100 homes",
+    "k": "Unlivable",
+    "t": "As many as 100 in Southcrest and Mountain View after the flood.",
+    "src": 0
+   }
+  ],
+  "sources": [
+   {
+    "t": "Voice of San Diego: as the water recedes, the damage remains (24 January 2024)",
+    "u": "https://voiceofsandiego.org/2024/01/24/morning-report-as-water-recedes-damage-remains/"
+   },
+   {
+    "t": "Associated Press via KMPH: San Diegans cry and hug outside flood-damaged homes",
+    "u": "https://kmph.com/news/local/san-diegans-cry-hug-outside-damaged-homes-after-stunning-flash-floods-in-normally-balmy"
+   },
+   {
+    "t": "City of San Diego: record rain causes widespread flooding",
+    "u": "https://sandiego.gov/insidesd/record-amount-rain-causes-widespread-flooding-city-san-diego"
+   }
+  ]
+ },
+ {
+  "slug": "san-jose",
+  "name": "San Jose",
+  "short": "San Jose",
+  "state": "CA",
+  "lonlat": [
+   -121.8863,
+   37.3382
+  ],
+  "risk": "rain",
+  "riskLabel": "Floods",
+  "h1": "Coyote Creek drove 14,000 from home.",
+  "lede": "San Jose’s worst flood in a century came in February 2017.",
+  "clock": {
+   "mode": "since",
+   "at": "2017-02-21T15:00:00-08:00",
+   "label": "since Coyote Creek flooded San Jose",
+   "means": "The creek crested at 13.6 feet in South San Jose, nearly 4 feet above flood stage.",
+   "src": 2
+  },
+  "facts": [
+   {
+    "n": "14,000",
+    "k": "Evacuated",
+    "t": "Residents ordered out, with 22,000 more urged to leave.",
+    "src": 0
+   },
+   {
+    "n": "$73M",
+    "k": "Damage",
+    "t": "The cost of the flood in San Jose, as tallied a year later.",
+    "src": 1
+   },
+   {
+    "n": "100 years",
+    "k": "Worst in",
+    "t": "The Associated Press called it the city’s worst flooding in a century.",
+    "src": 2
+   }
+  ],
+  "sources": [
+   {
+    "t": "NPR: floods in San Jose push 14,000 people out of their homes",
+    "u": "https://www.npr.org/sections/thetwo-way/2017/02/22/516700121/floods-in-san-jose-push-14-000-people-out-of-their-homes"
+   },
+   {
+    "t": "ABC7 News: South Bay agencies after $73 million in flood damage",
+    "u": "https://abc7news.com/san-jose-coyote-creek-flooding-flood-preparation/3119935/"
+   },
+   {
+    "t": "The Press Democrat (AP): worst flooding in 100 years hits San Jose",
+    "u": "https://www.pressdemocrat.com/article/news/worst-flooding-in-100-years-hits-san-jose-forcing-14000-to-evacuate/"
+   }
+  ]
+ },
+ {
+  "slug": "fresno",
+  "name": "Fresno",
+  "short": "Fresno",
+  "state": "CA",
+  "lonlat": [
+   -119.7871,
+   36.7378
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat and air",
+  "h1": "Fresno set a record for 100°F days.",
+  "lede": "In 2021 Fresno hit 100°F on 69 days, its most ever.",
+  "clock": {
+   "mode": "since",
+   "at": "2021-07-11T16:00:00-07:00",
+   "label": "since Fresno came within a degree of its all-time high",
+   "means": "114°F on 11 July 2021. The record, 115°F, dates from 1905.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "69 days",
+    "k": "Record year",
+    "t": "At or above 100°F in 2021, the most in Fresno’s records.",
+    "src": 1
+   },
+   {
+    "n": "26 days",
+    "k": "July 2024",
+    "t": "Of 100°F heat in one month, against a July average of 14.",
+    "src": 2
+   },
+   {
+    "n": "3rd",
+    "k": "Dirtiest air",
+    "t": "Fresno’s rank for year-round soot in the US. Bakersfield ranks worst.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "National Weather Service Hanford: July 2021 weather summary",
+    "u": "https://weather.gov/media/hnx/JULY%202021%20WEATHER%20SUMMARY.pdf"
+   },
+   {
+    "t": "National Weather Service Hanford: September 2021 weather summary",
+    "u": "https://www.weather.gov/media/hnx/SEPTEMBER%202021%20WEATHER%20SUMMARY.pdf"
+   },
+   {
+    "t": "National Weather Service Hanford: July 2024 weather summary",
+    "u": "https://www.weather.gov/media/hnx/JULY%202024%20WEATHER%20SUMMARY.pdf"
+   },
+   {
+    "t": "American Lung Association State of the Air 2025, via Nexstar: most polluted cities",
+    "u": "https://www.yahoo.com/news/us-cities-most-polluted-air-150812785.html"
+   }
+  ]
+ },
+ {
+  "slug": "sacramento",
+  "name": "Sacramento",
+  "short": "Sacramento",
+  "state": "CA",
+  "lonlat": [
+   -121.4944,
+   38.5816
+  ],
+  "risk": "rain",
+  "riskLabel": "River floods",
+  "h1": "Sacramento rivals New Orleans for flood risk.",
+  "lede": "Two major rivers meet here, held back by aging levees.",
+  "clock": {
+   "mode": "since",
+   "at": "2022-12-31T12:00:00-08:00",
+   "label": "since the New Year’s Eve levee breaks",
+   "means": "Cosumnes River levees failed near Wilton, south of the city. Three people died.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "2 rivers",
+    "k": "Why",
+    "t": "Sacramento sits where two major rivers meet. The Corps says its risk rivals New Orleans’.",
+    "src": [
+     3,
+     1
+    ]
+   },
+   {
+    "n": "500,000+",
+    "k": "Protected",
+    "t": "People behind the levees the Army Corps is modernizing in greater Sacramento.",
+    "src": 2
+   },
+   {
+    "n": "$4.5B",
+    "k": "Being done",
+    "t": "In repairs underway across the region’s levee system, the Corps says.",
+    "src": 4
+   }
+  ],
+  "sources": [
+   {
+    "t": "Governing (TNS): California reimburses Cosumnes River levee repairs",
+    "u": "https://governing.com/infrastructure/california-pays-390k-for-sacramento-levee-repair-reimbursement"
+   },
+   {
+    "t": "US Army Corps of Engineers: flood control partnerships for a safer Sacramento (2022)",
+    "u": "https://dvidshub.net/news/419213/flood-control-partnerships-safer-sacramento"
+   },
+   {
+    "t": "US Army Corps of Engineers: systemwide improvements to prepare Sacramento (2024)",
+    "u": "https://www.army.mil/article/282274/breaking_the_pattern_systemwide_improvements_aim_to_prepare_sacramento_for_future_storm_events"
+   },
+   {
+    "t": "Central Valley Flood Protection Board: American River levee upgrades",
+    "u": "https://cvfpb.ca.gov/?p=15018"
+   },
+   {
+    "t": "CapRadio: Sacramento’s aging levee system and $4.5 billion in repairs",
+    "u": "https://www.capradio.org/144537"
+   }
+  ]
+ },
+ {
+  "slug": "portland",
+  "name": "Portland",
+  "short": "Portland",
+  "state": "OR",
+  "lonlat": [
+   -122.6765,
+   45.5152
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat",
+  "h1": "Portland hit 116°F in June 2021.",
+  "lede": "Nine degrees above its old record, during the heat dome.",
+  "clock": {
+   "mode": "since",
+   "at": "2021-06-28T16:00:00-07:00",
+   "label": "since Portland’s all-time high of 116°F",
+   "means": "Three days in a row broke the record: 108°F, 112°F, then 116°F.",
+   "src": 1
+  },
+  "facts": [
+   {
+    "n": "72",
+    "k": "Deaths",
+    "t": "Heat deaths in Multnomah County in 2021, 69 from the heat dome. A typical year has none.",
+    "src": 0
+   },
+   {
+    "n": "491",
+    "k": "911 calls",
+    "t": "Medical calls in Multnomah County on 28 June, an all-time high.",
+    "src": 2
+   },
+   {
+    "n": "75°F",
+    "k": "That night",
+    "t": "The low after the 116°F day. Many deaths came in or near urban heat islands.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "Multnomah County: 2021 heat killed 72 people",
+    "u": "https://multco.us/news/2021-heat-killed-72-people-multnomah-county-most-were-older-lived-alone-had-no-ac"
+   },
+   {
+    "t": "Oregon Encyclopedia: the 2021 Pacific Northwest heat dome",
+    "u": "https://oregonencyclopedia.org/articles/heat-dome-2021"
+   },
+   {
+    "t": "OPB: at least 63 Oregon deaths blamed on the heat wave (30 June 2021)",
+    "u": "https://www.opb.org/article/2021/06/30/oregon-heat-wave-deaths/"
+   },
+   {
+    "t": "OPB: five years since deadly heat gripped Oregon (June 2026)",
+    "u": "https://www.opb.org/article/2026/06/29/oregon-heat-dome-fifth-anniversary/"
+   }
+  ]
+ },
+ {
+  "slug": "tucson",
+  "name": "Tucson",
+  "short": "Tucson",
+  "state": "AZ",
+  "lonlat": [
+   -110.9747,
+   32.2226
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat",
+  "h1": "Tucson’s 100°F season keeps getting longer.",
+  "lede": "In 2024 Tucson reached 100°F on 112 days, a record.",
+  "clock": {
+   "mode": "since",
+   "at": "2024-10-13T15:00:00-07:00",
+   "label": "since 2024’s last 100°F day",
+   "means": "101°F on 13 October 2024, 19 days past the usual end of the season.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "112 days",
+    "k": "Record year",
+    "t": "At or above 100°F in 2024, beating 108 days in 2020.",
+    "src": 0
+   },
+   {
+    "n": "18 days",
+    "k": "At 110°F",
+    "t": "In 2023, the most in a year since records began in 1895. The old high was 10.",
+    "src": 1
+   },
+   {
+    "n": "108°F",
+    "k": "Late September",
+    "t": "On 27 September 2024, in Tucson’s hottest September since records began in 1894.",
+    "src": 2
+   }
+  ],
+  "sources": [
+   {
+    "t": "Arizona State Climate Office: October 2024 climate summary",
+    "u": "https://globalfutures.asu.edu/azclimate/wp-content/uploads/sites/35/2024/12/October2024.pdf"
+   },
+   {
+    "t": "National Weather Service Tucson: 110°F days in Tucson, 1895 to 2026",
+    "u": "https://www.weather.gov/twc/Tucson110syearly"
+   },
+   {
+    "t": "AZPM: Tucson is reaching record-setting temperatures (October 2024)",
+    "u": "https://azpm.org/s/99592-tucson-is-reaching-record-setting-temperatures-this-season"
+   }
+  ]
+ },
+ {
+  "slug": "albuquerque",
+  "name": "Albuquerque",
+  "short": "Albuquerque",
+  "state": "NM",
+  "lonlat": [
+   -106.6504,
+   35.0844
+  ],
+  "risk": "water",
+  "riskLabel": "Drought",
+  "h1": "The Rio Grande ran dry in Albuquerque.",
+  "lede": "In July 2022, for the first time in 40 years.",
+  "clock": {
+   "mode": "since",
+   "at": "2022-07-22T12:00:00-06:00",
+   "label": "since the river first ran dry in the city in 40 years",
+   "means": "A 5-mile stretch went dry in late July 2022. The last time was 1983.",
+   "src": [
+    0,
+    1
+   ]
+  },
+  "facts": [
+   {
+    "n": "45 days",
+    "k": "Summer 2025",
+    "t": "Dry in Albuquerque for about 45 days, across six separate events.",
+    "src": 2
+   },
+   {
+    "n": "1,200 years",
+    "k": "Worst drought in",
+    "t": "The Southwest’s megadrought. In 2022, 40% of the Rio Grande watershed was in exceptional drought.",
+    "src": 3
+   },
+   {
+    "n": "4%",
+    "k": "Elephant Butte",
+    "t": "New Mexico’s largest reservoir in July 2022, its lowest since the 1970s.",
+    "src": 0
+   }
+  ],
+  "sources": [
+   {
+    "t": "NASA Earth Observatory: the Rio Grande runs dry, then wet (2022)",
+    "u": "https://earthobservatory.nasa.gov/images/150244/rio-grande-runs-dry-then-wet"
+   },
+   {
+    "t": "Smithsonian: Rio Grande runs dry in Albuquerque",
+    "u": "https://www.smithsonianmag.com/smart-news/rio-grande-runs-dry-in-albuquerque-180980484/"
+   },
+   {
+    "t": "Inside Climate News: the Rio Grande’s more frequent dry-outs (December 2025)",
+    "u": "https://insideclimatenews.org/news/02122025/rio-grande-running-dry-animals-ecosystems/"
+   },
+   {
+    "t": "NASA Science: the Rio Grande and the Southwest megadrought",
+    "u": "https://science.nasa.gov/earth/earth-observatory/rio-grande-runs-dry-then-wet-150244/"
+   }
+  ]
+ },
+ {
+  "slug": "colorado-springs",
+  "name": "Colorado Springs",
+  "short": "Colorado Springs",
+  "state": "CO",
+  "lonlat": [
+   -104.8214,
+   38.8339
+  ],
+  "risk": "fire",
+  "riskLabel": "Wildfire",
+  "h1": "Colorado Springs lost homes two years running.",
+  "lede": "Waldo Canyon in 2012, then Black Forest in 2013.",
+  "clock": {
+   "mode": "since",
+   "at": "2013-06-11T13:00:00-06:00",
+   "label": "since the Black Forest Fire began",
+   "means": "It destroyed 486 homes in nine days, a third of the houses in Black Forest.",
+   "src": 1
+  },
+  "facts": [
+   {
+    "n": "346",
+    "k": "Waldo Canyon, 2012",
+    "t": "Homes destroyed, every one in the Mountain Shadows neighborhood. Two people died.",
+    "src": [
+     0,
+     2
+    ]
+   },
+   {
+    "n": "15",
+    "k": "Before 2000",
+    "t": "The average homes lost in Colorado’s six most destructive fires before 2000.",
+    "src": 0
+   },
+   {
+    "n": "32,000",
+    "k": "Evacuated",
+    "t": "Homes evacuated at one point during the Waldo Canyon Fire.",
+    "src": 2
+   }
+  ],
+  "sources": [
+   {
+    "t": "NASA Earth Observatory: building in Colorado’s fire zone, part 1",
+    "u": "https://earthobservatory.nasa.gov/images/82321/building-in-colorados-fire-zone-part-1"
+   },
+   {
+    "t": "NASA Earth Observatory: building in Colorado’s fire zone, part 2",
+    "u": "https://earthobservatory.nasa.gov/images/82325/building-in-colorados-fire-zone-part-2"
+   },
+   {
+    "t": "CBS Colorado: notable wildfires in Colorado history",
+    "u": "https://www.cbsnews.com/amp/colorado/news/notable-wildfires-in-colorado-history/"
    }
   ]
  }

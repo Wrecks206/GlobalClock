@@ -1,4 +1,4 @@
-/* The bar's city search: a combobox over the 21 cities. Without script the form
+/* The bar's city search: a combobox over every city. Without script the form
    posts to /search, which redirects to the best match. "/" focuses it. */
 (() => {
   const input = document.getElementById('find');
