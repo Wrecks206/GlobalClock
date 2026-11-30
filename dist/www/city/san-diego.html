@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/hanken-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=2e2204fb50">
+<link rel="stylesheet" href="/css/site.css?v=15ccf3b952">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
 <kbd class="find__key" aria-hidden="true">/</kbd>
 <ul class="find__list" id="find-list" role="listbox" aria-label="Matching cities" hidden></ul>
 </form>
-<nav class="bar__nav" aria-label="Sections"><a href="/#cities" aria-current="page">Cities</a><a href="/learn">Learn</a><a href="/news">News</a><a href="/give">Give</a><a href="/about">About</a></nav>
+<nav class="bar__nav" aria-label="Sections"><a href="/cities" aria-current="page">Cities</a><a href="/learn">Learn</a><a href="/news">News</a><a href="/give">Give</a><a href="/about">About</a></nav>
 </div>
 </header>
 <main id="main">
@@ -66,7 +66,7 @@
 
 <section class="section" aria-labelledby="more-h">
 <div class="container">
-<div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/#cities">See all 48 clocks</a></p></div>
+<div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/cities">See all 48 clocks</a></p></div>
 <table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">What it counts</th><th scope="col" class="num">Clock</th></tr></thead><tbody>
 <tr><th scope="row"><a href="/city/houston">Houston</a></th><td>Extreme rain</td><td class="num"><span data-clock data-mode="since" data-at="2017-08-25T22:00:00-05:00" data-compact><span class="u">since 2017</span></span></td></tr>
 <tr><th scope="row"><a href="/city/philadelphia">Philadelphia</a></th><td>River flooding</td><td class="num"><span data-clock data-mode="since" data-at="2021-09-02T00:00:00-04:00" data-compact><span class="u">since 2021</span></span></td></tr>
@@ -94,14 +94,13 @@
 <p class="foot__date">New York, <time datetime="2026-11-30">30 November 2026</time></p>
 </div>
 <ul class="foot__links">
-<li><a href="/#map">Map</a></li><li><a href="/#cities">Every clock</a></li><li><a href="/learn">Learn</a></li><li><a href="/news">News</a></li><li><a href="/give">Give</a></li><li><a href="/about">About</a></li>
+<li><a href="/#map">Map</a></li><li><a href="/cities">Every clock</a></li><li><a href="/learn">Learn</a></li><li><a href="/news">News</a></li><li><a href="/give">Give</a></li><li><a href="/about">About</a></li>
 </ul>
 <p class="foot__legal">News summaries drafted by AI. Figures checked 30 November 2026.</p>
 </div>
 </footer>
-<script type="application/json" id="cities-index">[{"slug":"new-york","name":"New York City","short":"New York","state":"NY","risk":"Floods","alt":"nyc manhattan brooklyn queens bronx staten"},{"slug":"new-orleans","name":"New Orleans","short":"New Orleans","state":"LA","risk":"Land loss","alt":"nola"},{"slug":"miami","name":"Miami","short":"Miami","state":"FL","risk":"Sea level","alt":""},{"slug":"houston","name":"Houston","short":"Houston","state":"TX","risk":"Extreme rain","alt":""},{"slug":"phoenix","name":"Phoenix","short":"Phoenix","state":"AZ","risk":"Heat","alt":""},{"slug":"los-angeles","name":"Los Angeles","short":"Los Angeles","state":"CA","risk":"Wildfire","alt":"la"},{"slug":"seattle","name":"Seattle","short":"Seattle","state":"WA","risk":"Heat","alt":""},{"slug":"chicago","name":"Chicago","short":"Chicago","state":"IL","risk":"Heat","alt":""},{"slug":"boston","name":"Boston","short":"Boston","state":"MA","risk":"Sea level","alt":""},{"slug":"denver","name":"Denver","short":"Denver","state":"CO","risk":"Fire and water","alt":"boulder colorado"},{"slug":"las-vegas","name":"Las Vegas","short":"Las Vegas","state":"NV","risk":"Heat and water","alt":""},{"slug":"san-francisco","name":"San Francisco","short":"San Francisco","state":"CA","risk":"Sea level","alt":""},{"slug":"washington-dc","name":"Washington, DC","short":"Washington","state":"DC","risk":"Tidal flooding","alt":"dc district columbia"},{"slug":"charleston","name":"Charleston","short":"Charleston","state":"SC","risk":"Tidal flooding","alt":""},{"slug":"norfolk","name":"Norfolk","short":"Norfolk","state":"VA","risk":"Sea level","alt":""},{"slug":"tampa-bay","name":"Tampa Bay","short":"Tampa Bay","state":"FL","risk":"Storm surge","alt":"tampa st petersburg clearwater"},{"slug":"dallas","name":"Dallas","short":"Dallas","state":"TX","risk":"Heat","alt":""},{"slug":"atlanta","name":"Atlanta","short":"Atlanta","state":"GA","risk":"Heat","alt":""},{"slug":"philadelphia","name":"Philadelphia","short":"Philadelphia","state":"PA","risk":"River flooding","alt":""},{"slug":"honolulu","name":"Honolulu","short":"Honolulu","state":"HI","risk":"Sea level","alt":"hawaii oahu maui lahaina"},{"slug":"anchorage","name":"Anchorage","short":"Anchorage","state":"AK","risk":"Heat","alt":""},{"slug":"san-antonio","name":"San Antonio","short":"San Antonio","state":"TX","risk":"Flash floods","alt":""},{"slug":"austin","name":"Austin","short":"Austin","state":"TX","risk":"Heat","alt":""},{"slug":"el-paso","name":"El Paso","short":"El Paso","state":"TX","risk":"Heat","alt":""},{"slug":"oklahoma-city","name":"Oklahoma City","short":"Oklahoma City","state":"OK","risk":"Heat","alt":""},{"slug":"tulsa","name":"Tulsa","short":"Tulsa","state":"OK","risk":"River floods","alt":""},{"slug":"san-diego","name":"San Diego","short":"San Diego","state":"CA","risk":"Flash floods","alt":""},{"slug":"san-jose","name":"San Jose","short":"San Jose","state":"CA","risk":"Floods","alt":""},{"slug":"fresno","name":"Fresno","short":"Fresno","state":"CA","risk":"Heat and air","alt":""},{"slug":"sacramento","name":"Sacramento","short":"Sacramento","state":"CA","risk":"River floods","alt":""},{"slug":"portland","name":"Portland","short":"Portland","state":"OR","risk":"Heat","alt":""},{"slug":"tucson","name":"Tucson","short":"Tucson","state":"AZ","risk":"Heat","alt":""},{"slug":"albuquerque","name":"Albuquerque","short":"Albuquerque","state":"NM","risk":"Drought","alt":""},{"slug":"colorado-springs","name":"Colorado Springs","short":"Colorado Springs","state":"CO","risk":"Wildfire","alt":""},{"slug":"detroit","name":"Detroit","short":"Detroit","state":"MI","risk":"Floods","alt":""},{"slug":"columbus","name":"Columbus","short":"Columbus","state":"OH","risk":"Drought and heat","alt":""},{"slug":"indianapolis","name":"Indianapolis","short":"Indianapolis","state":"IN","risk":"Heat","alt":""},{"slug":"milwaukee","name":"Milwaukee","short":"Milwaukee","state":"WI","risk":"Floods","alt":""},{"slug":"minneapolis","name":"Minneapolis","short":"Minneapolis","state":"MN","risk":"Warming winters","alt":""},{"slug":"omaha","name":"Omaha","short":"Omaha","state":"NE","risk":"River floods","alt":""},{"slug":"nashville","name":"Nashville","short":"Nashville","state":"TN","risk":"Floods","alt":""},{"slug":"memphis","name":"Memphis","short":"Memphis","state":"TN","risk":"Low river","alt":""},{"slug":"louisville","name":"Louisville","short":"Louisville","state":"KY","risk":"Heat island","alt":""},{"slug":"kansas-city","name":"Kansas City","short":"Kansas City","state":"MO","risk":"Heat","alt":""},{"slug":"jacksonville","name":"Jacksonville","short":"Jacksonville","state":"FL","risk":"Storm surge","alt":""},{"slug":"baltimore","name":"Baltimore","short":"Baltimore","state":"MD","risk":"Sea level","alt":""},{"slug":"charlotte","name":"Charlotte","short":"Charlotte","state":"NC","risk":"Heat","alt":""},{"slug":"raleigh","name":"Raleigh","short":"Raleigh","state":"NC","risk":"Heat","alt":""}]</script>
 <script src="/js/clock.js?v=6bc44f9831" defer></script>
-<script src="/js/find.js?v=3ce65ee637" defer></script>
+<script src="/js/find.js?v=5a388ede30" defer></script>
 <script src="/js/reveal.js?v=3bd3843b3c" defer></script>
 </body>
 </html>

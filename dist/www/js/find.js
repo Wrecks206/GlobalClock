@@ -3,12 +3,16 @@
 (() => {
   const input = document.getElementById('find');
   const list = document.getElementById('find-list');
-  const data = document.getElementById('cities-index');
-  if (!input || !list || !data) return;
-  const cities = JSON.parse(data.textContent);
-  let shown = [], active = -1;
-  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-  cities.forEach((c) => { c._k = norm(c.name + ' ' + c.short + ' ' + c.state + ' ' + (c.alt || '')); });
+  if (!input || !list) return;
+  let cities = [], shown = [], active = -1, loading = null;
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  // the index (every city and the other names people use for it) loads the first time the box is used
+  function load() {
+    if (!loading) loading = fetch('/data/cities-index.json').then((r) => r.json()).then((d) => {
+      cities = d; cities.forEach((c) => { c._k = norm(c.name + ' ' + c.short + ' ' + c.state + ' ' + (c.alt || '')); });
+    }).catch(() => { loading = null; });
+    return loading;
+  }
 
   function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; }
   function render() {
@@ -38,7 +42,8 @@
     else input.removeAttribute('aria-activedescendant');
   }
   function go(c) { window.location.href = '/city/' + c.slug; }
-  input.addEventListener('input', render);
+  input.addEventListener('focus', load);
+  input.addEventListener('input', () => { if (cities.length) render(); else load().then(render); });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' && shown.length) { e.preventDefault(); if (list.hidden) render(); else setActive((active + 1) % shown.length); }
     else if (e.key === 'ArrowUp' && shown.length) { e.preventDefault(); setActive((active - 1 + shown.length) % shown.length); }

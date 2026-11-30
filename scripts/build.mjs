@@ -30,6 +30,7 @@ const hash = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slic
 const srcList = (s) => (Array.isArray(s) ? s : [s]);
 const sup = (s) => srcList(s).map((n) => `<a class="sup" href="#src-${n + 1}" aria-label="Source ${n + 1}">${n + 1}</a>`).join('<span class="sup sup--sep" aria-hidden="true">,</span>');
 const bySlug = Object.fromEntries(cities.map((c) => [c.slug, c]));
+const GROUPS = [['water', 'Rising seas and surge'], ['rain', 'Floods from rain and rivers'], ['heat', 'Heat'], ['fire', 'Fire and drought']];
 const group = (r) => ({ sea: 'water', surge: 'water', land: 'water', rain: 'rain', heat: 'heat', fire: 'fire', water: 'fire' }[r] || r);
 
 // ---------- assets: copy site/ (minus data sources we transform) into dist/www ----------
@@ -66,7 +67,17 @@ for (const f of ['css/site.css', 'js/clock.js', 'js/find.js', 'js/map.js', 'js/n
 const asset = (f) => `/${f}?v=${V[f]}`;
 
 // ---------- chrome ----------
-const citiesIndex = JSON.stringify(cities.map((c) => ({ slug: c.slug, name: c.name, short: c.short, state: c.state, risk: c.riskLabel, alt: c.slug === 'washington-dc' ? 'dc district columbia' : c.slug === 'new-york' ? 'nyc manhattan brooklyn queens bronx staten' : c.slug === 'new-orleans' ? 'nola' : c.slug === 'tampa-bay' ? 'tampa st petersburg clearwater' : c.slug === 'los-angeles' ? 'la' : c.slug === 'honolulu' ? 'hawaii oahu maui lahaina' : c.slug === 'denver' ? 'boulder colorado' : '' }))).replace(/</g, '\\u003c');
+// Other names people search by. The bar's search (find.js) and the worker's /search both read
+// /data/cities-index.json, so a new alias needs only a rebuild.
+const ALIAS = {
+  'new-york': 'nyc manhattan brooklyn queens bronx staten island', 'new-orleans': 'nola', 'washington-dc': 'dc district columbia',
+  'tampa-bay': 'tampa st petersburg clearwater', 'los-angeles': 'la long beach', honolulu: 'hawaii oahu maui lahaina', denver: 'boulder colorado',
+  dallas: 'fort worth arlington dfw', phoenix: 'mesa scottsdale tempe', 'san-francisco': 'sf oakland bay area', norfolk: 'virginia beach hampton roads',
+  fresno: 'bakersfield central valley', raleigh: 'durham triangle', minneapolis: 'st paul twin cities msp', 'kansas-city': 'kc kcmo',
+  'oklahoma-city': 'okc', albuquerque: 'abq', jacksonville: 'jax', milwaukee: 'mke', portland: 'pdx oregon', 'san-antonio': 'satx', austin: 'atx',
+  'las-vegas': 'vegas', philadelphia: 'philly', seattle: 'tacoma', anchorage: 'alaska', houston: 'harris county', detroit: 'dearborn', 'san-jose': 'silicon valley',
+};
+const citiesIndex = JSON.stringify(cities.map((c) => ({ slug: c.slug, name: c.name, short: c.short, state: c.state, risk: c.riskLabel, alt: ALIAS[c.slug] || '' })));
 
 function bar(current) {
   const link = (href, label, key) => `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
@@ -79,7 +90,7 @@ function bar(current) {
 <kbd class="find__key" aria-hidden="true">/</kbd>
 <ul class="find__list" id="find-list" role="listbox" aria-label="Matching cities" hidden></ul>
 </form>
-<nav class="bar__nav" aria-label="Sections">${link('/#cities', 'Cities', 'cities')}${link('/learn', 'Learn', 'learn')}${link('/news', 'News', 'news')}${link('/give', 'Give', 'give')}${link('/about', 'About', 'about')}</nav>
+<nav class="bar__nav" aria-label="Sections">${link('/cities', 'Cities', 'cities')}${link('/learn', 'Learn', 'learn')}${link('/news', 'News', 'news')}${link('/give', 'Give', 'give')}${link('/about', 'About', 'about')}</nav>
 </div>
 </header>`;
 }
@@ -93,7 +104,7 @@ function foot() {
 <p class="foot__date">New York, <time datetime="${BUILD_DATE}">${fmtDate(BUILD_DATE)}</time></p>
 </div>
 <ul class="foot__links">
-<li><a href="/#map">Map</a></li><li><a href="/#cities">Every clock</a></li><li><a href="/learn">Learn</a></li><li><a href="/news">News</a></li><li><a href="/give">Give</a></li><li><a href="/about">About</a></li>
+<li><a href="/#map">Map</a></li><li><a href="/cities">Every clock</a></li><li><a href="/learn">Learn</a></li><li><a href="/news">News</a></li><li><a href="/give">Give</a></li><li><a href="/about">About</a></li>
 </ul>
 <p class="foot__legal">News summaries drafted by AI. Figures checked ${fmtDate(BUILD_DATE)}.</p>
 </div>
@@ -130,7 +141,6 @@ ${bar(current)}
 ${body}
 </main>
 ${foot()}
-<script type="application/json" id="cities-index">${citiesIndex}</script>
 <script src="${asset('js/clock.js')}" defer></script>
 <script src="${asset('js/find.js')}" defer></script>
 ${scripts.join('\n')}
@@ -168,11 +178,11 @@ function home() {
   }).join('\n');
   const ny = bySlug['new-york'], no = bySlug['new-orleans'];
 
-  // index: countdowns soonest first, then the counters
-  const downs = cities.filter((c) => c.clock.mode === 'countdown').sort((a, z) => Date.parse(a.clock.at) - Date.parse(z.clock.at));
-  const ups = cities.filter((c) => c.clock.mode === 'since').sort((a, z) => Date.parse(z.clock.at) - Date.parse(a.clock.at));
-  const rates = cities.filter((c) => c.clock.mode === 'rate');
-  const row = (c, i) => `<tr${i === 0 ? ' class="is-lead"' : ''}><th scope="row"><a href="/city/${c.slug}">${esc(c.short)}</a></th><td class="num"><span ${clockAttrs(c, ' data-compact')}>${clockFallback(c)}</span></td></tr>`;
+  // index: four threat groups, a few cities each; /cities lists every clock live
+  const index = GROUPS.map(([g, title]) => {
+    const list = cities.filter((c) => group(c.risk) === g).sort((a, z) => a.short.localeCompare(z.short));
+    return `<article class="sheet ixcard"><p class="ixcard__n">${list.length}</p><h3 class="ixcard__h"><a href="/cities#${g}">${title}</a></h3></article>`;
+  }).join('\n');
 
   // the budget chart, drawn at build time from the two published estimates (a wide and a narrow cut)
   const now = Date.parse(BUILD_DATE + 'T12:00:00Z');
@@ -286,14 +296,9 @@ ${pins}
 
 <section class="section" id="cities" aria-labelledby="ix-h">
 <div class="container">
-<div class="headsplit"><h2 id="ix-h">All ${cities.length} clocks.</h2><p class="lead">Soonest first. Each one runs live on its own page.</p></div>
-<div class="ixgrid sheet">
-<table class="clocks"><caption>Counting down</caption><thead><tr><th scope="col">City</th><th scope="col" class="num">Time left</th></tr></thead><tbody>
-${downs.map(row).join('\n')}
-</tbody></table>
-<table class="clocks"><caption>Counting up</caption><thead><tr><th scope="col">City</th><th scope="col" class="num">So far</th></tr></thead><tbody>
-${[...rates, ...ups].map((c) => row(c, 1)).join('\n')}
-</tbody></table>
+<div class="headsplit"><h2 id="ix-h">All ${cities.length} clocks.</h2><p class="lead">Every one runs live. <a href="/cities">See them all ticking</a></p></div>
+<div class="cards4">
+${index}
 </div>
 </div>
 </section>
@@ -435,7 +440,7 @@ ${factSections}
 ${bars(c)}
 <section class="section" aria-labelledby="more-h">
 <div class="container">
-<div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/#cities">See all ${cities.length} clocks</a></p></div>
+<div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/cities">See all ${cities.length} clocks</a></p></div>
 <table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">What it counts</th><th scope="col" class="num">Clock</th></tr></thead><tbody>
 ${related(c)}
 </tbody></table>
@@ -451,6 +456,30 @@ ${srcs}
 </div>
 </section>`;
   return page({ route: '/city/' + c.slug, title: `${c.name}: ${c.h1.replace(/\.$/, '')} | Global Warming Clock`, desc: `${c.lede} A live, cited climate clock for ${c.name}.`, body, current: 'cities', og: c.slug, scripts: [`<script src="${asset('js/reveal.js')}" defer></script>`] });
+}
+
+// ---------- every clock ----------
+function citiesPage() {
+  const sections = GROUPS.map(([g, title], gi) => {
+    const list = cities.filter((c) => group(c.risk) === g).sort((a, z) => a.short.localeCompare(z.short));
+    const rows = list.map((c) => `<tr><th scope="row"><a href="/city/${c.slug}">${esc(c.name)}</a><span class="clocks__st">${c.state}</span></th><td>${esc(c.riskLabel)}</td><td class="num"><span ${clockAttrs(c, ' data-compact')}>${clockFallback(c)}</span></td></tr>`).join('\n');
+    return `<section class="${gi ? 'section' : 'section--s'}" id="${g}" aria-labelledby="g-${g}">
+<div class="container">
+<div class="headsplit"><h2 id="g-${g}">${title}.</h2><p class="lead">${list.length} cities.</p></div>
+<table class="clocks clocks--wide clocks--all"><thead><tr><th scope="col">City</th><th scope="col">What it counts</th><th scope="col" class="ta-r">Clock</th></tr></thead><tbody>
+${rows}
+</tbody></table>
+</div>
+</section>`;
+  }).join('\n');
+  const body = `<section class="hero hero--short" aria-labelledby="h1">
+<div class="container headsplit headsplit--hero">
+<h1 id="h1">Every clock, live.</h1>
+<div class="headsplit__aside"><p class="lead">${cities.length} cities, sorted by what each one faces.</p><div class="actions">${pauseBtn}</div></div>
+</div>
+</section>
+${sections}`;
+  return page({ route: '/cities', title: `Every clock: ${cities.length} US cities, live | Global Warming Clock`, desc: `Live climate clocks for ${cities.length} American cities, grouped by rising seas, floods, heat, fire and drought.`, body, current: 'cities', og: 'cities' });
 }
 
 // ---------- learn ----------
@@ -717,6 +746,7 @@ function notFound() {
 const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
 write('index.html', home());
 for (const c of cities) write(`city/${c.slug}.html`, cityPage(c));
+write('cities.html', citiesPage());
 write('learn.html', learn());
 write('news.html', newsPage());
 write('give.html', give());
@@ -730,6 +760,7 @@ const home_ = path.join(OUT, 'index.html');
 fs.writeFileSync(home_, fs.readFileSync(home_, 'utf8').replace('__SRI_THREE__', sri('three/build/three.min.js')).replace('__SRI_ORBIT__', sri('three/examples/js/controls/OrbitControls.js')));
 
 // ---------- bundle ----------
+write('data/cities-index.json', citiesIndex);
 for (const d of decks) { write(`quizlet/${d.id}.tsv`, tsv(d)); fs.writeFileSync(path.join(ROOT, 'quizlet', `${d.id}.tsv`), tsv(d)); }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.tsv': 'text/tab-separated-values; charset=utf-8' };
 const files = {};

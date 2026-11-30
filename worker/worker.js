@@ -4,7 +4,7 @@
 // /__sync?key=… does the same on demand. /api/news serves the weekly summaries from KV.
 const REPO = 'Wrecks206/GlobalClock';
 const raw = (ref, file) => `https://raw.githubusercontent.com/${REPO}/${ref}/dist/${file}`;
-const PAGES = { '/': '/index.html', '/learn': '/learn.html', '/news': '/news.html', '/give': '/give.html', '/about': '/about.html' };
+const PAGES = { '/': '/index.html', '/cities': '/cities.html', '/learn': '/learn.html', '/news': '/news.html', '/give': '/give.html', '/about': '/about.html' };
 const CSP = [
   "default-src 'self'",
   "script-src 'self' https://cdn.jsdelivr.net",
@@ -117,18 +117,17 @@ export default {
     if (path === '/search') {
       const q = norm(url.searchParams.get('q') || '');
       let list = [];
-      try { list = JSON.parse(site.files['/data/cities.json'].body); } catch (e) { /* no data */ }
-      const alias = { nola: 'new-orleans', nyc: 'new-york', manhattan: 'new-york', brooklyn: 'new-york', la: 'los-angeles', dc: 'washington-dc', tampa: 'tampa-bay', 'st petersburg': 'tampa-bay', vegas: 'las-vegas', philly: 'philadelphia', sf: 'san-francisco', boulder: 'denver', maui: 'honolulu', lahaina: 'honolulu', hawaii: 'honolulu' };
-      const hit = q && ((alias[q] && list.find((c) => c.slug === alias[q])) || list.find((c) => norm(c.name) === q || norm(c.short) === q) || list.find((c) => norm(c.name + ' ' + c.state).includes(q)));
-      return Response.redirect(origin + (hit ? '/city/' + hit.slug : '/#cities'), 302);
+      try { list = JSON.parse((site.files['/data/cities-index.json'] || site.files['/data/cities.json']).body); } catch (e) { /* no data */ }
+      const words = (c) => norm(c.name + ' ' + c.short + ' ' + c.state + ' ' + (c.alt || ''));
+      const hit = q && (list.find((c) => norm(c.name) === q || norm(c.short) === q) || list.find((c) => (' ' + norm(c.alt || '') + ' ').includes(' ' + q + ' ')) || list.find((c) => words(c).includes(q)));
+      return Response.redirect(origin + (hit ? '/city/' + hit.slug : '/cities'), 302);
     }
 
     // canonical URLs: no .html, no trailing slash
     if (path !== '/' && path.endsWith('/')) return Response.redirect(origin + path.replace(/\/+$/, '') + url.search, 301);
     if (path === '/index.html') return Response.redirect(origin + '/', 301);
-    const html = path.match(/^\/(learn|news|give|about)\.html$/) || path.match(/^\/city\/([a-z-]+)\.html$/);
+    const html = path.match(/^\/(cities|learn|news|give|about)\.html$/) || path.match(/^\/city\/([a-z-]+)\.html$/);
     if (html) return Response.redirect(origin + path.replace(/\.html$/, ''), 301);
-    if (path === '/cities') return Response.redirect(origin + '/#cities', 301);
 
     let key = PAGES[path];
     if (!key) { const m = path.match(/^\/city\/([a-z-]+)$/); key = m ? `/city/${m[1]}.html` : path; }

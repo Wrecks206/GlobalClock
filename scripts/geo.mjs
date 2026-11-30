@@ -38,6 +38,23 @@ const pts = cities.map((c) => {
   return { id: c.slug, x: r1(xy[0]), y: r1(xy[1]) };
 });
 
+// Pull apart pins that would sit on top of each other (San Jose and San Francisco, Baltimore and
+// Washington): a small cartographic displacement, so every pin stays visible and clickable.
+const MIN = 18;
+for (let pass = 0; pass < 40; pass++) {
+  let moved = false;
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const a = pts[i], b = pts[j];
+    let dx = b.x - a.x, dy = b.y - a.y; let dist = Math.hypot(dx, dy);
+    if (dist >= MIN) continue;
+    if (dist < 0.01) { dx = 1; dy = 0; dist = 1; }
+    const push = (MIN - dist) / 2 + 0.05, ux = dx / dist, uy = dy / dist;
+    a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push; moved = true;
+  }
+  if (!moved) break;
+}
+for (const p of pts) { p.x = r1(p.x); p.y = r1(p.y); }
+
 mkdirSync(path.join(root, 'site/data'), { recursive: true });
 mkdirSync(path.join(root, 'site/img'), { recursive: true });
 const geo = { w: 975, h: 610, states, cities: pts };
