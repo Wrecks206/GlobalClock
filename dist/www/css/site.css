@@ -253,7 +253,7 @@ a:hover { text-decoration-thickness: 2px; }
 .rows__src { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
 .rows__src a { color: var(--color-ink-2); }
 .facts .rows__body p { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink); max-width: 52ch; }
-.sup { font: 500 var(--text-xs)/1 var(--font-outlier); vertical-align: super; margin-left: var(--space-3xs); text-decoration: none; }
+.sup { font: 500 var(--text-xs)/0 var(--font-outlier); vertical-align: super; margin-left: var(--space-3xs); text-decoration: none; }
 .sup--sep { margin-left: 0; }
 /* facts: a figure set big, its label, then the sentence */
 .facts > div { padding-block: var(--space-xl); align-items: start; }
@@ -271,6 +271,8 @@ a:hover { text-decoration-thickness: 2px; }
 .step__n { grid-column: 1 / span 5; font: 600 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
 .step__body { grid-column: 7 / span 6; min-width: 0; }
 .step__t { margin-top: var(--space-md); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink); max-width: 46ch; }
+.table.table--roomy tbody th, .table.table--roomy tbody td { padding-block: var(--space-lg); }
+.weigh__note { margin-top: var(--space-md); max-width: 60ch; }
 .cards2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
 .ixcard--x .ixcard__h { margin-top: 0; }
 .ixcard--x .ixcard__n { margin-top: auto; padding-top: var(--space-xl); }

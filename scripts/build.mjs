@@ -655,7 +655,25 @@ ${sections}
 }
 
 // ---------- give ----------
+const GIVE_SOURCES = [
+  ['Clean Air Task Force: seventh year on Giving Green’s list (October 2026)', 'https://www.catf.us/2026/10/clean-air-task-force-recognized-among-worlds-most-effective-climate-organizations-seventh-consecutive-year/'],
+  ['Giving Green: top climate nonprofits', 'https://www.givinggreen.earth/recommendations'],
+  ['Giving Green: how it picks, and what it does not rate (FAQ)', 'https://www.givinggreen.earth/faq'],
+  ['Founders Pledge: climate giving recommendations', 'https://www.founderspledge.com/news/climategiving2025'],
+  ['Charity Navigator: Clean Air Task Force, 4 of 4 stars', 'https://www.charitynavigator.org/ein/043512550'],
+  ['GoFundMe: start a charity fundraiser (2.2% + $0.30 fee)', 'https://www.gofundme.com/start/charity-fundraising'],
+  ['GoFundMe: fees, and tips are optional', 'https://support.gofundme.com/hc/en-us/articles/203604424'],
+  ['GoFundMe: personal and nonprofit fundraisers compared', 'https://support.gofundme.com/hc/en-us/articles/203603984'],
+  ['GoFundMe: tax information for donors', 'https://support.gofundme.com/hc/en-us/articles/360039267752'],
+  ['Giving Green: the Giving Green Fund', 'https://givinggreen.earth/giving-green-fund'],
+  ['Charity Navigator: Waterfront Alliance, 4 of 4 stars', 'https://www.charitynavigator.org/ein/134355067'],
+  ['Charity Navigator: Coalition to Restore Coastal Louisiana, 3 of 4 stars', 'https://www.charitynavigator.org/ein/721115589'],
+  ['Waterfront Alliance: resilient waterfronts for New York and New Jersey', 'https://waterfrontalliance.org/'],
+  ['Candid (GuideStar): Coalition to Restore Coastal Louisiana', 'https://www.guidestar.org/profile/72-1115589'],
+];
 function give() {
+  const fee = (gift) => Math.round((gift * 0.022 + 0.3) * 100) / 100;
+  const net = (50 - fee(50)).toFixed(2);
   const body = `<section class="hero" aria-labelledby="h1">
 <div class="container hero__grid">
 <div class="hero__text">
@@ -667,10 +685,10 @@ function give() {
 <div class="sheet__head"><h2 class="sheet__title" id="give-sheet">The pick, in figures</h2><span class="sheet__date">${fmtDate(BUILD_DATE)}</span></div>
 <table class="ledger">
 <tr><th scope="row">Years on Giving Green’s top list</th><td><span class="readout readout--l"><span class="n">7</span></span></td></tr>
-<tr><th scope="row">GoFundMe fee on each gift</th><td><span class="readout readout--l"><span class="n">2.2% + $0.30</span></span></td></tr>
+<tr><th scope="row">Of a $50 gift, reaches the charity</th><td><span class="readout readout--l"><span class="n">$${net}</span></span></td></tr>
 <tr><th scope="row">Money that passes through this site</th><td><span class="readout readout--l"><span class="n">$0</span></span></td></tr>
 </table>
-<figcaption class="sheet__foot"><span>Sources: <a href="#src-1">Giving Green</a>, <a href="#src-3">GoFundMe</a></span></figcaption>
+<figcaption class="sheet__foot"><span>Sources: <a href="#src-1">Clean Air Task Force</a>, <a href="#src-6">GoFundMe</a></span></figcaption>
 </figure>
 </div>
 </section>
@@ -679,8 +697,8 @@ function give() {
 <div class="container">
 <div class="headsplit"><h2 id="why-h">Why Clean Air Task Force.</h2></div>
 <div class="rows facts">
-<div><div class="rows__key"><p class="fact__n">7 years</p><p class="fact__k">Rated</p></div><div class="rows__body"><p>Named a top climate nonprofit by Giving Green, a public evaluator, every year since 2020.${sup([0, 1])}</p></div></div>
-<div><div class="rows__key"><p class="fact__k">What it does</p></div><div class="rows__body"><p>Finds what blocks low-carbon technology, then pushes for the policies that clear the way.${sup(0)}</p></div></div>
+<div><div class="rows__key"><p class="fact__n">7 years</p><p class="fact__k">Rated</p></div><div class="rows__body"><p>Named a top climate nonprofit by Giving Green every year since 2020.${sup([0, 1])}</p></div></div>
+<div><div class="rows__key"><p class="fact__n">$1</p><p class="fact__k">A tonne</p></div><div class="rows__body"><p>Giving Green’s bar for a top pick: about $1 per tonne of CO₂ cut.${sup(2)}</p></div></div>
 <div><div class="rows__key"><p class="fact__k">Why it fits</p></div><div class="rows__body"><p>These clocks run on emissions. Cutting them slows every one.</p></div></div>
 </div>
 </div>
@@ -688,37 +706,36 @@ function give() {
 
 <section class="section--s" aria-labelledby="how-h">
 <div class="container">
-<div class="headsplit"><h2 id="how-h">How the money moves.</h2></div>
+<div class="headsplit"><h2 id="how-h">How the money moves.</h2><p class="lead">A charity fundraiser: tax-deductible, and I never hold the money.${sup([7, 8])}</p></div>
 <ol class="flow">
-<li><p class="flow__n num" aria-hidden="true">1</p><h3 class="flow__t">You give on GoFundMe</h3><p>Its fee is 2.2% + $0.30 a gift. Tips are optional.${sup(2)}</p></li>
-<li><p class="flow__n num" aria-hidden="true">2</p><h3 class="flow__t">PayPal Giving Fund</h3><p>A registered US charity receives it and grants it on.${sup([2, 3])}</p></li>
-<li><p class="flow__n num" aria-hidden="true">3</p><h3 class="flow__t">Clean Air Task Force</h3><p>Paid monthly. Never to the organizer. Tax-deductible.${sup(3)}</p></li>
+<li><p class="flow__n num" aria-hidden="true">1</p><h3 class="flow__t">You give on GoFundMe</h3><p>2.2% + $0.30 a gift, tips optional.${sup([5, 6])}</p></li>
+<li><p class="flow__n num" aria-hidden="true">2</p><h3 class="flow__t">PayPal Giving Fund</h3><p>Sends your tax receipt.${sup(8)}</p></li>
+<li><p class="flow__n num" aria-hidden="true">3</p><h3 class="flow__t">Clean Air Task Force</h3><p>Paid monthly.${sup(7)}</p></li>
 </ol>
 </div>
 </section>
 
-<section class="section" aria-labelledby="weigh-h">
+<section class="section--l" aria-labelledby="weigh-h">
 <div class="container">
-<div class="headsplit"><h2 id="weigh-h">What else we weighed.</h2></div>
-<table class="table">
-<thead><tr><th scope="col">Option</th><th scope="col">Independent rating</th><th scope="col">Works with GoFundMe</th></tr></thead>
+<div class="headsplit"><h2 id="weigh-h">What else we weighed.</h2><p class="lead">No climate evaluator rates local work yet.${sup(2)}</p></div>
+<table class="table table--roomy">
+<thead><tr><th scope="col">Option</th><th scope="col">Works on</th><th scope="col">Rated by</th></tr></thead>
 <tbody>
-<tr class="is-lead"><th scope="row">Clean Air Task Force</th><td data-label="Independent rating">Giving Green top pick, 2020 to 2026</td><td data-label="Works with GoFundMe">Yes</td></tr>
-<tr><th scope="row">Giving Green Fund</th><td data-label="Independent rating">Spreads gifts across all five top picks</td><td data-label="Works with GoFundMe">Give on its own site</td></tr>
-<tr><th scope="row">A city’s own projects</th><td data-label="Independent rating">None we could find</td><td data-label="Works with GoFundMe">Varies</td></tr>
+<tr class="is-lead"><th scope="row">Clean Air Task Force</th><td data-label="Works on">Cutting emissions worldwide</td><td data-label="Rated by">Giving Green, Founders Pledge${sup([1, 3, 4])}</td></tr>
+<tr><th scope="row">Giving Green Fund</th><td data-label="Works on">Splits gifts among top picks${sup(9)}</td><td data-label="Rated by">Giving Green</td></tr>
+<tr><th scope="row">Waterfront Alliance</th><td data-label="Works on">New York and New Jersey floods${sup(12)}</td><td data-label="Rated by">Charity Navigator${sup(10)}</td></tr>
+<tr><th scope="row">Coalition to Restore Coastal Louisiana</th><td data-label="Works on">Louisiana’s coast${sup(13)}</td><td data-label="Rated by">Charity Navigator${sup(11)}</td></tr>
 </tbody>
 </table>
+<p class="caption weigh__note">Cutting emissions slows every clock here, so the pick stays.</p>
 </div>
 </section>
 
-<section class="section" id="sources" aria-labelledby="src-h" data-reveal data-open="Show all 4 sources" data-close="Hide the sources">
+<section class="section" id="sources" aria-labelledby="src-h" data-reveal data-open="Show all ${GIVE_SOURCES.length} sources" data-close="Hide the sources">
 <div class="container">
 <div class="headsplit"><h2 id="src-h">Sources.</h2><p class="lead">Each number on this page links to one. <span data-reveal-button></span></p></div>
 <ol class="sources" data-reveal-body>
-<li id="src-1"><a href="https://www.catf.us/2026/10/clean-air-task-force-recognized-among-worlds-most-effective-climate-organizations-seventh-consecutive-year/" rel="noopener">Clean Air Task Force: seventh year on Giving Green’s list (October 2026)</a></li>
-<li id="src-2"><a href="https://www.givinggreen.earth/recommendations" rel="noopener">Giving Green: top climate nonprofits</a></li>
-<li id="src-3"><a href="https://support.gofundme.com/hc/en-us/articles/203603984" rel="noopener">GoFundMe: choosing a fundraiser type</a></li>
-<li id="src-4"><a href="https://intercom.help/charity-navigator/en/articles/12063223-gofundme-public-fundraisers-via-charity-navigator" rel="noopener">Charity Navigator: GoFundMe fees and tax deductions</a></li>
+${GIVE_SOURCES.map(([t, u], n) => `<li id="src-${n + 1}"><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('\n')}
 </ol>
 </div>
 </section>`;
