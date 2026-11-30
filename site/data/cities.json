@@ -2321,5 +2321,834 @@
     "u": "https://www.cbsnews.com/amp/colorado/news/notable-wildfires-in-colorado-history/"
    }
   ]
+ },
+ {
+  "slug": "detroit",
+  "name": "Detroit",
+  "short": "Detroit",
+  "state": "MI",
+  "lonlat": [
+   -83.0458,
+   42.3314
+  ],
+  "risk": "rain",
+  "riskLabel": "Floods",
+  "h1": "Detroit’s freeways became rivers in 2021.",
+  "lede": "More than 5 inches fell in one night on 25 June.",
+  "clock": {
+   "mode": "since",
+   "at": "2021-06-25T22:00:00-04:00",
+   "label": "since the June 2021 flood",
+   "means": "5.77 inches at Detroit City Airport, beating the 2014 record of 4.75.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "$1.8B",
+    "k": "Damage",
+    "t": "To homes, businesses and infrastructure, by the National Weather Service’s estimate.",
+    "src": 1
+   },
+   {
+    "n": "12,000+",
+    "k": "Dearborn homes",
+    "t": "With documented flood damage in one suburb alone, possibly as many as 20,000.",
+    "src": 2
+   },
+   {
+    "n": "1 week",
+    "k": "I-94",
+    "t": "How long one stretch of the freeway stayed closed after the flood.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "E&E News: Detroit’s 500-year flood shows new climate risks for the Midwest",
+    "u": "https://www.eenews.net/articles/detroits-500-year-flood-shows-new-climate-risks-for-midwest/"
+   },
+   {
+    "t": "Planet Detroit: the June 2021 flood and $1.8 billion in damage",
+    "u": "https://planetdetroit.org/?p=30398"
+   },
+   {
+    "t": "FOX 2 Detroit: 68,000 expected to apply for FEMA aid after the flooding",
+    "u": "https://www.fox2detroit.com/news/at-least-68000-people-expected-to-apply-for-fema-aid-after-severe-flooding-in-metro-detroit"
+   },
+   {
+    "t": "FOX 2 Detroit: heavy rain again closes I-94 after June’s weeklong closure",
+    "u": "https://www.fox2detroit.com/news/heavy-rain-again-closes-i-94-in-detroit-after-junes-closure-that-lasted-days"
+   }
+  ]
+ },
+ {
+  "slug": "columbus",
+  "name": "Columbus",
+  "short": "Columbus",
+  "state": "OH",
+  "lonlat": [
+   -82.9988,
+   39.9612
+  ],
+  "risk": "water",
+  "riskLabel": "Drought and heat",
+  "h1": "Columbus had a Dust Bowl-dry summer.",
+  "lede": "Only 5.07 inches fell from June to August 2024.",
+  "clock": {
+   "mode": "since",
+   "at": "2024-09-24T12:00:00-04:00",
+   "label": "since 87.7% of Ohio was in drought",
+   "means": "The peak, on 24 September 2024. Exceptional drought had reached Ohio for the first time.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "5.07 in",
+    "k": "Summer 2024",
+    "t": "Rain in Columbus from June to August. Normal is 12.74 inches.",
+    "src": 1
+   },
+   {
+    "n": "3rd",
+    "k": "Driest summer",
+    "t": "Since 1879. Only 1930 and 1933, in the Dust Bowl years, were drier.",
+    "src": 2
+   },
+   {
+    "n": "2024",
+    "k": "Warmest year",
+    "t": "Ohio’s warmest year on record. All but two counties set their own records.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "Drought.gov (NIDIS): early warning and action in Ohio’s record drought",
+    "u": "https://drought.gov/news/early-warning-action-record-drought-ohio-2025-03-12"
+   },
+   {
+    "t": "10TV: Columbus has its third-driest summer since 1879",
+    "u": "https://10tv.com/article/weather/weather-blog/columbus-experiences-third-driest-summer-1879/530-17143cc7-8318-49f6-9655-ff6476851f02"
+   },
+   {
+    "t": "Putting Ohio’s summer 2024 drought into historical perspective",
+    "u": "https://aol.com/putting-ohio-drought-summer-2024-103000627.html"
+   },
+   {
+    "t": "Ohio State University Extension: hot, dry and extreme 2024",
+    "u": "https://agcrops.osu.edu/newsletter/corn-newsletter/2025-03/hot-dry-and-extreme-2024"
+   }
+  ]
+ },
+ {
+  "slug": "indianapolis",
+  "name": "Indianapolis",
+  "short": "Indianapolis",
+  "state": "IN",
+  "lonlat": [
+   -86.1581,
+   39.7684
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat",
+  "h1": "Indianapolis’s 95°F days could double.",
+  "lede": "By midcentury, extreme heat days could more than double.",
+  "clock": {
+   "mode": "countdown",
+   "at": "2050-01-01T00:00:00-05:00",
+   "label": "until 2050",
+   "means": "By then, 10 to 15 more days a year above 95°F, experts told the IBJ.",
+   "src": [
+    1,
+    0
+   ]
+  },
+  "facts": [
+   {
+    "n": "9°F+",
+    "k": "Across the city",
+    "t": "How much temperatures can differ between Indianapolis neighborhoods on the same day.",
+    "src": 2
+   },
+   {
+    "n": "15%",
+    "k": "Rain",
+    "t": "Rise in Indianapolis’s hourly rainfall intensity since 1970.",
+    "src": 3
+   },
+   {
+    "n": "30,000",
+    "k": "Being done",
+    "t": "Trees the city’s Thrive Indianapolis plan set out to plant by 2025.",
+    "src": 4
+   }
+  ],
+  "sources": [
+   {
+    "t": "Indianapolis Star: Indianapolis among front-runner cities in a WHO climate project",
+    "u": "https://news.yahoo.com/indianapolis-among-front-runner-cities-093414227.html"
+   },
+   {
+    "t": "Indianapolis Business Journal: can a city battle climate change?",
+    "u": "https://www.ibj.com/articles/can-a-city-battle-climate-change-indy-wants-to-find-out"
+   },
+   {
+    "t": "WFYI: parts of Indianapolis are hotter than others (July 2023)",
+    "u": "https://www.wfyi.org/news/articles/parts-of-indianapolis-are-hotter-than-others-experts-say-that-disparity-will-continue-to-grow"
+   },
+   {
+    "t": "Climate Central: climate change in Indianapolis",
+    "u": "https://www.climatecentral.org/climate-local/41473"
+   },
+   {
+    "t": "Axios Indianapolis: urban heat islands make a warming climate feel hotter",
+    "u": "https://www.axios.com/local/indianapolis/2023/09/05/indianapolis-urban-heat-island-climate-change"
+   }
+  ]
+ },
+ {
+  "slug": "milwaukee",
+  "name": "Milwaukee",
+  "short": "Milwaukee",
+  "state": "WI",
+  "lonlat": [
+   -87.9065,
+   43.0389
+  ],
+  "risk": "rain",
+  "riskLabel": "Floods",
+  "h1": "Milwaukee broke Wisconsin’s rainfall record.",
+  "lede": "14.55 inches fell in under 24 hours in August 2025.",
+  "clock": {
+   "mode": "since",
+   "at": "2025-08-09T17:00:00-05:00",
+   "label": "since the record storm began",
+   "means": "The old state record, 11.72 inches, had stood since 1946.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "14.55 in",
+    "k": "In 24 hours",
+    "t": "At James Madison High School, confirmed by the State Climate Extremes Committee.",
+    "src": 0
+   },
+   {
+    "n": "4 rivers",
+    "k": "Record highs",
+    "t": "The Kinnickinnic, Milwaukee, Menominee and Root all crested at record levels.",
+    "src": 1
+   },
+   {
+    "n": "1 to 3 in",
+    "k": "Per hour",
+    "t": "Estimated rainfall rates for several hours, mostly between 6 p.m. and 3 a.m.",
+    "src": 2
+   }
+  ],
+  "sources": [
+   {
+    "t": "National Weather Service Milwaukee: a new Wisconsin precipitation record",
+    "u": "https://www.weather.gov/mkx/NewWisconsinStatePrecipitationRecord/"
+   },
+   {
+    "t": "PBS Wisconsin (AP): the Milwaukee area dries out after record flooding",
+    "u": "https://pbswisconsin.org/news-item/milwaukee-area-drying-out-after-rain-causes-record-flooding-on-multiple-rivers/"
+   },
+   {
+    "t": "FOX6: Milwaukee’s August 2025 flooding sets a 24-hour record",
+    "u": "https://www.fox6now.com/weather/milwaukees-august-2025-flooding-sets-24-hour-precipitation-record"
+   }
+  ]
+ },
+ {
+  "slug": "minneapolis",
+  "name": "Minneapolis",
+  "short": "Minneapolis",
+  "state": "MN",
+  "lonlat": [
+   -93.265,
+   44.9778
+  ],
+  "risk": "heat",
+  "riskLabel": "Warming winters",
+  "h1": "Minneapolis lost its winter in 2024.",
+  "lede": "The Twin Cities’ warmest winter on record, by almost a degree.",
+  "clock": {
+   "mode": "since",
+   "at": "2024-02-26T15:00:00-06:00",
+   "label": "since the Twin Cities hit 65°F in February",
+   "means": "The warmest February temperature on record, in the warmest winter.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "29.9°F",
+    "k": "Winter average",
+    "t": "December to February 2023-24, more than 10°F above normal.",
+    "src": 1
+   },
+   {
+    "n": "18 days",
+    "k": "At 50°F or more",
+    "t": "In one winter. The old record was eight, from 1980-81.",
+    "src": 2
+   },
+   {
+    "n": "24 days",
+    "k": "January thaw",
+    "t": "Above freezing in a row, the longest on record, from 22 January to 14 February.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "FOX 9: warmest winter on record for the Twin Cities",
+    "u": "https://fox9.com/weather/warmest-winter-on-record-minnesota-2024"
+   },
+   {
+    "t": "WCCO (CBS Minnesota): Minnesota wraps its warmest meteorological winter",
+    "u": "https://www.cbsnews.com/minnesota/news/warmest-winter-minnesota-weather-record-hottest-climate-change"
+   },
+   {
+    "t": "MPR News: springing into March (1 March 2024)",
+    "u": "https://www.mprnews.org/story/2024/03/01/springing-into-march"
+   },
+   {
+    "t": "Minnesota DNR State Climatology Office: the record January thaw of 2024",
+    "u": "https://dnr.state.mn.us/climate/journal/record-january-thaw-2024.html"
+   }
+  ]
+ },
+ {
+  "slug": "omaha",
+  "name": "Omaha",
+  "short": "Omaha",
+  "state": "NE",
+  "lonlat": [
+   -95.9345,
+   41.2565
+  ],
+  "risk": "rain",
+  "riskLabel": "River floods",
+  "h1": "The Missouri River swamped Omaha’s air base.",
+  "lede": "In March 2019, floods covered a third of Offutt.",
+  "clock": {
+   "mode": "since",
+   "at": "2019-03-15T12:00:00-05:00",
+   "label": "since the Missouri River flooded Offutt",
+   "means": "It destroyed 1.2 million square feet of workspace and damaged 137 buildings.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "$1.3B",
+    "k": "Nebraska losses",
+    "t": "Flood damage across the state in March 2019. Iowa’s reached $1.6 billion.",
+    "src": 1
+   },
+   {
+    "n": "$420M",
+    "k": "Offutt’s bill",
+    "t": "The Air Force’s estimate to repair and rebuild the base.",
+    "src": 2
+   },
+   {
+    "n": "6 years",
+    "k": "Too late",
+    "t": "How long approval to raise the levee protecting the base took. It came too late.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "Air Force Civil Engineer Center: Offutt recovers seven years after the flood",
+    "u": "https://www.afcec.af.mil/News/Article-Display/Article/4459330/offutt-recovers-and-rebuilds-seven-years-after-historic-flood/"
+   },
+   {
+    "t": "National Weather Service Omaha (AMS 2020): the March 2019 spring flooding",
+    "u": "https://ams.confex.com/ams/2020Annual/webprogram/Handout/Paper366519/Zapotocny_OAX_AMS2020Final.pdf"
+   },
+   {
+    "t": "Associated Press via Fox News: Air Force estimates $420 million to rebuild Offutt",
+    "u": "https://www.foxnews.com/us/air-force-estimates-420m-needed-to-rebuild-nebraska-base"
+   },
+   {
+    "t": "Inside Climate News: the military knew the flood risks at Offutt",
+    "u": "https://insideclimatenews.org/news/21032019/military-climate-change-flood-risk-offutt-air-force-base-army-corps-levee-failure"
+   }
+  ]
+ },
+ {
+  "slug": "nashville",
+  "name": "Nashville",
+  "short": "Nashville",
+  "state": "TN",
+  "lonlat": [
+   -86.7816,
+   36.1627
+  ],
+  "risk": "rain",
+  "riskLabel": "Floods",
+  "h1": "Nashville’s 2010 flood doubled the rain record.",
+  "lede": "13.57 inches fell on 1 and 2 May 2010.",
+  "clock": {
+   "mode": "since",
+   "at": "2010-05-01T12:00:00-05:00",
+   "label": "since the May 2010 flood began",
+   "means": "The old two-day record, 6.68 inches from 1979, was more than doubled.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "11",
+    "k": "Deaths in Nashville",
+    "t": "Of 26 in the region, with property damage in Nashville over $2 billion.",
+    "src": 1
+   },
+   {
+    "n": "51.86 ft",
+    "k": "The Cumberland",
+    "t": "The river’s crest in Nashville. Flood stage is 40 feet.",
+    "src": 2
+   },
+   {
+    "n": "7.25 in",
+    "k": "One day",
+    "t": "Rain on 2 May alone, Nashville’s wettest calendar day on record.",
+    "src": 0
+   }
+  ],
+  "sources": [
+   {
+    "t": "National Weather Service Nashville: remembering the May 2010 flood",
+    "u": "https://www.weather.gov/ohx/may2010flood"
+   },
+   {
+    "t": "NOAA Research: the 2010 Nashville flood",
+    "u": "https://research.noaa.gov/?p=2057"
+   },
+   {
+    "t": "Axios Nashville: remembering the 2010 flood",
+    "u": "https://www.axios.com/local/nashville/2024/05/02/remembering-the-2010-flood-on-its-anniversary"
+   }
+  ]
+ },
+ {
+  "slug": "memphis",
+  "name": "Memphis",
+  "short": "Memphis",
+  "state": "TN",
+  "lonlat": [
+   -90.049,
+   35.1495
+  ],
+  "risk": "water",
+  "riskLabel": "Low river",
+  "h1": "The Mississippi at Memphis hit record lows.",
+  "lede": "Two years running, in October 2022 and October 2023.",
+  "clock": {
+   "mode": "since",
+   "at": "2023-10-17T12:00:00-05:00",
+   "label": "since the river’s lowest level on record at Memphis",
+   "means": "Lower than 2022’s record, minus 10.81 feet, for the second year in a row.",
+   "src": [
+    0,
+    1
+   ]
+  },
+  "facts": [
+   {
+    "n": "−11.91 ft",
+    "k": "17 October 2023",
+    "t": "The Memphis gauge at noon, the lowest since records began.",
+    "src": 0
+   },
+   {
+    "n": "28%",
+    "k": "Lighter barges",
+    "t": "Loading drafts were cut 28% northbound from the Gulf to Cairo.",
+    "src": 2
+   },
+   {
+    "k": "Why",
+    "t": "A hot, dry summer was the main reason the river fell so low in 2023, NASA says.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "Local Memphis: the river at Memphis hits a record low for a second year",
+    "u": "https://localmemphis.com/article/weather/mississippi-river-memphis-record-low/522-c9babe24-0c27-46d1-8ca6-24f1ddd11675"
+   },
+   {
+    "t": "Commercial Appeal: will the Mississippi see record lows in Memphis again?",
+    "u": "https://news.yahoo.com/mississippi-river-see-record-lows-100824254.html"
+   },
+   {
+    "t": "The Waterways Journal: record lows and loading drafts (October 2023)",
+    "u": "https://waterwaysjournal.net/?p=35835"
+   },
+   {
+    "t": "NASA Earth Observatory: the Mississippi is mighty parched",
+    "u": "https://science.nasa.gov/earth/earth-observatory/the-mississippi-is-mighty-parched-151897/"
+   }
+  ]
+ },
+ {
+  "slug": "louisville",
+  "name": "Louisville",
+  "short": "Louisville",
+  "state": "KY",
+  "lonlat": [
+   -85.7585,
+   38.2527
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat island",
+  "h1": "Louisville’s heat island grew fastest in America.",
+  "lede": "Temperatures there have risen more than 7°F since 1961.",
+  "clock": {
+   "mode": "since",
+   "at": "2012-05-05T12:00:00-04:00",
+   "label": "since Louisville learned how fast its heat island was growing",
+   "means": "A Georgia Tech study, reported in May 2012, ranked it first among 50 large metros.",
+   "src": [
+    2,
+    0
+   ]
+  },
+  "facts": [
+   {
+    "n": "1st",
+    "k": "Of 50 metros",
+    "t": "Louisville’s gap between downtown and rural temperatures ranked highest in the study.",
+    "src": 0
+   },
+   {
+    "n": "54,000",
+    "k": "Trees a year",
+    "t": "Lost to insects, ice storms and lack of care, as the city began its heat plan.",
+    "src": 1
+   },
+   {
+    "n": "A century",
+    "k": "At this pace",
+    "t": "How long the city’s plan to cool its heat island could take at its current pace.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "Louisville Public Media: Louisville needs more trees to curb a fast-growing heat island",
+    "u": "https://lpm.org/louisville-needs-more-trees-curb-fast-growing-urban-heat-island-effect-researcher-says"
+   },
+   {
+    "t": "Georgia Tech: Louisville develops one of the first urban heat-adaptation plans",
+    "u": "https://tlwarc.hg.gatech.edu/node/444661/json"
+   },
+   {
+    "t": "Georgia Tech: Louisville’s heat is rising (Courier-Journal, May 2012)",
+    "u": "https://hg.gatech.edu/node/129341/json"
+   },
+   {
+    "t": "Louisville Public Media: the city’s plan to combat urban heat could take a century",
+    "u": "https://lpm.org/news/2023-09-12/louisvilles-plan-to-combat-urban-heat-could-take-a-century-at-its-current-pace"
+   }
+  ]
+ },
+ {
+  "slug": "kansas-city",
+  "name": "Kansas City",
+  "short": "Kansas City",
+  "state": "MO",
+  "lonlat": [
+   -94.5786,
+   39.0997
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat",
+  "h1": "Kansas City tied its all-time heat index.",
+  "lede": "120°F on 20 August 2023, in five days above 115°F.",
+  "clock": {
+   "mode": "since",
+   "at": "2023-08-20T16:00:00-05:00",
+   "label": "since Kansas City’s 120°F heat index",
+   "means": "Five straight days above 115°F broke the old record: three days, in 1995.",
+   "src": [
+    0,
+    1
+   ]
+  },
+  "facts": [
+   {
+    "n": "5 days",
+    "k": "Above 115°F",
+    "t": "Heat index at the downtown airport, 19 to 23 August 2023, a record.",
+    "src": 0
+   },
+   {
+    "n": "7th",
+    "k": "Driest",
+    "t": "April to November 2023 in Missouri, about 8 inches below normal.",
+    "src": 2
+   },
+   {
+    "n": "Level 3",
+    "k": "Climate Shift Index",
+    "t": "Climate Central’s score for one record-warm morning, tying it to climate change.",
+    "src": 3
+   }
+  ],
+  "sources": [
+   {
+    "t": "Midwestern Regional Climate Center: the August 2023 heat wave",
+    "u": "https://mrcc.purdue.edu/climatesummaries/1533"
+   },
+   {
+    "t": "The Little Apple Post: August 2023 heat records in Kansas and Missouri",
+    "u": "https://littleapplepost.com/posts/1e9016f7-24ea-4782-aff2-e7c75033a492"
+   },
+   {
+    "t": "KCUR: 2023, one of Missouri’s hottest and driest years",
+    "u": "https://www.kcur.org/news/2023-12-19/2023-has-been-one-of-missouris-hottest-years-on-record-and-one-of-its-driest-too"
+   },
+   {
+    "t": "KSHB: historic heat in Kansas City (August 2023)",
+    "u": "https://kshb.com/news/local-news/kshb-41s-cassie-wilson-says-high-humidity-temps-in-upper-90s-combine-for-historic-heat-in-kansas-city"
+   }
+  ]
+ },
+ {
+  "slug": "jacksonville",
+  "name": "Jacksonville",
+  "short": "Jacksonville",
+  "state": "FL",
+  "lonlat": [
+   -81.6557,
+   30.3322
+  ],
+  "risk": "surge",
+  "riskLabel": "Storm surge",
+  "h1": "Irma pushed the St. Johns into downtown.",
+  "lede": "The river reached heights not seen since 1846.",
+  "clock": {
+   "mode": "since",
+   "at": "2017-09-11T13:06:00-04:00",
+   "label": "since the St. Johns River’s record crest",
+   "means": "5.57 feet at the Main Street Bridge, beating Hurricane Dora’s 4.12 feet from 1964.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "250 years",
+    "k": "Worst flood in",
+    "t": "Jacksonville’s worst flooding in its history, with downtown streets turned to rivers.",
+    "src": 1
+   },
+   {
+    "n": "30.52 ft",
+    "k": "Black Creek",
+    "t": "Its record flood stage, reached two days after Irma passed.",
+    "src": 1
+   },
+   {
+    "n": "86 mph",
+    "k": "Gusts",
+    "t": "Easterly gusts that, with a rainband at high tide, pushed water up the river.",
+    "src": 2
+   }
+  ],
+  "sources": [
+   {
+    "t": "Weather Underground (via Climate Signals): Irma brings record flooding to Jacksonville",
+    "u": "https://www.climatesignals.org/headlines/irma-brings-record-flooding-jacksonville-cuts-power-more-7-million"
+   },
+   {
+    "t": "News4Jax: Hurricane Irma brought record flooding to Jacksonville",
+    "u": "https://www.news4jax.com/weather/2022/09/12/hurricane-irma-brought-record-flooding-to-jacksonville-5-years-ago/"
+   },
+   {
+    "t": "News4Jax: four years later, remembering Hurricane Irma",
+    "u": "https://news4jax.com/weather/2021/09/10/4-years-later-remembering-the-horrors-of-hurricane-irma"
+   }
+  ]
+ },
+ {
+  "slug": "baltimore",
+  "name": "Baltimore",
+  "short": "Baltimore",
+  "state": "MD",
+  "lonlat": [
+   -76.6122,
+   39.2904
+  ],
+  "risk": "sea",
+  "riskLabel": "Sea level",
+  "h1": "Baltimore’s harbor floods on sunny days now.",
+  "lede": "High tides now spill into Fells Point without a storm.",
+  "clock": {
+   "mode": "countdown",
+   "at": "2045-01-01T00:00:00-05:00",
+   "label": "until 2045",
+   "means": "UCS projects over 225 tidal floods a year by then, more than ten times today’s.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "12 in",
+    "k": "Since 1900",
+    "t": "How much the harbor’s relative sea level has risen, by the city’s flood plan.",
+    "src": 1
+   },
+   {
+    "n": "35 years",
+    "k": "Twelve floods took",
+    "t": "From 1902 to 1936. In 2018, Baltimore had 12 high-tide floods in one year.",
+    "src": [
+     3,
+     2
+    ]
+   },
+   {
+    "n": "7.3 ft",
+    "k": "Isabel, 2003",
+    "t": "How high the water rose in Hurricane Isabel, flooding the Inner Harbor and Fells Point.",
+    "src": 4
+   }
+  ],
+  "sources": [
+   {
+    "t": "Union of Concerned Scientists: sea level rise and tidal flooding in Baltimore",
+    "u": "https://www.ucs.org/resources/sea-level-rise-and-tidal-flooding-baltimore-maryland"
+   },
+   {
+    "t": "City of Baltimore: Nuisance Flood Plan (2020)",
+    "u": "https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2024-08/Baltimore-Nuisance-Flood-Plan-2020-compressed%20(1).pdf"
+   },
+   {
+    "t": "Maryland Matters: a study shows dramatically more flooding in Maryland’s future",
+    "u": "https://marylandmatters.org/2020/07/14/study-shows-dramatically-more-flooding-in-md-s-future"
+   },
+   {
+    "t": "ABC News 4 (AP): a floodier future, scientists say records will be broken",
+    "u": "https://abcnews4.com/news/local/a-floodier-future-scientists-say-records-will-be-broken-07-11-2019"
+   },
+   {
+    "t": "The Capital: report says prepare for more floods (December 2018)",
+    "u": "https://www.pressreader.com/usa/the-capital/20181215/281513637249210"
+   }
+  ]
+ },
+ {
+  "slug": "charlotte",
+  "name": "Charlotte",
+  "short": "Charlotte",
+  "state": "NC",
+  "lonlat": [
+   -80.8431,
+   35.2271
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat",
+  "h1": "Charlotte’s warmest years keep piling up.",
+  "lede": "2024 tied 1990 as its warmest year on record.",
+  "clock": {
+   "mode": "since",
+   "at": "2024-07-05T16:00:00-04:00",
+   "label": "since Charlotte hit 101°F",
+   "means": "On 5 July 2024, its first triple-digit reading in more than two years.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "2023",
+    "k": "No snow",
+    "t": "Charlotte’s first calendar year without snow, and its second-warmest on record.",
+    "src": 1
+   },
+   {
+    "n": "104°F",
+    "k": "Record high",
+    "t": "Set in 2012. 2023 was record-warm with a high of only 97°F.",
+    "src": 1
+   },
+   {
+    "n": "2nd",
+    "k": "North Carolina",
+    "t": "2024 was the state’s second-warmest year, and Helene its costliest, deadliest storm.",
+    "src": [
+     3,
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "t": "North Carolina State Climate Office: July 2024 summary",
+    "u": "https://climate.ncsu.edu/?p=9133"
+   },
+   {
+    "t": "WSOC: 2023 was Charlotte’s second-warmest year and first without snow",
+    "u": "https://wsoctv.com/news/local/2023-was-charlottes-2nd-warmest-record-first-calendar-year-without-snow/MSGX323YHFGA7FJKEBAZIIB2YE"
+   },
+   {
+    "t": "WSOC: in 2024 North Carolina saw its second-warmest year",
+    "u": "https://www.yahoo.com/news/2024-north-carolina-saw-2nd-194328220.html"
+   },
+   {
+    "t": "North Carolina State Climate Office: heat, Helene and whiplash in 2024",
+    "u": "https://climate.ncsu.edu/?p=9751"
+   }
+  ]
+ },
+ {
+  "slug": "raleigh",
+  "name": "Raleigh",
+  "short": "Raleigh",
+  "state": "NC",
+  "lonlat": [
+   -78.6382,
+   35.7796
+  ],
+  "risk": "heat",
+  "riskLabel": "Heat",
+  "h1": "Raleigh hit 106°F, its hottest day ever.",
+  "lede": "Raleigh-Durham Airport’s hottest reading on record, on 5 July 2024.",
+  "clock": {
+   "mode": "since",
+   "at": "2024-07-05T16:00:00-04:00",
+   "label": "since Raleigh’s hottest day on record",
+   "means": "106°F at Raleigh-Durham Airport. July brought 21 days of 90°F or more.",
+   "src": 0
+  },
+  "facts": [
+   {
+    "n": "103°F",
+    "k": "26 June 2024",
+    "t": "A daily record that broke the old mark of 102°F, which had stood since 1952.",
+    "src": 1
+   },
+   {
+    "n": "80.9°F",
+    "k": "June 2024",
+    "t": "Raleigh’s second-warmest June on record, as drought spread across the state.",
+    "src": 2
+   }
+  ],
+  "sources": [
+   {
+    "t": "National Weather Service Raleigh: July 2024 central North Carolina climate summary",
+    "u": "https://www.weather.gov/media/rah/climate/monthlysummaries/July2024MonthlyClimate%20Summary.pdf"
+   },
+   {
+    "t": "ABC11: Raleigh sets a record of 103 degrees (June 2024)",
+    "u": "https://abc11.com/amp/post/how-hot-is-triple-digit-temperatures-wednesday-increasing/14999394/"
+   },
+   {
+    "t": "National Weather Service Raleigh: June 2024 central North Carolina climate summary",
+    "u": "https://www.weather.gov/media/rah/climate/monthlysummaries/June2024MonthlyClimate%20Summary.pdf"
+   }
+  ]
  }
 ]
