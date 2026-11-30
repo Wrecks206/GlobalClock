@@ -206,6 +206,19 @@ a:hover { text-decoration-thickness: 2px; }
 .fact__k { margin-top: var(--space-xs); font: 500 var(--text-sm)/1.4 var(--font-body); color: var(--color-muted); }
 .fact__k:first-child { margin-top: 0; font-size: var(--text-md); }
 .sheet__foot--end { justify-content: flex-end; }
+/* explainers: one figure, one idea per screen */
+.steps { padding-top: var(--space-3xl); }
+.steps__list { list-style: none; margin-block: 0; }
+.step { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; padding-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-rule-2); }
+.step + .step { margin-top: var(--space-3xl); }
+.step__n { grid-column: 1 / span 5; font: 600 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
+.step__body { grid-column: 7 / span 6; min-width: 0; }
+.step__t { margin-top: var(--space-md); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink); max-width: 46ch; }
+.cards2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.ixcard--x .ixcard__h { margin-top: 0; }
+.ixcard--x .ixcard__n { margin-top: auto; padding-top: var(--space-xl); }
+.ixcard--x .caption { margin-top: var(--space-xs); }
+.nextlist .rows__key .fact__n { font-size: var(--text-2xl); }
 /* home: the four threat groups */
 .cards4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: stretch; }
 .ixcard { display: flex; flex-direction: column; justify-content: space-between; min-height: 240px; padding-block: var(--space-xl); }
@@ -390,6 +403,10 @@ main:has(> .band--ink:last-child) + .foot { margin-top: 0; border-top: 0; }
   .pair, .ixgrid, .cards3 { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
   .ix { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
   .cards4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--gap-columns); }
+  .step__n, .step__body { grid-column: 1 / -1; }
+  .step + .step { margin-top: var(--space-2xl); }
+  .cards2 { grid-template-columns: minmax(0, 1fr); }
+  .step__body { margin-top: var(--space-md); }
   .headsplit--hero > h1, .headsplit--hero > .lead, .headsplit--hero > .headsplit__aside { grid-column: 1 / -1; }
   .rows > li, .rows > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
   .rows__key, .rows__body { grid-column: 1 / -1; }

@@ -4,7 +4,6 @@
 // /__sync?key=… does the same on demand. /api/news serves the weekly summaries from KV.
 const REPO = 'Wrecks206/GlobalClock';
 const raw = (ref, file) => `https://raw.githubusercontent.com/${REPO}/${ref}/dist/${file}`;
-const PAGES = { '/': '/index.html', '/cities': '/cities.html', '/learn': '/learn.html', '/news': '/news.html', '/give': '/give.html', '/about': '/about.html' };
 const CSP = [
   "default-src 'self'",
   "script-src 'self' https://cdn.jsdelivr.net",
@@ -123,14 +122,12 @@ export default {
       return Response.redirect(origin + (hit ? '/city/' + hit.slug : '/cities'), 302);
     }
 
-    // canonical URLs: no .html, no trailing slash
+    // canonical URLs: no .html, no trailing slash; /x serves /x.html
     if (path !== '/' && path.endsWith('/')) return Response.redirect(origin + path.replace(/\/+$/, '') + url.search, 301);
     if (path === '/index.html') return Response.redirect(origin + '/', 301);
-    const html = path.match(/^\/(cities|learn|news|give|about)\.html$/) || path.match(/^\/city\/([a-z-]+)\.html$/);
-    if (html) return Response.redirect(origin + path.replace(/\.html$/, ''), 301);
+    if (path.endsWith('.html') && path !== '/404.html' && site.files[path]) return Response.redirect(origin + path.slice(0, -5), 301);
 
-    let key = PAGES[path];
-    if (!key) { const m = path.match(/^\/city\/([a-z-]+)$/); key = m ? `/city/${m[1]}.html` : path; }
+    const key = path === '/' ? '/index.html' : site.files[path + '.html'] ? path + '.html' : path;
     const file = site.files[key];
     if (!file || key === '/404.html') return serve(site.files['/404.html'], { status: 404, origin, method });
     return serve(file, { origin, versioned: url.searchParams.has('v'), method });

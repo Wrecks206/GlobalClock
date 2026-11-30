@@ -1,0 +1,392 @@
+[
+ {
+  "slug": "why-louisiana-is-sinking",
+  "title": "Why Louisiana’s coast is disappearing.",
+  "short": "Why Louisiana is sinking",
+  "lede": "The river stopped building land just as the land kept sinking.",
+  "date": "2026-11-30",
+  "city": "new-orleans",
+  "steps": [
+   {
+    "n": "2,006 sq mi",
+    "head": "What’s gone",
+    "t": "Coastal Louisiana lost about 2,006 square miles of land from 1932 to 2016, roughly a quarter of what it had.",
+    "src": 0
+   },
+   {
+    "n": "Levees",
+    "head": "The river stopped building land",
+    "t": "For thousands of years, floods spread Mississippi River sediment across the delta. Levees now carry it out to the Gulf.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "n": "0.4 in",
+    "head": "The land keeps sinking",
+    "t": "Southern Louisiana sinks about 0.4 inches a year on average, while the sea rises about 0.1.",
+    "src": 3
+   },
+   {
+    "n": "Canals",
+    "head": "Canals cut the marsh",
+    "t": "Oil and gas canals and navigation channels destroyed land directly and let salt water in.",
+    "src": 4
+   },
+   {
+    "n": "100 min",
+    "head": "Where it stands",
+    "t": "At the 2010 to 2016 rate, Louisiana loses a football field of land every 100 minutes.",
+    "src": 5
+   },
+   {
+    "n": "14 to 18 in",
+    "head": "What’s coming",
+    "t": "NOAA projects 14 to 18 inches of sea-level rise on the Gulf Coast by 2050, the most of any US coast.",
+    "src": 6
+   }
+  ],
+  "sources": [
+   {
+    "t": "USGS: Land area change in coastal Louisiana, 1932 to 2016 (SIM 3381)",
+    "u": "https://pubs.usgs.gov/publication/sim3381"
+   },
+   {
+    "t": "Nicholls State University (The Nicholls Worth): Louisiana’s land loss crisis",
+    "u": "https://gardevoirci.nicholls.edu/2025/louisiana-land-loss-crisis/"
+   },
+   {
+    "t": "Loyola University New Orleans: what causes the loss of America’s wetland",
+    "u": "https://lucec.loyno.edu/what-causes-loss-americas-wetland"
+   },
+   {
+    "t": "USGS: causes of land loss in southern Louisiana (2014)",
+    "u": "https://www.usgs.gov/publications/a-synoptic-examination-causes-land-loss-southern-louisiana-related-exploitation"
+   },
+   {
+    "t": "LaCoast (Watermarks): Louisiana’s wetlands are sinking under pressure",
+    "u": "https://webarchive.library.unt.edu/eot2008/20090812224525/http://lacoast.gov/watermarks/2000b-06/4sinking/index.htm"
+   },
+   {
+    "t": "USGS: Louisiana’s rate of coastal wetland loss continues to slow",
+    "u": "https://www.usgs.gov/news/national-news-release/usgs-louisianas-rate-coastal-wetland-loss-continues-slow"
+   },
+   {
+    "t": "NOAA 2022 Sea Level Rise Technical Report, via NOAA Climate.gov",
+    "u": "https://toolkit.climate.gov/topics/coastal/sea-level-rise"
+   }
+  ],
+  "og": {
+   "small": "Coastal Louisiana, 1932 to 2016",
+   "big": "2,006 sq mi",
+   "sub": "of land lost, about a quarter"
+  },
+  "chart": {
+   "title": "Inches a year in southern Louisiana",
+   "unit": "in",
+   "top": 0.5,
+   "rows": [
+    {
+     "label": "Sea rising",
+     "v": 0.1
+    },
+    {
+     "label": "Land sinking",
+     "v": 0.4
+    }
+   ],
+   "src": 3
+  },
+  "chartHead": "Sinking ground, rising sea.",
+  "card": {
+   "n": "2,006 sq mi",
+   "t": "of coastal land lost since 1932"
+  }
+ },
+ {
+  "slug": "the-carbon-budget",
+  "title": "The world’s carbon budget, in plain numbers.",
+  "short": "The carbon budget",
+  "lede": "How much CO₂ is left for 1.5°C, and how fast it goes.",
+  "date": "2026-11-30",
+  "city": null,
+  "steps": [
+   {
+    "n": "1.37°C",
+    "head": "Where we are",
+    "t": "People had warmed the planet about 1.37°C above the 1850 to 1900 average by 2025.",
+    "src": 1
+   },
+   {
+    "n": "150 Gt",
+    "head": "What’s left",
+    "t": "About 150 billion tonnes of CO₂ can still be emitted for an even chance of holding warming to 1.5°C, counted from January 2027.",
+    "src": 0
+   },
+   {
+    "n": "43.3 Gt",
+    "head": "How fast it goes",
+    "t": "The world emitted a projected record 43.3 billion tonnes of CO₂ in 2026, fossil fuels plus land use.",
+    "src": 0
+   },
+   {
+    "n": "Under 4 years",
+    "head": "The arithmetic",
+    "t": "150 divided by 43.3 is about three and a half years. That is the clock on the home page.",
+    "src": 0
+   },
+   {
+    "n": "432 ppm",
+    "head": "The air itself",
+    "t": "CO₂ at Mauna Loa peaked at about 432 parts per million in May 2026, against about 280 before industry.",
+    "src": 2
+   }
+  ],
+  "chart": {
+   "title": "Billion tonnes of CO₂ left, by warming limit",
+   "unit": "Gt",
+   "rows": [
+    {
+     "label": "1.5°C",
+     "v": 150
+    },
+    {
+     "label": "1.7°C",
+     "v": 510
+    },
+    {
+     "label": "2°C",
+     "v": 1035
+    }
+   ],
+   "src": 0,
+   "note": "Each for an even chance, counted from January 2027."
+  },
+  "chartHead": "Every tenth of a degree buys more.",
+  "sources": [
+   {
+    "t": "Carbon Brief: Global Carbon Budget 2026",
+    "u": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use"
+   },
+   {
+    "t": "Forster et al. 2026, Indicators of Global Climate Change (ESSD)",
+    "u": "https://essd.copernicus.org/articles/18/3889/2026/"
+   },
+   {
+    "t": "UC San Diego: annual CO₂ peak reaches 432 ppm",
+    "u": "https://today.ucsd.edu/story/annual-carbon-dioxide-peak-reaches-432-parts-per-million"
+   }
+  ],
+  "og": {
+   "small": "CO₂ left for 1.5°C, from 2027",
+   "big": "150 Gt",
+   "sub": "under four years at 2026’s pace"
+  },
+  "card": {
+   "n": "150 Gt",
+   "t": "of CO₂ left for 1.5°C, from 2027"
+  }
+ },
+ {
+  "slug": "the-100-year-flood",
+  "title": "The 100-year flood is a 1% chance.",
+  "short": "The 100-year flood",
+  "lede": "Every single year. And the odds are shifting.",
+  "date": "2026-11-30",
+  "city": "houston",
+  "steps": [
+   {
+    "n": "1%",
+    "head": "Each year",
+    "t": "A 100-year flood has a 1% chance of happening in any given year. It is not a flood that comes once a century.",
+    "src": 0
+   },
+   {
+    "n": "26%",
+    "head": "Over a mortgage",
+    "t": "Over 30 years, the length of many mortgages, the chance of at least one is 26%.",
+    "src": 0
+   },
+   {
+    "n": "Still 1%",
+    "head": "After a flood",
+    "t": "A flood doesn’t reset the odds. The chance the next year is the same 1%.",
+    "src": 1
+   },
+   {
+    "n": "13 to 18 in",
+    "head": "Houston’s new math",
+    "t": "NOAA’s 2018 update raised Houston’s 100-year, 24-hour rain from 13 to 18 inches.",
+    "src": 2
+   },
+   {
+    "n": "14.55 in",
+    "head": "Milwaukee, 2025",
+    "t": "A new Wisconsin record for rain in 24 hours, beating 11.72 inches from 1946.",
+    "src": 3
+   }
+  ],
+  "chart": {
+   "title": "Chance of at least one 100-year flood",
+   "unit": "%",
+   "rows": [
+    {
+     "label": "1 year",
+     "v": 1
+    },
+    {
+     "label": "10 years",
+     "v": 9.6
+    },
+    {
+     "label": "30 years",
+     "v": 26
+    },
+    {
+     "label": "50 years",
+     "v": 39.5
+    },
+    {
+     "label": "100 years",
+     "v": 63.4
+    }
+   ],
+   "src": 0,
+   "note": "Worked out from a 1% yearly chance: one minus 0.99 to the power of the years."
+  },
+  "chartHead": "Small odds add up.",
+  "sources": [
+   {
+    "t": "FEMA Emergency Management Institute: what are flood maps?",
+    "u": "https://emilms.fema.gov/is_0273/groups/16.html"
+   },
+   {
+    "t": "Britannica (The Conversation): what’s a 100-year flood? A hydrologist explains",
+    "u": "https://www.britannica.com/story/whats-a100-yearflood-a-hydrologist-explains"
+   },
+   {
+    "t": "NOAA: NOAA updates Texas rainfall frequency values (Atlas 14, 2018)",
+    "u": "https://www.noaa.gov/media-release/noaa-updates-texas-rainfall-frequency-values"
+   },
+   {
+    "t": "National Weather Service Milwaukee: a new Wisconsin precipitation record",
+    "u": "https://www.weather.gov/mkx/NewWisconsinStatePrecipitationRecord/"
+   }
+  ],
+  "og": {
+   "small": "A 100-year flood, over 30 years",
+   "big": "26%",
+   "sub": "chance of at least one"
+  },
+  "card": {
+   "n": "26%",
+   "t": "chance of a 100-year flood in 30 years"
+  }
+ },
+ {
+  "slug": "heat-kills",
+  "title": "Heat is America’s deadliest weather.",
+  "short": "The deadliest weather",
+  "lede": "More than floods, tornadoes, hurricanes or lightning, year after year.",
+  "date": "2026-11-30",
+  "city": "phoenix",
+  "steps": [
+   {
+    "n": "183",
+    "head": "Deaths a year",
+    "t": "The yearly average from heat in the US, 1994 to 2023, by NOAA’s count. Floods averaged 88.",
+    "src": 0
+   },
+   {
+    "n": "1,021",
+    "head": "The worst year",
+    "t": "Heat deaths in 1995, the year of Chicago’s July heat wave.",
+    "src": 0
+   },
+   {
+    "n": "645",
+    "head": "Maricopa County, 2023",
+    "t": "Heat deaths in the county around Phoenix, its record.",
+    "src": 1
+   },
+   {
+    "n": "72",
+    "head": "Multnomah County, 2021",
+    "t": "Heat deaths around Portland, 69 in the June heat dome. A typical year has none.",
+    "src": 2
+   },
+   {
+    "n": "6+",
+    "head": "Heat waves a year",
+    "t": "In major US cities in the 2010s, up from about two a year in the 1960s.",
+    "src": 3
+   },
+   {
+    "n": "Preventable",
+    "head": "The good news",
+    "t": "Most heat deaths can be prevented through outreach and intervention, the EPA notes.",
+    "src": 4
+   }
+  ],
+  "chart": {
+   "title": "Average US deaths a year, 1994 to 2023",
+   "unit": "",
+   "rows": [
+    {
+     "label": "Lightning",
+     "v": 36
+    },
+    {
+     "label": "Hurricanes",
+     "v": 48
+    },
+    {
+     "label": "Tornadoes",
+     "v": 72
+    },
+    {
+     "label": "Floods",
+     "v": 88
+    },
+    {
+     "label": "Heat",
+     "v": 183
+    }
+   ],
+   "src": 0
+  },
+  "chartHead": "Heat, against every other kind of weather.",
+  "sources": [
+   {
+    "t": "FOX Weather: heat kills more Americans than any other weather (NOAA data)",
+    "u": "https://www.foxweather.com/extreme-weather/heat-deadliest-weather-united-states"
+   },
+   {
+    "t": "AZFamily: Maricopa County on pace for deadliest heat year (5 November 2026)",
+    "u": "https://www.azfamily.com/2026/11/05/maricopa-county-pace-deadliest-year-heat-related-deaths/"
+   },
+   {
+    "t": "Multnomah County: 2021 heat killed 72 people",
+    "u": "https://multco.us/news/2021-heat-killed-72-people-multnomah-county-most-were-older-lived-alone-had-no-ac"
+   },
+   {
+    "t": "AccuWeather: heat has killed more Americans on average than hurricanes",
+    "u": "https://www.accuweather.com/en/weather-news/this-weather-event-has-killed-more-americans-on-average-than-hurricanes/972163"
+   },
+   {
+    "t": "US EPA: climate change indicators, heat-related deaths",
+    "u": "https://www3.epa.gov/climatechange/science/indicators/health-society/heat-deaths.html"
+   }
+  ],
+  "og": {
+   "small": "US deaths a year, 1994 to 2023",
+   "big": "183",
+   "sub": "from heat, against 88 from floods"
+  },
+  "card": {
+   "n": "183",
+   "t": "US heat deaths a year, against 88 from floods"
+  }
+ }
+]

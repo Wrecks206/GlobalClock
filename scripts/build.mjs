@@ -16,6 +16,7 @@ const news = data('news.json').sort((a, b) => (a.date < b.date ? 1 : -1));
 const decks = data('decks.json');
 const config = data('config.json');
 const geo = data('geo.json');
+const explainers = data('explainers.json');
 // The date as it is in New York, where the footer is signed.
 const BUILD_DATE = process.env.BUILD_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
@@ -371,9 +372,10 @@ function bars(c) {
   const vals = ch.rows.flatMap((r) => (r.v !== undefined ? [r.v] : [r.lo, r.hi]));
   const base = ch.base || 0;
   const max = Math.max(...vals);
-  const top = max <= 1 ? 1 : max <= 5 ? Math.ceil(max) : max <= 20 ? Math.ceil(max / 5) * 5 : max <= 150 ? Math.ceil(max / 10) * 10 : Math.ceil(max / 1000) * 1000;
+  const step = Math.pow(10, Math.floor(Math.log10(max))) / 2;
+  const top = ch.top || (max <= 1 ? 1 : max <= 5 ? Math.ceil(max) : max <= 20 ? Math.ceil(max / 5) * 5 : max <= 150 ? Math.ceil(max / 10) * 10 : Math.ceil(max / step - 1e-9) * step);
   const pct = (v) => ((v - base) / (top - base) * 100).toFixed(2) + '%';
-  const unit = ch.unit === '°F' ? '°F' : ch.unit ? ' ' + ch.unit : '';
+  const unit = ch.unit === '°F' || ch.unit === '%' ? ch.unit : ch.unit ? ' ' + ch.unit : '';
   const fmtV = (v) => (Number.isInteger(v) && v >= 1000 ? NF.format(v) : String(v));
   const lead = ch.rows.length - 1;
   const rows = ch.rows.map((r, i) => {
@@ -385,7 +387,7 @@ function bars(c) {
   }).join('\n');
   return `<section class="section--l" aria-labelledby="chart-h">
 <div class="container">
-<div class="headsplit"><h2 id="chart-h">${esc(CHART_HEADS[c.slug] || 'The numbers, drawn.')}</h2><p class="lead">${esc(ch.title)}${base ? `, scale from ${base}${unit}` : ''}.</p></div>
+<div class="headsplit"><h2 id="chart-h">${esc(c.chartHead || CHART_HEADS[c.slug] || 'The numbers, drawn.')}</h2><p class="lead">${esc(ch.title)}${base ? `, scale from ${base}${unit}` : ''}.</p></div>
 <figure class="bars" aria-label="${esc(ch.title)}">
 <div class="bars__rows">
 ${rows}
@@ -456,6 +458,46 @@ ${srcs}
 </div>
 </section>`;
   return page({ route: '/city/' + c.slug, title: `${c.name}: ${c.h1.replace(/\.$/, '')} | Global Warming Clock`, desc: `${c.lede} A live, cited climate clock for ${c.name}.`, body, current: 'cities', og: c.slug, scripts: [`<script src="${asset('js/reveal.js')}" defer></script>`] });
+}
+
+// ---------- explainers ----------
+const explainerCards = () => `<div class="cards2">
+${explainers.map((e) => `<article class="sheet ixcard ixcard--x"><h3 class="ixcard__h"><a href="/explainers/${e.slug}">${esc(e.short)}</a></h3><p class="ixcard__n">${esc(e.card.n)}</p><p class="caption">${esc(e.card.t)}</p></article>`).join('\n')}
+</div>`;
+function explainerPage(e) {
+  const steps = `<section class="steps" aria-label="${esc(e.short)}, in ${e.steps.length} numbers">
+<ol class="container steps__list">
+${e.steps.map((st, i) => `<li class="step" id="s-${i + 1}"><p class="step__n">${esc(st.n)}</p><div class="step__body"><h2>${esc(st.head)}.</h2><p class="step__t">${esc(st.t)}${sup(st.src)}</p></div></li>`).join('\n')}
+</ol>
+</section>`;
+  const c = e.city && bySlug[e.city];
+  const srcs = e.sources.map((s, i) => `<li id="src-${i + 1}"><a href="${esc(s.u)}" rel="noopener">${esc(s.t)}</a></li>`).join('\n');
+  const others = explainers.filter((x) => x.slug !== e.slug);
+  const body = `<section class="hero hero--short" aria-labelledby="h1">
+<div class="container headsplit headsplit--hero">
+<h1 id="h1">${esc(e.title)}</h1>
+<p class="lead">${esc(e.lede)}</p>
+</div>
+</section>
+${steps}
+${e.chart ? bars({ chart: e.chart, chartHead: e.chartHead, sources: e.sources, slug: e.slug }) : ''}
+<section class="section" aria-labelledby="next-h">
+<div class="container">
+<div class="headsplit"><h2 id="next-h">Keep reading.</h2>${c ? `<p class="lead"><a href="/city/${c.slug}">Open the ${esc(c.short)} clock</a></p>` : ''}</div>
+<ul class="rows nextlist">
+${others.map((x) => `<li><div class="rows__key"><p class="fact__n">${esc(x.card.n)}</p></div><div class="rows__body"><h3 class="rows__title"><a href="/explainers/${x.slug}">${esc(x.short)}</a></h3></div></li>`).join('\n')}
+</ul>
+</div>
+</section>
+<section class="section" id="sources" aria-labelledby="src-h" data-reveal data-open="Show all ${e.sources.length} sources" data-close="Hide the sources">
+<div class="container">
+<div class="headsplit"><h2 id="src-h">Sources.</h2><p class="lead">Written with AI help. Each number links to its source. <span data-reveal-button></span></p></div>
+<ol class="sources" data-reveal-body>
+${srcs}
+</ol>
+</div>
+</section>`;
+  return page({ route: '/explainers/' + e.slug, title: `${e.short} | Global Warming Clock`, desc: e.lede, body, current: 'news', og: 'x-' + e.slug, scripts: [`<script src="${asset('js/reveal.js')}" defer></script>`] });
 }
 
 // ---------- every clock ----------
@@ -543,6 +585,13 @@ ${tabs}
 </div>
 </section>
 
+<section class="section" aria-labelledby="deep-h">
+<div class="container">
+<div class="headsplit"><h2 id="deep-h">Go deeper.</h2><p class="lead">Four explainers behind the cards.</p></div>
+${explainerCards()}
+</div>
+</section>
+
 <section class="section" aria-labelledby="ql-h">
 <div class="container">
 <div class="headsplit"><h2 id="ql-h">Take it to Quizlet.</h2><p class="lead">Paste a copied deck into Quizlet’s import box.</p></div>
@@ -581,6 +630,12 @@ ${m.items.map(item).join('\n')}
 <div class="container headsplit headsplit--hero">
 <h1 id="h1">Climate news, summed up weekly.</h1>
 <p class="lead">Headlines open the reporting. Summaries fold open below.</p>
+</div>
+</section>
+<section class="section--s" aria-labelledby="ex-h">
+<div class="container">
+<div class="headsplit"><h2 id="ex-h">Explainers.</h2><p class="lead">The longer reads, each in a few big numbers.</p></div>
+${explainerCards()}
 </div>
 </section>
 <div data-news-archive data-latest="${news[0].date}">
@@ -747,6 +802,7 @@ const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.
 write('index.html', home());
 for (const c of cities) write(`city/${c.slug}.html`, cityPage(c));
 write('cities.html', citiesPage());
+for (const e of explainers) write(`explainers/${e.slug}.html`, explainerPage(e));
 write('learn.html', learn());
 write('news.html', newsPage());
 write('give.html', give());
