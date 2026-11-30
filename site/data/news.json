@@ -1,0 +1,86 @@
+[
+ {
+  "date": "2026-11-22",
+  "title": "COP31 ends without its main deal",
+  "tag": "World",
+  "summary": "The UN climate talks in Antalya, Turkey, closed two days late without adopting the Antalya Pact. Its final draft never mentioned fossil fuels, so the EU and more than 30 other countries rejected it, while Russia and Saudi Arabia refused any fossil-fuel wording. A few technical decisions survived, including work on adaptation indicators.",
+  "sources": [
+   {
+    "name": "CNN",
+    "url": "https://www.cnn.com/2026/11/22/climate/cop31-summit-collapses-in-fossil-fuel-failure"
+   },
+   {
+    "name": "EnviroNews",
+    "url": "https://environewsnigeria.com/cop31-antalya-pact-rejected-but-some-decisions-survive"
+   },
+   {
+    "name": "Eco-Business",
+    "url": "https://www.eco-business.com/news/cop31-exposed-the-cracks-in-climate-negotiation-not-in-cooperation/"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-16",
+  "title": "El Niño held the Atlantic to one hurricane",
+  "tag": "Storms",
+  "summary": "The 2026 Atlantic season produced 10 named storms but only one hurricane, Isaias, which did not form until October. Florida Atlantic University researchers say a historically strong El Niño sheared storms apart over the Atlantic while fuelling record activity in the eastern Pacific. It is the first one-hurricane season since 1925.",
+  "sources": [
+   {
+    "name": "Florida Atlantic University",
+    "url": "https://www.fau.edu/science/news/el-nino-held-the-atlantic-to-one-hurricane-in-2026/index.php"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-10",
+  "title": "Fossil emissions dip; the 1.5°C budget nearly gone",
+  "tag": "Carbon",
+  "summary": "The Global Carbon Project expects fossil-fuel CO₂ to fall 0.4% this year, to 38.2 billion tonnes, mostly because the Iran conflict cut oil use. Counting deforestation, total CO₂ still reaches a record 43.3 billion tonnes. The budget left for 1.5°C is 150 billion tonnes from January 2027, under four years at this pace.",
+  "sources": [
+   {
+    "name": "Carbon Brief",
+    "url": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-06",
+  "title": "The warmest October on record",
+  "tag": "Temperature",
+  "summary": "Copernicus says October 2026 averaged 1.75°C above pre-industrial levels, the third month in a row above 1.5°C, as an exceptionally strong El Niño adds to human-caused warming. 2026 is now virtually certain to be the second calendar year above 1.5°C and most likely the second-warmest year measured.",
+  "sources": [
+   {
+    "name": "Copernicus",
+    "url": "https://climate.copernicus.eu/copernicus-warmest-october-record-2026-virtually-certain-exceed-15degc"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-05",
+  "title": "Phoenix area on pace for its deadliest heat year",
+  "tag": "Heat",
+  "summary": "Maricopa County had confirmed 511 heat deaths for 2026 by early November, with more than 200 more still under review. The county’s record is 645, set in 2023.",
+  "sources": [
+   {
+    "name": "AZFamily",
+    "url": "https://www.azfamily.com/2026/11/05/maricopa-county-pace-deadliest-year-heat-related-deaths/"
+   }
+  ]
+ },
+ {
+  "date": "2026-08-16",
+  "title": "Lake Powell hits a record low",
+  "tag": "Water",
+  "summary": "After a winter with little snow, Lake Powell fell to its lowest level on record in August, putting water and hydropower for millions at risk. Lake Mead hit its own record low the same month.",
+  "sources": [
+   {
+    "name": "PBS NewsHour",
+    "url": "https://www.pbs.org/newshour/nation/lake-powell-hits-record-low-threatening-key-water-and-electricity-supply-for-millions"
+   },
+   {
+    "name": "CU Boulder Getches-Wilkinson Center",
+    "url": "https://www.colorado.edu/center/gwc/2026/07/15/low-point-colorado-river-storage"
+   }
+  ]
+ }
+]

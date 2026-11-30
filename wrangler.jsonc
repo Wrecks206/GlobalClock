@@ -1,8 +1,9 @@
 {
-  // Static site served by Cloudflare Workers. Everything in ./public is the site.
+  // The Worker serves the whole site from one bundle (dist/site.json) that it copies from
+  // GitHub into KV. Deploys are automatic: push to main, and the cron below picks it up.
   "name": "globalclock",
+  "main": "worker/worker.js",
   "compatibility_date": "2026-11-19",
-  "assets": {
-    "directory": "./public"
-  }
+  "kv_namespaces": [{ "binding": "SITE", "id": "5b5e73e81dc24e4a971a0367d6da882d" }],
+  "triggers": { "crons": ["*/10 * * * *"] }
 }

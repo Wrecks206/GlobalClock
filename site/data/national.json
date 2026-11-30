@@ -1,0 +1,79 @@
+{
+ "asOf": "2026-11-29",
+ "budget": {
+  "t0": "2027-01-01T00:00:00Z",
+  "gt": 150,
+  "rateGt": 43.3,
+  "src": [
+   0,
+   1
+  ]
+ },
+ "alt": {
+  "t0": "2026-01-01T00:00:00Z",
+  "gt": 130,
+  "rateGt": 42,
+  "src": 2
+ },
+ "us": {
+  "mt": 4904,
+  "year": 2025,
+  "src": 3
+ },
+ "co2": {
+  "ppm": 432,
+  "when": "May 2026",
+  "pre": 280,
+  "src": 4
+ },
+ "usTemp": {
+  "f": 2.6,
+  "year": 2025,
+  "src": 5
+ },
+ "disasters": {
+  "n": 23,
+  "costB": 115,
+  "deaths": 276,
+  "year": 2025,
+  "src": 6
+ },
+ "october": {
+  "c": 1.75,
+  "src": 7
+ },
+ "sources": [
+  {
+   "t": "Carbon Brief (Hausfather and Friedlingstein): Global Carbon Budget 2026 analysis, 10 November 2026",
+   "u": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use"
+  },
+  {
+   "t": "University of Exeter: Fossil CO2 emissions decrease in 2026 (Global Carbon Budget release)",
+   "u": "https://www.eurekalert.org/news-releases/1150611"
+  },
+  {
+   "t": "Forster et al. (2026): Indicators of Global Climate Change 2025, Earth System Science Data 18, 3889",
+   "u": "https://essd.copernicus.org/articles/18/3889/2026/"
+  },
+  {
+   "t": "US Energy Information Administration: US energy-related CO2 emissions, 2025",
+   "u": "https://www.eia.gov/environment/emissions/carbon/"
+  },
+  {
+   "t": "UC San Diego (Scripps): Annual carbon dioxide peak reaches 432 parts per million",
+   "u": "https://today.ucsd.edu/story/annual-carbon-dioxide-peak-reaches-432-parts-per-million"
+  },
+  {
+   "t": "NOAA NCEI: National climate report for 2025",
+   "u": "https://www.ncei.noaa.gov/news/national-climate-202513"
+  },
+  {
+   "t": "Climate Central: US billion-dollar weather and climate disasters in 2025",
+   "u": "https://www.climatecentral.org/report/us-billion-dollar-weather-and-climate-disasters-2025"
+  },
+  {
+   "t": "Copernicus: Warmest October on record, 2026 virtually certain to exceed 1.5°C",
+   "u": "https://climate.copernicus.eu/copernicus-warmest-october-record-2026-virtually-certain-exceed-15degc"
+  }
+ ]
+}

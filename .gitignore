@@ -1,4 +1,5 @@
 node_modules/
-.hallmark/
+.hallmark/shots/
+dist/www/.hallmark/
 .DS_Store
 .wrangler/

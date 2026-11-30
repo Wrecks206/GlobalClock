@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Warming Clock: live climate clocks for 21 US cities</title>
+<meta name="description" content="Live, cited countdowns for the 1.5°C carbon budget and 21 American cities, from New York’s rising harbor to Phoenix’s heat.">
+<link rel="canonical" href="__ORIGIN__/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Global Warming Clock">
+<meta property="og:title" content="Global Warming Clock: live climate clocks for 21 US cities">
+<meta property="og:description" content="Live, cited countdowns for the 1.5°C carbon budget and 21 American cities, from New York’s rising harbor to Phoenix’s heat.">
+<meta property="og:url" content="__ORIGIN__/">
+<meta property="og:image" content="__ORIGIN__/img/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/hanken-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=a189e4469e">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<div class="container bar__in">
+<a class="wordmark" href="/" aria-label="Global Warming Clock, home">Global Warming Clock</a>
+<form class="find" role="search" action="/search" method="get">
+<label class="visually-hidden" for="find">Find a city</label>
+<input id="find" name="q" type="search" placeholder="Find a city" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list">
+<kbd class="find__key" aria-hidden="true">/</kbd>
+<ul class="find__list" id="find-list" role="listbox" aria-label="Matching cities" hidden></ul>
+</form>
+<nav class="bar__nav" aria-label="Sections"><a href="/#cities">Cities</a><a href="/learn">Learn</a><a href="/news">News</a><a href="/give">Give</a><a href="/about">About</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+<div class="container hero__grid">
+<div class="hero__text">
+<h1 id="h1">The clock is running in every city.</h1>
+<p class="lead">Live, sourced clocks for the carbon budget and 21 American cities.</p>
+<div class="actions"><a class="btn btn--primary" href="#map" data-focus-find>Find your city</a><a class="btn" href="/about#how">How the clocks work</a></div>
+</div>
+<figure class="sheet" aria-labelledby="clock-title">
+<div class="sheet__head"><h2 class="sheet__title" id="clock-title">The America clock</h2><time class="sheet__date" data-today datetime="2026-11-29">29 November 2026</time></div>
+<table class="ledger">
+<tr class="lead-row stack"><th scope="row">The world’s 1.5°C carbon budget runs out in</th><td><p class="readout readout--xl readout--accent" role="timer" data-clock data-mode="budget-time" data-t0="2027-01-01T00:00:00Z" data-gt="150" data-rate="43.3"><span class="u">June 2030, at 2026’s pace</span></p></td></tr>
+<tr><th scope="row">Tonnes of CO₂ left in it</th><td><p class="readout readout--m" data-clock data-mode="budget-tonnes" data-t0="2027-01-01T00:00:00Z" data-gt="150" data-rate="43.3"><span class="u">150 billion on 1 January 2027</span></p></td></tr>
+<tr><th scope="row">US emissions so far this year, at 2025’s pace</th><td><p class="readout readout--m" data-clock data-mode="us-ytd" data-mt="4904"><span class="u">4,904 million tonnes in 2025</span></p></td></tr>
+</table>
+<figcaption class="sheet__foot"><span><a href="https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use" rel="noopener">Global Carbon Budget 2026</a> and <a href="https://www.eia.gov/environment/emissions/carbon/" rel="noopener">EIA</a></span><button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button></figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section--s" id="map" aria-labelledby="map-h">
+<div class="container">
+<div class="headsplit"><h2 id="map-h">Pick a city on the map.</h2><p class="lead">Every pin opens that city’s own clock: rising seas, heat, fire, water.</p></div>
+<div class="map__grid">
+<div class="map__frame" data-map>
+<div class="mapflat" aria-hidden="true"><span class="mapflat__fill"></span><span class="mapflat__lines"></span></div>
+<ul class="pins" aria-label="Cities on the map">
+<li><a class="pin" href="/city/anchorage" data-id="anchorage" style="--x:11.52%;--y:89.23%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Anchorage</span></a></li>
+<li><a class="pin" href="/city/atlanta" data-id="atlanta" style="--x:73.33%;--y:66.41%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Atlanta</span></a></li>
+<li><a class="pin" href="/city/boston" data-id="boston" style="--x:93.20%;--y:27.39%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Boston</span></a></li>
+<li><a class="pin" href="/city/charleston" data-id="charleston" style="--x:82.18%;--y:68.02%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Charleston</span></a></li>
+<li><a class="pin" href="/city/chicago" data-id="chicago" style="--x:65.46%;--y:37.07%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Chicago</span></a></li>
+<li><a class="pin" href="/city/dallas" data-id="dallas" style="--x:49.53%;--y:72.21%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Dallas</span></a></li>
+<li><a class="pin" href="/city/denver" data-id="denver" style="--x:35.16%;--y:44.90%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Denver</span></a></li>
+<li><a class="pin" href="/city/honolulu" data-id="honolulu" style="--x:27.38%;--y:90.03%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Honolulu</span></a></li>
+<li><a class="pin" href="/city/houston" data-id="houston" style="--x:52.35%;--y:83.48%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Houston</span></a></li>
+<li><a class="pin" href="/city/las-vegas" data-id="las-vegas" style="--x:15.69%;--y:53.79%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Las Vegas</span></a></li>
+<li><a class="pin" href="/city/los-angeles" data-id="los-angeles" style="--x:8.90%;--y:59.52%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Los Angeles</span></a></li>
+<li><a class="pin" href="/city/miami" data-id="miami" style="--x:84.38%;--y:93.85%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Miami</span></a></li>
+<li><a class="pin" href="/city/new-orleans" data-id="new-orleans" style="--x:63.02%;--y:82.18%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">New Orleans</span></a></li>
+<li><a class="pin" href="/city/new-york" data-id="new-york" style="--x:89.20%;--y:35.36%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">New York</span></a></li>
+<li><a class="pin" href="/city/norfolk" data-id="norfolk" style="--x:87.18%;--y:50.95%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Norfolk</span></a></li>
+<li><a class="pin" href="/city/philadelphia" data-id="philadelphia" style="--x:87.61%;--y:38.87%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Philadelphia</span></a></li>
+<li><a class="pin" href="/city/phoenix" data-id="phoenix" style="--x:20.23%;--y:65.54%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Phoenix</span></a></li>
+<li><a class="pin" href="/city/san-francisco" data-id="san-francisco" style="--x:3.57%;--y:42.85%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">San Francisco</span></a></li>
+<li><a class="pin" href="/city/seattle" data-id="seattle" style="--x:10.01%;--y:7.59%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Seattle</span></a></li>
+<li><a class="pin" href="/city/tampa-bay" data-id="tampa-bay" style="--x:78.92%;--y:87.03%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Tampa Bay</span></a></li>
+<li><a class="pin" href="/city/washington-dc" data-id="washington-dc" style="--x:84.86%;--y:43.82%"><span class="pin__dot" aria-hidden="true"></span><span class="pin__name">Washington</span></a></li>
+</ul>
+</div>
+<aside class="sheet map__panel" data-panel aria-label="The selected city’s clock">
+<p class="panel__city" data-p="city">New York City, NY</p>
+<p class="panel__risk" data-p="risk">Sea level</p>
+<p class="readout readout--l panel__clock" role="timer" data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00" data-label-for="panel-label" data-next="panel-next"><span class="u">until 2050</span></p>
+<p class="panel__label" id="panel-label" data-p="label">until the 2050s begin</p>
+<p class="panel__next" data-p="nextline" hidden>Next one in <span class="num" id="panel-next">00:00</span></p>
+<p class="panel__means" data-p="means">The middle of the New York City Panel on Climate Change’s range for that decade: 14 to 19 inches above the 1995 to 2014 average.</p>
+<p class="panel__go"><a data-p="go" href="/city/new-york">Open the New York clock</a></p>
+</aside>
+</div>
+<p class="caption map__hint" data-map-hint hidden>Drag the map to tilt and turn it.</p>
+</div>
+</section>
+
+<section class="section--s" aria-labelledby="pair-h">
+<div class="container">
+<div class="headsplit"><h2 id="pair-h">New York and New Orleans.</h2><p class="lead">The two cities this project started with: one rising, one sinking.</p></div>
+<div class="pair">
+<article class="sheet">
+<div class="sheet__head"><h3 class="sheet__title">New York City</h3><span class="sheet__date">Sea level</span></div>
+<p class="readout readout--xl panel__clock" role="timer" data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00"><span class="u">until 2050</span></p>
+<p class="panel__label">until the 2050s begin</p>
+<p class="pair__fact">14 to 19 inches above the 1995 to 2014 average: the middle of the city panel’s range.</p>
+<p class="pair__go"><a href="/city/new-york">Open the New York clock</a></p>
+</article>
+<article class="sheet">
+<div class="sheet__head"><h3 class="sheet__title">New Orleans</h3><span class="sheet__date">Land loss</span></div>
+<p class="readout readout--xl readout--accent panel__clock" role="timer" data-clock data-mode="rate" data-per="100" data-tz="-6" data-unit="football fields" data-next="pair-next"><span class="u">one every 100 minutes</span></p>
+<p class="panel__label">of coastal Louisiana lost since 1 January; the next one goes in <span class="num" id="pair-next">100:00</span></p>
+<p class="pair__fact">The coast lost about 2,006 square miles from 1932 to 2016, a quarter of its land.</p>
+<p class="pair__go"><a href="/city/new-orleans">Open the New Orleans clock</a></p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" id="cities" aria-labelledby="ix-h">
+<div class="container">
+<div class="headsplit"><h2 id="ix-h">All 21 clocks.</h2><p class="lead">The soonest deadline is in Las Vegas. Each clock runs live on its page.</p></div>
+<div class="ixgrid sheet">
+<table class="clocks"><caption>Counting down</caption><thead><tr><th scope="col">City</th><th scope="col" class="num">Time left</th></tr></thead><tbody>
+<tr class="is-lead"><th scope="row"><a href="/city/las-vegas">Las Vegas</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2027-01-01T00:00:00-08:00" data-after="since Nevada’s decorative-grass ban started" data-compact><span class="u">until 2027</span></span></td></tr>
+<tr><th scope="row"><a href="/city/phoenix">Phoenix</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2030-01-01T00:00:00-07:00" data-compact><span class="u">until 2030</span></span></td></tr>
+<tr><th scope="row"><a href="/city/dallas">Dallas</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2036-01-01T00:00:00-06:00" data-compact><span class="u">until 2036</span></span></td></tr>
+<tr><th scope="row"><a href="/city/miami">Miami</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2040-01-01T00:00:00-05:00" data-compact><span class="u">until 2040</span></span></td></tr>
+<tr><th scope="row"><a href="/city/washington-dc">Washington</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2045-01-01T00:00:00-05:00" data-compact><span class="u">until 2045</span></span></td></tr>
+<tr><th scope="row"><a href="/city/new-york">New York</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00" data-compact><span class="u">until 2050</span></span></td></tr>
+<tr><th scope="row"><a href="/city/boston">Boston</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00" data-compact><span class="u">until 2050</span></span></td></tr>
+<tr><th scope="row"><a href="/city/charleston">Charleston</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00" data-compact><span class="u">until 2050</span></span></td></tr>
+<tr><th scope="row"><a href="/city/tampa-bay">Tampa Bay</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00" data-compact><span class="u">until 2050</span></span></td></tr>
+<tr><th scope="row"><a href="/city/chicago">Chicago</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-06:00" data-compact><span class="u">until 2050</span></span></td></tr>
+<tr><th scope="row"><a href="/city/san-francisco">San Francisco</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-08:00" data-compact><span class="u">until 2050</span></span></td></tr>
+<tr><th scope="row"><a href="/city/honolulu">Honolulu</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-10:00" data-compact><span class="u">until 2050</span></span></td></tr>
+<tr><th scope="row"><a href="/city/atlanta">Atlanta</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2053-01-01T00:00:00-05:00" data-compact><span class="u">until 2053</span></span></td></tr>
+<tr><th scope="row"><a href="/city/norfolk">Norfolk</a></th><td class="num"><span data-clock data-mode="countdown" data-at="2075-01-01T00:00:00-05:00" data-compact><span class="u">until 2075</span></span></td></tr>
+</tbody></table>
+<table class="clocks"><caption>Counting up</caption><thead><tr><th scope="col">City</th><th scope="col" class="num">So far</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/city/new-orleans">New Orleans</a></th><td class="num"><span data-clock data-mode="rate" data-per="100" data-tz="-6" data-unit="football fields" data-compact><span class="u">one every 100 minutes</span></span></td></tr>
+<tr><th scope="row"><a href="/city/los-angeles">Los Angeles</a></th><td class="num"><span data-clock data-mode="since" data-at="2025-01-07T10:30:00-08:00" data-compact><span class="u">since 2025</span></span></td></tr>
+<tr><th scope="row"><a href="/city/denver">Denver</a></th><td class="num"><span data-clock data-mode="since" data-at="2021-12-30T11:09:00-07:00" data-compact><span class="u">since 2021</span></span></td></tr>
+<tr><th scope="row"><a href="/city/philadelphia">Philadelphia</a></th><td class="num"><span data-clock data-mode="since" data-at="2021-09-02T00:00:00-04:00" data-compact><span class="u">since 2021</span></span></td></tr>
+<tr><th scope="row"><a href="/city/seattle">Seattle</a></th><td class="num"><span data-clock data-mode="since" data-at="2021-06-28T15:00:00-07:00" data-compact><span class="u">since 2021</span></span></td></tr>
+<tr><th scope="row"><a href="/city/anchorage">Anchorage</a></th><td class="num"><span data-clock data-mode="since" data-at="2019-07-04T17:00:00-08:00" data-compact><span class="u">since 2019</span></span></td></tr>
+<tr><th scope="row"><a href="/city/houston">Houston</a></th><td class="num"><span data-clock data-mode="since" data-at="2017-08-25T22:00:00-05:00" data-compact><span class="u">since 2017</span></span></td></tr>
+</tbody></table>
+</div>
+</div>
+</section>
+
+<section class="section--l" aria-labelledby="chart-h">
+<div class="container">
+<div class="headsplit"><h2 id="chart-h">At this pace, zero by 2030.</h2><p class="lead">The 1.5°C budget, if the world keeps emitting 43.3 billion tonnes a year.</p></div>
+<figure class="chart">
+<svg class="chart__svg chart__svg--wide" viewBox="0 0 1200 420" role="img" aria-label="Line chart. At 2026 emission rates the remaining 1.5°C carbon budget falls from about 154 billion tonnes today to zero in June 2030 (Global Carbon Budget 2026). A lower estimate, from Forster and colleagues, reaches zero in February 2029.">
+<g class="grid axis"><line x1="64" x2="1176" y1="364.0" y2="364.0"/><text x="54" y="368.0" text-anchor="end">0</text><line x1="64" x2="1176" y1="279.0" y2="279.0"/><text x="54" y="283.0" text-anchor="end">50</text><line x1="64" x2="1176" y1="194.0" y2="194.0"/><text x="54" y="198.0" text-anchor="end">100</text><line x1="64" x2="1176" y1="109.0" y2="109.0"/><text x="54" y="113.0" text-anchor="end">150</text><line x1="64" x2="1176" y1="24.0" y2="24.0"/><text x="54" y="28.0" text-anchor="end">200</text><text x="108.6" y="392" text-anchor="middle">2027</text><text x="375.2" y="392" text-anchor="middle">2028</text><text x="642.6" y="392" text-anchor="middle">2029</text><text x="909.3" y="392" text-anchor="middle">2030</text><text x="1176.0" y="392" text-anchor="middle">2031</text></g>
+<line class="zero" x1="64" x2="1176" y1="364.0" y2="364.0"/>
+<path class="ghost" d="M84.8 208.0 L667.9 364.0"/>
+<path class="series" d="M84.8 102.5 L1033.0 364.0"/>
+<g class="mark">
+<circle class="dot" cx="84.8" cy="102.5" r="5"/>
+<text class="strong" x="96.8" y="90.5">Today: 154 billion tonnes</text>
+<circle class="dot" cx="1033.0" cy="364.0" r="5"/>
+<text class="strong" x="1033.0" y="350.0" text-anchor="middle">Zero: June 2030</text>
+<circle class="dot dot--ink" cx="84.8" cy="208.0" r="4"/>
+<circle class="dot dot--ink" cx="667.9" cy="364.0" r="4"/>
+<text x="96.8" y="232.0">Lower estimate: 92 billion tonnes, zero in February 2029</text>
+</g>
+</svg>
+<svg class="chart__svg chart__svg--narrow" viewBox="0 0 400 340" role="img" aria-label="Line chart. At 2026 emission rates the remaining 1.5°C carbon budget falls from about 154 billion tonnes today to zero in June 2030 (Global Carbon Budget 2026). A lower estimate, from Forster and colleagues, reaches zero in February 2029.">
+<g class="grid axis"><line x1="44" x2="388" y1="284.0" y2="284.0"/><text x="34" y="288.0" text-anchor="end">0</text><line x1="44" x2="388" y1="219.0" y2="219.0"/><text x="34" y="223.0" text-anchor="end">50</text><line x1="44" x2="388" y1="154.0" y2="154.0"/><text x="34" y="158.0" text-anchor="end">100</text><line x1="44" x2="388" y1="89.0" y2="89.0"/><text x="34" y="93.0" text-anchor="end">150</text><line x1="44" x2="388" y1="24.0" y2="24.0"/><text x="34" y="28.0" text-anchor="end">200</text><text x="57.8" y="312" text-anchor="middle">2027</text><text x="223.0" y="312" text-anchor="middle">2029</text><text x="388.0" y="312" text-anchor="middle">2031</text></g>
+<line class="zero" x1="44" x2="388" y1="284.0" y2="284.0"/>
+<path class="ghost" d="M50.4 164.7 L230.8 284.0"/>
+<path class="series" d="M50.4 84.0 L343.8 284.0"/>
+<g class="mark short">
+<circle class="dot" cx="50.4" cy="84.0" r="5"/>
+<text class="strong" x="62.4" y="72.0">Today: 154</text>
+<circle class="dot" cx="343.8" cy="284.0" r="5"/>
+<text class="strong" x="343.8" y="270.0" text-anchor="end">Zero: Jun 2030</text>
+<circle class="dot dot--ink" cx="50.4" cy="164.7" r="4"/>
+<circle class="dot dot--ink" cx="230.8" cy="284.0" r="4"/>
+<text x="62.4" y="188.7">Lower estimate: 92</text>
+</g>
+</svg>
+<figcaption class="caption">Billion tonnes of CO₂ left for an even chance of 1.5°C, as of 29 November 2026. Solid line: <a href="https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use" rel="noopener">Global Carbon Budget 2026</a>. Dashed: <a href="https://essd.copernicus.org/articles/18/3889/2026/" rel="noopener">Forster et al. 2026</a>.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section" aria-labelledby="news-h">
+<div class="container">
+<div class="headsplit"><h2 id="news-h">This week’s climate news.</h2><p class="lead">Short summaries, each linked to its reporting. <a href="/news">Read all of them</a></p></div>
+<ol class="rows" data-news data-limit="3" data-latest="2026-11-22">
+<li><div class="rows__key"><time datetime="2026-11-22">22 November 2026</time></div><div class="rows__body"><h3 class="rows__title"><a href="/news#n-2026-11-22-cop31-ends-without-its-main-deal">COP31 ends without its main deal</a></h3><p class="rows__src">Source: CNN, EnviroNews, Eco-Business</p></div></li>
+<li><div class="rows__key"><time datetime="2026-11-16">16 November 2026</time></div><div class="rows__body"><h3 class="rows__title"><a href="/news#n-2026-11-16-el-nino-held-the-atlantic-to-one-hurrica">El Niño held the Atlantic to one hurricane</a></h3><p class="rows__src">Source: Florida Atlantic University</p></div></li>
+<li><div class="rows__key"><time datetime="2026-11-10">10 November 2026</time></div><div class="rows__body"><h3 class="rows__title"><a href="/news#n-2026-11-10-fossil-emissions-dip-the-1-5-c-budget-ne">Fossil emissions dip; the 1.5°C budget nearly gone</a></h3><p class="rows__src">Source: Carbon Brief</p></div></li>
+</ol>
+</div>
+</section>
+
+<section class="section--s" aria-labelledby="learn-h">
+<div class="container">
+<div class="headsplit"><h2 id="learn-h">Test what you know.</h2><p class="lead">Fifty flashcards, every answer sourced. <a href="/learn">Open all five decks</a></p></div>
+<div class="cards3">
+<article class="sheet hcard" data-reveal>
+<h3 class="hcard__q">How much CO₂ can the world still emit for an even chance of holding warming to 1.5°C?</h3>
+<div class="hcard__a" data-reveal-body><p>About 150 billion tonnes, counted from the start of 2027.</p><p class="card__src">Source: <a href="https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use" rel="noopener">Carbon Brief: Global Carbon Budget 2026</a></p></div>
+<p class="hcard__go" data-reveal-button></p>
+</article>
+<article class="sheet hcard" data-reveal>
+<h3 class="hcard__q">Which East Coast city has the fastest sea-level rise?</h3>
+<div class="hcard__a" data-reveal-body><p>Norfolk, Virginia: 5.38 mm a year at Sewells Point.</p><p class="card__src">Source: <a href="https://www.whro.org/2023-03-08/sea-level-rise-report-card-from-vims-shows-norfolk-rate-accelerating" rel="noopener">WHRO: VIMS sea level report card</a></p></div>
+<p class="hcard__go" data-reveal-button></p>
+</article>
+<article class="sheet hcard" data-reveal>
+<h3 class="hcard__q">On how many days did Phoenix reach 110°F in 2024?</h3>
+<div class="hcard__a" data-reveal-body><p>70. The 1991 to 2020 average is 21.</p><p class="card__src">Source: <a href="https://www.weather.gov/psr/YearinReview2024" rel="noopener">NWS Phoenix: 2024 year in review</a></p></div>
+<p class="hcard__go" data-reveal-button></p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="band--ink" aria-labelledby="give-h">
+<div class="container giveband">
+<div>
+<h2 id="give-h">Where your donation goes.</h2>
+<p class="lead">Through GoFundMe, straight to Clean Air Task Force.</p>
+<div class="actions"><a class="btn" href="https://www.gofundme.com/charity/clean-air-task-force-inc" rel="noopener">Donate on GoFundMe</a><a class="btn" href="/give">Why this charity</a></div>
+</div>
+<div>
+<dl>
+<div><dt>Years in a row on Giving Green’s top list</dt><dd>7</dd></div>
+</dl>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="container foot__grid">
+<div class="foot__letter">
+<p>I built these clocks so the numbers behind climate change have a place and a date. Every figure links to where it came from. If one is wrong, <a href="https://www.linkedin.com/in/christopherdudley1" rel="noopener">tell me on LinkedIn</a>.</p>
+<p class="foot__sig">Christopher Dudley</p>
+<p class="foot__date">New York, <time datetime="2026-11-29">29 November 2026</time></p>
+</div>
+<ul class="foot__links">
+<li><a href="/#map">Map</a></li><li><a href="/#cities">Every clock</a></li><li><a href="/learn">Learn</a></li><li><a href="/news">News</a></li><li><a href="/give">Give</a></li><li><a href="/about">About</a></li>
+</ul>
+<p class="foot__legal">News summaries are drafted by Claude, an AI model. Figures checked on 29 November 2026.</p>
+</div>
+</footer>
+<script type="application/json" id="cities-index">[{"slug":"new-york","name":"New York City","short":"New York","state":"NY","risk":"Sea level","alt":"nyc manhattan brooklyn queens bronx staten"},{"slug":"new-orleans","name":"New Orleans","short":"New Orleans","state":"LA","risk":"Land loss","alt":"nola"},{"slug":"miami","name":"Miami","short":"Miami","state":"FL","risk":"Sea level","alt":""},{"slug":"houston","name":"Houston","short":"Houston","state":"TX","risk":"Extreme rain","alt":""},{"slug":"phoenix","name":"Phoenix","short":"Phoenix","state":"AZ","risk":"Heat","alt":""},{"slug":"los-angeles","name":"Los Angeles","short":"Los Angeles","state":"CA","risk":"Wildfire","alt":"la"},{"slug":"seattle","name":"Seattle","short":"Seattle","state":"WA","risk":"Heat","alt":""},{"slug":"chicago","name":"Chicago","short":"Chicago","state":"IL","risk":"Heat","alt":""},{"slug":"boston","name":"Boston","short":"Boston","state":"MA","risk":"Sea level","alt":""},{"slug":"denver","name":"Denver","short":"Denver","state":"CO","risk":"Fire and water","alt":"boulder colorado"},{"slug":"las-vegas","name":"Las Vegas","short":"Las Vegas","state":"NV","risk":"Heat and water","alt":""},{"slug":"san-francisco","name":"San Francisco","short":"San Francisco","state":"CA","risk":"Sea level","alt":""},{"slug":"washington-dc","name":"Washington, DC","short":"Washington","state":"DC","risk":"Tidal flooding","alt":"dc district columbia"},{"slug":"charleston","name":"Charleston","short":"Charleston","state":"SC","risk":"Tidal flooding","alt":""},{"slug":"norfolk","name":"Norfolk","short":"Norfolk","state":"VA","risk":"Sea level","alt":""},{"slug":"tampa-bay","name":"Tampa Bay","short":"Tampa Bay","state":"FL","risk":"Storm surge","alt":"tampa st petersburg clearwater"},{"slug":"dallas","name":"Dallas","short":"Dallas","state":"TX","risk":"Heat","alt":""},{"slug":"atlanta","name":"Atlanta","short":"Atlanta","state":"GA","risk":"Heat","alt":""},{"slug":"philadelphia","name":"Philadelphia","short":"Philadelphia","state":"PA","risk":"River flooding","alt":""},{"slug":"honolulu","name":"Honolulu","short":"Honolulu","state":"HI","risk":"Sea level","alt":"hawaii oahu maui lahaina"},{"slug":"anchorage","name":"Anchorage","short":"Anchorage","state":"AK","risk":"Heat","alt":""}]</script>
+<script src="/js/clock.js?v=6bc44f9831" defer></script>
+<script src="/js/find.js?v=f0f92b780f" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous" defer></script>
+<script src="/js/map.js?v=5f8009641d" defer></script>
+<script src="/js/reveal.js?v=64db4287d8" defer></script>
+<script src="/js/news.js?v=41cc52c05f" defer></script>
+</body>
+</html>
