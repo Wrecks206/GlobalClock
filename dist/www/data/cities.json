@@ -16,29 +16,33 @@
    "mode": "countdown",
    "at": "2050-01-01T00:00:00-05:00",
    "label": "until the 2050s begin",
-   "means": "The middle of the New York City Panel on Climate Change’s range for that decade: 14 to 19 inches above the 1995 to 2014 average.",
+   "means": "Above the 1995 to 2014 average: the middle of the city climate panel’s range.",
    "src": 0
   },
   "facts": [
    {
     "k": "Measured",
-    "t": "Sea level here has risen more than a foot since 1900, about twice the global rate, and more than 4 mm a year over the last decade.",
-    "src": 1
+    "t": "Sea level here has risen over a foot since 1900, about twice the global rate.",
+    "src": 1,
+    "n": "1 ft+"
    },
    {
     "k": "Recent",
-    "t": "On 1 September 2021, Ida dropped 3.15 inches on Central Park in one hour, the most since records began in 1870. At least 13 New Yorkers died, most in basement apartments.",
-    "src": 2
+    "t": "Ida’s rain in one hour in Central Park on 1 September 2021, a record. At least 13 died.",
+    "src": 2,
+    "n": "3.15 in"
    },
    {
     "k": "Projected",
-    "t": "By the 2080s the middle range is 25 to 39 inches. The high end reaches about 5 feet by 2100.",
-    "src": 0
+    "t": "The middle range for the 2080s. The high end reaches about 5 feet by 2100.",
+    "src": 0,
+    "n": "25 to 39 in"
    },
    {
     "k": "Being done",
-    "t": "The $1.45 billion East Side Coastal Resiliency project is building 2.4 miles of flood protection for 110,000 residents, from Montgomery Street to East 25th Street.",
-    "src": 4
+    "t": "East Side Coastal Resiliency: 2.4 miles of flood protection for 110,000 residents.",
+    "src": 4,
+    "n": "$1.45B"
    }
   ],
   "chart": {
@@ -101,29 +105,33 @@
    "perUnit": "minutes",
    "unit": "football fields",
    "label": "of coastal Louisiana lost since 1 January",
-   "means": "Counted at the US Geological Survey’s 2010 to 2016 average: one football field of land every 100 minutes.",
+   "means": "Counted from 1 January at the US Geological Survey’s 2010 to 2016 average.",
    "src": 0
   },
   "facts": [
    {
     "k": "Measured",
-    "t": "Coastal Louisiana lost about 2,006 square miles of land from 1932 to 2016, roughly a quarter of what it had.",
-    "src": 0
+    "t": "Coastal Louisiana’s land loss from 1932 to 2016, about a quarter of what it had.",
+    "src": 0,
+    "n": "2,006 sq mi"
    },
    {
     "k": "Slower, not stopped",
-    "t": "At the worst of it the coast lost a football field every 34 minutes. The 2010 to 2016 pace was one every 100.",
-    "src": 1
+    "t": "At its worst, a football field went every 34 minutes. From 2010 to 2016, every 100.",
+    "src": 1,
+    "n": "34 min"
    },
    {
     "k": "Projected",
-    "t": "NOAA projects 14 to 18 inches of sea-level rise on the Gulf Coast by 2050, the most of any US coast.",
-    "src": 2
+    "t": "NOAA’s sea-level rise for the Gulf Coast by 2050, the most of any US coast.",
+    "src": 2,
+    "n": "14 to 18 in"
    },
    {
     "k": "Being done",
-    "t": "After Katrina, Congress paid $14.5 billion for a 130-mile ring of levees, gates and pumps around greater New Orleans. It held in Ida in 2021.",
-    "src": 3
+    "t": "After Katrina: a 130-mile ring of levees, gates and pumps. It held during Ida in 2021.",
+    "src": 3,
+    "n": "$14.5B"
    }
   ],
   "chart": {
@@ -184,18 +192,21 @@
   "facts": [
    {
     "k": "Measured",
-    "t": "The Key West tide gauge recorded about 6 inches of rise from 2000 to 2023.",
-    "src": 1
+    "t": "Rise at the Key West tide gauge from 2000 to 2023.",
+    "src": 1,
+    "n": "6 in"
    },
    {
     "k": "Projected",
-    "t": "By 2070: 21 to 54 inches. By 2120: 40 to 136 inches.",
-    "src": 0
+    "t": "The Compact’s range for 2070. For 2120 it is 40 to 136 inches.",
+    "src": 0,
+    "n": "21 to 54 in"
    },
    {
     "k": "Being done",
-    "t": "In 2021 Miami-Dade named Jane Gilbert the first chief heat officer in the US.",
-    "src": 2
+    "t": "Miami-Dade named Jane Gilbert the first chief heat officer in the US.",
+    "src": 2,
+    "n": "2021"
    }
   ],
   "chart": {
@@ -252,27 +263,30 @@
    "mode": "since",
    "at": "2017-08-25T22:00:00-05:00",
    "label": "since Hurricane Harvey made landfall",
-   "means": "Harvey came ashore on 25 August 2017. A year later to the day, Harris County voted on its flood bond.",
+   "means": "Harvey came ashore on 25 August 2017; a year later, voters passed a flood bond.",
    "src": 3
   },
   "facts": [
    {
     "k": "Measured",
-    "t": "Harvey dropped more than 50 inches on parts of the Houston area, about 60 at the wettest gauge.",
-    "src": 0
+    "t": "Harvey’s rain at the wettest gauge. Parts of the Houston area got over 50 inches.",
+    "src": 0,
+    "n": "60 in"
    },
    {
     "k": "Projected",
-    "t": "What NOAA once called a 100-year storm in Houston is now closer to a 25-year storm.",
-    "src": 0
+    "t": "What NOAA once called Houston’s 100-year storm is now closer to a 25-year storm.",
+    "src": 0,
+    "n": "25-year"
    },
    {
     "k": "Being done",
-    "t": "In August 2018 Harris County voters approved a $2.5 billion flood bond. In 2025 officials said it was $1.3 billion short.",
+    "t": "Harris County’s 2018 flood bond. In 2025 officials said it was $1.3 billion short.",
     "src": [
      1,
      2
-    ]
+    ],
+    "n": "$2.5B"
    }
   ],
   "chart": {
@@ -326,24 +340,27 @@
    "mode": "countdown",
    "at": "2030-01-01T00:00:00-07:00",
    "label": "until 2030",
-   "means": "Phoenix’s deadline to shade a quarter of the city with trees: 25% tree canopy by 2030.",
+   "means": "The city’s goal: 25% tree canopy by 2030.",
    "src": 3
   },
   "facts": [
    {
     "k": "Measured",
-    "t": "2024 also brought 113 straight days at or above 100°F, from 27 May to 16 September, and the city’s hottest year on record.",
-    "src": 0
+    "t": "In a row at or above 100°F in 2024, Phoenix’s hottest year on record.",
+    "src": 0,
+    "n": "113 days"
    },
    {
     "k": "Deaths",
-    "t": "Maricopa County counted 645 heat deaths in 2023. In early November 2026, this year’s count stood at 511 confirmed, with more than 200 still under review.",
-    "src": 1
+    "t": "Maricopa County heat deaths in 2023. By early November 2026: 511 confirmed, over 200 under review.",
+    "src": 1,
+    "n": "645"
    },
    {
     "k": "Being done",
-    "t": "In 2021 Phoenix opened the first publicly funded heat office in the US.",
-    "src": 2
+    "t": "Phoenix opened the first publicly funded heat office in the US.",
+    "src": 2,
+    "n": "2021"
    }
   ],
   "chart": {
@@ -407,18 +424,21 @@
   "facts": [
    {
     "k": "Palisades",
-    "t": "23,448 acres burned, 6,837 structures destroyed, 12 deaths.",
-    "src": 0
+    "t": "Structures destroyed. 23,448 acres burned and 12 people died.",
+    "src": 0,
+    "n": "6,837"
    },
    {
     "k": "Eaton",
-    "t": "14,021 acres burned, 9,414 structures destroyed, 19 deaths.",
-    "src": 0
+    "t": "Structures destroyed. 14,021 acres burned and 19 people died.",
+    "src": 0,
+    "n": "9,414"
    },
    {
     "k": "Cost",
-    "t": "About $61.2 billion, the costliest wildfire disaster on the US record and one of 23 billion-dollar disasters in 2025.",
-    "src": 1
+    "t": "The costliest wildfire disaster on the US record, one of 23 billion-dollar disasters in 2025.",
+    "src": 1,
+    "n": "$61.2B"
    }
   ],
   "chart": {
@@ -470,13 +490,15 @@
   "facts": [
    {
     "k": "Measured",
-    "t": "The heat dome brought three straight days of 100°F or more, a first for the city.",
-    "src": 0
+    "t": "In a row at 100°F or more during the heat dome, a first for Seattle.",
+    "src": 0,
+    "n": "3 days"
    },
    {
     "k": "Projected",
-    "t": "NOAA projects 4 to 8 inches of sea-level rise on the West Coast by 2050.",
-    "src": 1
+    "t": "NOAA’s projected sea-level rise for the West Coast by 2050.",
+    "src": 1,
+    "n": "4 to 8 in"
    }
   ],
   "sources": [
@@ -507,19 +529,21 @@
    "mode": "countdown",
    "at": "2050-01-01T00:00:00-06:00",
    "label": "until 2050",
-   "means": "First Street’s high-end projection for Cook County: up to 16 days a year that feel like 100°F or hotter.",
+   "means": "First Street’s high end for Cook County: 16 days a year that feel like 100°F.",
    "src": 0
   },
   "facts": [
    {
     "k": "Recent",
-    "t": "On 30 June 2026 the Weather Service put Cook County under an Extreme Heat Warning, with heat indexes of 100 to 105.",
-    "src": 1
+    "t": "Heat indexes on 30 June 2026, when Cook County was under an Extreme Heat Warning.",
+    "src": 1,
+    "n": "100 to 105°F"
    },
    {
     "k": "Projected",
-    "t": "Every collar county is expected to see more than a dozen such days a year by 2050 on the high end.",
-    "src": 0
+    "t": "A year that feel like 100°F in every collar county by 2050, on the high end.",
+    "src": 0,
+    "n": "12+ days"
    }
   ],
   "sources": [
@@ -550,24 +574,27 @@
    "mode": "countdown",
    "at": "2050-01-01T00:00:00-05:00",
    "label": "until the 2050s begin",
-   "means": "Climate Ready Boston plans for 21 inches of sea-level rise above 2000 levels by then.",
+   "means": "Climate Ready Boston plans for 21 inches of rise above 2000 levels by then.",
    "src": 0
   },
   "facts": [
    {
     "k": "Projected",
-    "t": "Boston plans for 9 inches in the 2030s, 21 in the 2050s and 36 in the 2070s.",
-    "src": 0
+    "t": "Boston’s planning number for the 2070s, after 9 inches in the 2030s and 21 in the 2050s.",
+    "src": 0,
+    "n": "36 in"
    },
    {
     "k": "What it means",
-    "t": "By the 2070s, a flood that covers 5% of the city could come about once a month.",
-    "src": 1
+    "t": "Of the city could flood about once a month by the 2070s.",
+    "src": 1,
+    "n": "5%"
    },
    {
     "k": "Being done",
-    "t": "The East Boston and Charlestown plans would protect over 11,100 residents from a 1% annual-chance flood with 9 inches of rise.",
-    "src": 2
+    "t": "Residents the East Boston and Charlestown plans would shield from a 1% flood, with 9 inches of rise.",
+    "src": 2,
+    "n": "11,100"
    }
   ],
   "chart": {
@@ -621,17 +648,18 @@
    "mode": "since",
    "at": "2021-12-30T11:09:00-07:00",
    "label": "since the Marshall Fire was reported",
-   "means": "It began on the morning of 30 December 2021, in gusts as strong as a category 3 hurricane’s winds.",
+   "means": "It began on 30 December 2021, in gusts as strong as a category 3 hurricane.",
    "src": 3
   },
   "facts": [
    {
     "k": "Measured",
-    "t": "Gusts reached 115 mph. 1,084 homes were destroyed and 149 damaged, the most destructive fire in Colorado’s history.",
+    "t": "Homes destroyed in gusts up to 115 mph, the most destructive fire in Colorado’s history.",
     "src": [
      3,
      1
-    ]
+    ],
+    "n": "1,084"
    },
    {
     "k": "Why",
@@ -640,8 +668,9 @@
    },
    {
     "k": "Water",
-    "t": "Lakes Powell and Mead, which hold Colorado River water for about 40 million people, hit a combined record low in July 2026.",
-    "src": 2
+    "t": "People served by Lakes Powell and Mead, at a combined record low in July 2026.",
+    "src": 2,
+    "n": "40M"
    }
   ],
   "sources": [
@@ -680,28 +709,31 @@
    "mode": "countdown",
    "at": "2027-01-01T00:00:00-08:00",
    "label": "until Nevada’s decorative-grass ban starts",
-   "means": "From 1 January 2027, Colorado River water can’t irrigate nonfunctional grass at businesses, HOAs and other non-single-family properties.",
+   "means": "From 1 January 2027, no Colorado River water for decorative grass, except at single-family homes.",
    "src": 2,
    "after": "since Nevada’s decorative-grass ban started"
   },
   "facts": [
    {
     "k": "Measured",
-    "t": "The July 2024 heat wave set records for days at or above 110°F (11) and for the warmest low (92°F).",
-    "src": 1
+    "t": "At or above 110°F in the July 2024 heat wave, a record. The warmest low: 92°F.",
+    "src": 1,
+    "n": "11 days"
    },
    {
     "k": "Water",
-    "t": "The Colorado River supplies about 90% of the valley’s water. Lakes Powell and Mead both hit record lows in August 2026.",
+    "t": "Of the valley’s water comes from the Colorado River. Powell and Mead hit record lows in August 2026.",
     "src": [
      5,
      3
-    ]
+    ],
+    "n": "90%"
    },
    {
     "k": "Being done",
-    "t": "Removing the grass should save about 9.5 billion gallons a year, by the water authority’s estimate.",
-    "src": 4
+    "t": "Water the grass removal should save each year, by the water authority’s estimate.",
+    "src": 4,
+    "n": "9.5B gal"
    }
   ],
   "chart": {
@@ -780,24 +812,27 @@
    "mode": "countdown",
    "at": "2050-01-01T00:00:00-08:00",
    "label": "until 2050",
-   "means": "The state’s 2024 guidance puts San Francisco at about 0.8 feet of rise by then, the statewide average.",
+   "means": "State guidance puts San Francisco at about 0.8 feet of rise by then.",
    "src": 0
   },
   "facts": [
    {
     "k": "Projected",
-    "t": "By 2100 the state expects 1.6 to 3.1 feet, and says higher amounts cannot be ruled out.",
-    "src": 0
+    "t": "The state’s range for 2100. It says higher amounts cannot be ruled out.",
+    "src": 0,
+    "n": "1.6 to 3.1 ft"
    },
    {
     "k": "Being done",
-    "t": "In 2018, 82.7% of voters approved a $425 million bond to strengthen the Embarcadero seawall.",
-    "src": 1
+    "t": "Seawall bond for the Embarcadero, approved by 82.7% of voters in 2018.",
+    "src": 1,
+    "n": "$425M"
    },
    {
     "k": "Cost",
-    "t": "The Port now puts its whole waterfront plan at $10 to $20 billion over 30 years.",
-    "src": 2
+    "t": "The Port’s estimate for its whole waterfront plan, over 30 years.",
+    "src": 2,
+    "n": "$10 to 20B"
    }
   ],
   "chart": {
@@ -848,19 +883,21 @@
    "mode": "countdown",
    "at": "2045-01-01T00:00:00-05:00",
    "label": "until 2045",
-   "means": "The Union of Concerned Scientists projects nearly 400 tidal floods a year by then, the most on the East Coast.",
+   "means": "Nearly 400 tidal floods a year by then, the Union of Concerned Scientists projects.",
    "src": 1
   },
   "facts": [
    {
     "k": "Measured",
-    "t": "The NOAA gauge has recorded since 1924, and the rise has sped up in recent decades.",
-    "src": 0
+    "t": "The year the NOAA gauge began recording. The rise has sped up in recent decades.",
+    "src": 0,
+    "n": "1924"
    },
    {
     "k": "Record",
-    "t": "The highest water it ever measured came on 17 October 1942, when floodwater reached the Navy Yard.",
-    "src": 0
+    "t": "The highest water ever measured here, on 17 October, when floodwater reached the Navy Yard.",
+    "src": 0,
+    "n": "1942"
    }
   ],
   "sources": [
@@ -891,24 +928,27 @@
    "mode": "countdown",
    "at": "2050-01-01T00:00:00-05:00",
    "label": "until 2050",
-   "means": "NOAA scientists project 45 to 115 days of high-tide flooding a year in Charleston by then.",
+   "means": "NOAA scientists project 45 to 115 days of high-tide flooding a year by then.",
    "src": 2
   },
   "facts": [
    {
     "k": "Record",
-    "t": "2016 set the record: 50 days of high-tide flooding.",
-    "src": 1
+    "t": "Of high-tide flooding in 2016, the record year.",
+    "src": 1,
+    "n": "50 days"
    },
    {
     "k": "Recent",
-    "t": "On 17 December 2023 a nor’easter brought the fourth-highest tide on record, the highest without a tropical storm.",
-    "src": 3
+    "t": "Highest tide on record, on 17 December 2023, and the highest without a tropical storm.",
+    "src": 3,
+    "n": "4th"
    },
    {
     "k": "Being done",
-    "t": "The Army Corps has proposed a $1.1 billion storm surge wall for the peninsula.",
-    "src": 4
+    "t": "The Army Corps’ proposed storm surge wall for the peninsula.",
+    "src": 4,
+    "n": "$1.1B"
    }
   ],
   "chart": {
@@ -980,19 +1020,21 @@
    "mode": "countdown",
    "at": "2075-01-01T00:00:00-05:00",
    "label": "until 2075",
-   "means": "NOAA’s Climate Explorer: with high emissions, high-tide flooding every day of the year; about 225 days with lower emissions.",
+   "means": "With high emissions, high-tide flooding every day; about 225 days with lower emissions.",
    "src": 1
   },
   "facts": [
    {
     "k": "Being done",
-    "t": "Resilient Norfolk, a $2.6 billion Army Corps project of floodwalls and storm surge barriers, was cleared to start its first phase in July 2025.",
-    "src": 2
+    "t": "Resilient Norfolk: Army Corps floodwalls and surge barriers, cleared to start in July 2025.",
+    "src": 2,
+    "n": "$2.6B"
    },
    {
     "k": "The catch",
-    "t": "It is built for major storms, not the routine tidal flooding. City officials have since been told the cost could reach $6.1 billion.",
-    "src": 3
+    "t": "What officials have been told it could cost. It is built for storms, not tidal flooding.",
+    "src": 3,
+    "n": "$6.1B"
    }
   ],
   "chart": {
@@ -1046,22 +1088,24 @@
    "mode": "countdown",
    "at": "2050-01-01T00:00:00-05:00",
    "label": "until 2050",
-   "means": "NOAA’s 2022 projection for the Gulf Coast: 14 to 18 inches of sea-level rise, on top of every future storm.",
+   "means": "NOAA’s 2022 projection for the Gulf Coast: 14 to 18 inches of sea-level rise.",
    "src": 2
   },
   "facts": [
    {
-    "k": "Recent",
-    "t": "On 26 September 2024 every tide gauge from Clearwater to Venice set a record. The Weather Service counted 14 direct deaths in its Tampa Bay area.",
+    "k": "Helene",
+    "t": "Direct deaths around Tampa Bay, 26 September 2024. Every gauge from Clearwater to Venice set a record.",
     "src": [
      3,
      4
-    ]
+    ],
+    "n": "14"
    },
    {
-    "k": "Then",
-    "t": "Two weeks later Milton dropped 18.87 inches of rain on St. Petersburg.",
-    "src": 1
+    "k": "Milton",
+    "t": "Rain on St. Petersburg two weeks later.",
+    "src": 1,
+    "n": "18.87 in"
    }
   ],
   "chart": {
@@ -1119,22 +1163,24 @@
    "mode": "countdown",
    "at": "2036-01-01T00:00:00-06:00",
    "label": "until 2036, Texas’s bicentennial",
-   "means": "The Texas State Climatologist expects 100°F days to be nearly four times as common as in the 1970s and 1980s.",
+   "means": "Expect nearly four times the 100°F days of the 1970s and 1980s, says the state climatologist.",
    "src": 2
   },
   "facts": [
    {
     "k": "Recent",
-    "t": "2023 brought 55 days at or above 100°F; 2022 brought 47.",
+    "t": "At or above 100°F in 2023. 2022 had 47.",
     "src": [
      3,
      0
-    ]
+    ],
+    "n": "55 days"
    },
    {
     "k": "Record",
-    "t": "The all-time high is 113°F, set on 26 and 27 June 1980.",
-    "src": 1
+    "t": "The all-time high, set on 26 and 27 June 1980.",
+    "src": 1,
+    "n": "113°F"
    }
   ],
   "chart": {
@@ -1208,19 +1254,21 @@
    "mode": "countdown",
    "at": "2053-01-01T00:00:00-05:00",
    "label": "until 2053",
-   "means": "First Street’s projection: twice as many days with a heat index over 100°F in metro Atlanta.",
+   "means": "First Street projects twice as many days with a heat index over 100°F.",
    "src": 1
   },
   "facts": [
    {
     "k": "Rain too",
-    "t": "Hourly rainfall intensity in Atlanta is up 13% since 1970.",
-    "src": 0
+    "t": "Rise in Atlanta’s hourly rainfall intensity since 1970.",
+    "src": 0,
+    "n": "13%"
    },
    {
     "k": "Heat island",
-    "t": "Paved cities like Atlanta can run up to 12°F hotter than their surroundings in a heat wave.",
-    "src": 2
+    "t": "How much hotter paved cities like Atlanta can run than their surroundings in a heat wave.",
+    "src": 2,
+    "n": "12°F"
    }
   ],
   "sources": [
@@ -1266,13 +1314,15 @@
    },
    {
     "k": "Record",
-    "t": "Only the 17-foot crest of 4 October 1869 was higher.",
-    "src": 0
+    "t": "The crest of 4 October 1869, the only one higher than Ida’s.",
+    "src": 0,
+    "n": "17 ft"
    },
    {
     "k": "Being done",
-    "t": "Green City, Clean Waters, the city’s 25-year stormwater plan from 2011, now keeps over 3 billion gallons of sewer overflow a year out of its rivers.",
-    "src": 2
+    "t": "Of sewer overflow a year kept from the rivers by Green City, Clean Waters, the 2011 plan.",
+    "src": 2,
+    "n": "3B+ gal"
    }
   ],
   "chart": {
@@ -1332,19 +1382,22 @@
   },
   "facts": [
    {
-    "k": "At 3.2 feet",
-    "t": "About 3,800 Oahu structures, including Waikiki hotels, would be lost, and 13,300 residents displaced.",
-    "src": 1
+    "k": "If seas rise 3.2 feet",
+    "t": "Oahu structures lost, Waikiki hotels among them, and 13,300 residents displaced.",
+    "src": 1,
+    "n": "3,800"
    },
    {
     "k": "Fire",
-    "t": "On 8 August 2023 a wind-driven fire destroyed Lahaina on Maui. At least 100 people died.",
-    "src": 3
+    "t": "Deaths when a wind-driven fire destroyed Lahaina, Maui, on 8 August 2023.",
+    "src": 3,
+    "n": "100+"
    },
    {
     "k": "Being done",
-    "t": "In November 2025 the state released an updated Sea Level Rise Viewer for coastal planning.",
-    "src": 0
+    "t": "The state released an updated Sea Level Rise Viewer for coastal planning in November.",
+    "src": 0,
+    "n": "2025"
    }
   ],
   "sources": [
@@ -1383,7 +1436,7 @@
    "mode": "since",
    "at": "2019-07-04T17:00:00-08:00",
    "label": "since Anchorage first reached 90°F",
-   "means": "The airport hit 90°F at 5 p.m.; a normal high for the date is about 65°F.",
+   "means": "The airport hit 90°F; a normal high for 4 July is about 65°F.",
    "src": 2
   },
   "facts": [

@@ -16,7 +16,8 @@ const news = data('news.json').sort((a, b) => (a.date < b.date ? 1 : -1));
 const decks = data('decks.json');
 const config = data('config.json');
 const geo = data('geo.json');
-const BUILD_DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+// The date as it is in New York, where the footer is signed.
+const BUILD_DATE = process.env.BUILD_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -27,7 +28,7 @@ const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').
 const newsId = (n) => 'n-' + n.date + '-' + slugify(n.title).slice(0, 40);
 const hash = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
 const srcList = (s) => (Array.isArray(s) ? s : [s]);
-const sup = (s) => srcList(s).map((n) => `<a class="sup" href="#src-${n + 1}" aria-label="Source ${n + 1}">${n + 1}</a>`).join('');
+const sup = (s) => srcList(s).map((n) => `<a class="sup" href="#src-${n + 1}" aria-label="Source ${n + 1}">${n + 1}</a>`).join('<span class="sup sup--sep" aria-hidden="true">,</span>');
 const bySlug = Object.fromEntries(cities.map((c) => [c.slug, c]));
 const group = (r) => ({ sea: 'water', surge: 'water', land: 'water', rain: 'rain', heat: 'heat', fire: 'fire', water: 'fire' }[r] || r);
 
@@ -87,14 +88,14 @@ function foot() {
   return `<footer class="foot">
 <div class="container foot__grid">
 <div class="foot__letter">
-<p>I built these clocks so the numbers behind climate change have a place and a date. Every figure links to where it came from. If one is wrong, <a href="${config.linkedin}" rel="noopener">tell me on LinkedIn</a>.</p>
+<p>I built these clocks to give climate numbers a place and a date. If one is wrong, <a href="${config.linkedin}" rel="noopener">tell me on LinkedIn</a>.</p>
 <p class="foot__sig">${esc(config.author)}</p>
 <p class="foot__date">New York, <time datetime="${BUILD_DATE}">${fmtDate(BUILD_DATE)}</time></p>
 </div>
 <ul class="foot__links">
 <li><a href="/#map">Map</a></li><li><a href="/#cities">Every clock</a></li><li><a href="/learn">Learn</a></li><li><a href="/news">News</a></li><li><a href="/give">Give</a></li><li><a href="/about">About</a></li>
 </ul>
-<p class="foot__legal">News summaries are drafted by Claude, an AI model. Figures checked on ${fmtDate(BUILD_DATE)}.</p>
+<p class="foot__legal">News summaries drafted by AI. Figures checked ${fmtDate(BUILD_DATE)}.</p>
 </div>
 </footer>`;
 }
@@ -239,7 +240,7 @@ function home() {
 
 <section class="section--s" id="map" aria-labelledby="map-h">
 <div class="container">
-<div class="headsplit"><h2 id="map-h">Pick a city on the map.</h2><p class="lead">Every pin opens that city’s own clock: rising seas, heat, fire, water.</p></div>
+<div class="headsplit"><h2 id="map-h">Pick a city on the map.</h2><p class="lead">Every pin opens that city’s own clock.</p></div>
 <div class="map__grid">
 <div class="map__frame" data-map>
 <div class="mapflat" aria-hidden="true"><span class="mapflat__fill"></span><span class="mapflat__lines"></span></div>
@@ -263,20 +264,20 @@ ${pins}
 
 <section class="section--s" aria-labelledby="pair-h">
 <div class="container">
-<div class="headsplit"><h2 id="pair-h">New York and New Orleans.</h2><p class="lead">The two cities this project started with: one rising, one sinking.</p></div>
+<div class="headsplit"><h2 id="pair-h">New York and New Orleans.</h2><p class="lead">Where this project started: rising water, sinking land.</p></div>
 <div class="pair">
 <article class="sheet">
 <div class="sheet__head"><h3 class="sheet__title">${esc(ny.name)}</h3><span class="sheet__date">${esc(ny.riskLabel)}</span></div>
 <p class="readout readout--xl panel__clock" role="timer" ${clockAttrs(ny)}>${clockFallback(ny)}</p>
 <p class="panel__label">${esc(ny.clock.label)}</p>
-<p class="pair__fact">14 to 19 inches above the 1995 to 2014 average: the middle of the city panel’s range.</p>
+<p class="pair__fact">Expected by the 2050s: 14 to 19 more inches.</p>
 <p class="pair__go"><a href="/city/${ny.slug}">Open the New York clock</a></p>
 </article>
 <article class="sheet">
 <div class="sheet__head"><h3 class="sheet__title">${esc(no.name)}</h3><span class="sheet__date">${esc(no.riskLabel)}</span></div>
 <p class="readout readout--xl readout--accent panel__clock" role="timer" ${clockAttrs(no, ' data-next="pair-next"')}>${clockFallback(no)}</p>
 <p class="panel__label">${esc(no.clock.label)}; the next one goes in <span class="num" id="pair-next">100:00</span></p>
-<p class="pair__fact">The coast lost about 2,006 square miles from 1932 to 2016, a quarter of its land.</p>
+<p class="pair__fact">Lost from 1932 to 2016: about 2,006 square miles.</p>
 <p class="pair__go"><a href="/city/${no.slug}">Open the New Orleans clock</a></p>
 </article>
 </div>
@@ -285,7 +286,7 @@ ${pins}
 
 <section class="section" id="cities" aria-labelledby="ix-h">
 <div class="container">
-<div class="headsplit"><h2 id="ix-h">All 21 clocks.</h2><p class="lead">The soonest deadline is in Las Vegas. Each clock runs live on its page.</p></div>
+<div class="headsplit"><h2 id="ix-h">All 21 clocks.</h2><p class="lead">Soonest first. Each one runs live on its own page.</p></div>
 <div class="ixgrid sheet">
 <table class="clocks"><caption>Counting down</caption><thead><tr><th scope="col">City</th><th scope="col" class="num">Time left</th></tr></thead><tbody>
 ${downs.map(row).join('\n')}
@@ -309,7 +310,7 @@ ${chart}
 
 <section class="section" aria-labelledby="news-h">
 <div class="container">
-<div class="headsplit"><h2 id="news-h">This week’s climate news.</h2><p class="lead">Short summaries, each linked to its reporting. <a href="/news">Read all of them</a></p></div>
+<div class="headsplit"><h2 id="news-h">This week’s climate news.</h2><p class="lead">Summed up and sourced. <a href="/news">All the news</a></p></div>
 <ol class="rows" data-news data-limit="3" data-latest="${news[0].date}">
 ${latest}
 </ol>
@@ -318,7 +319,7 @@ ${latest}
 
 <section class="section--s" aria-labelledby="learn-h">
 <div class="container">
-<div class="headsplit"><h2 id="learn-h">Test what you know.</h2><p class="lead">Fifty flashcards, every answer sourced. <a href="/learn">Open all five decks</a></p></div>
+<div class="headsplit"><h2 id="learn-h">Test what you know.</h2><p class="lead">Fifty sourced flashcards. <a href="/learn">Open the decks</a></p></div>
 <div class="cards3">
 ${pickCards}
 </div>
@@ -399,7 +400,7 @@ function related(c) {
 function cityPage(c) {
   const k = c.clock;
   const share = `https://www.linkedin.com/sharing/share-offsite/?url=__ORIGIN_ENC__%2Fcity%2F${c.slug}`;
-  const facts = c.facts.map((f) => `<div><p class="rows__key">${esc(f.k)}</p><div class="rows__body"><p>${esc(f.t)}${sup(f.src)}</p></div></div>`).join('\n');
+  const facts = c.facts.map((f) => `<div><div class="rows__key">${f.n ? `<p class="fact__n">${esc(f.n)}</p>` : ''}<p class="fact__k">${esc(f.k)}</p></div><div class="rows__body"><p>${esc(f.t)}${sup(f.src)}</p></div></div>`).join('\n');
   const srcs = c.sources.map((s, i) => `<li id="src-${i + 1}"><a href="${esc(s.u)}" rel="noopener">${esc(s.t)}</a></li>`).join('\n');
   const body = `<section class="hero" aria-labelledby="h1">
 <div class="container hero__grid">
@@ -414,12 +415,12 @@ function cityPage(c) {
 <p class="panel__label" id="clock-label">${esc(k.label)}</p>
 ${k.mode === 'rate' ? '<p class="panel__next">Next one in <span class="num" id="clock-next">100:00</span></p>' : ''}
 <p class="panel__means">${esc(k.means)}${sup(k.src)}</p>
-<figcaption class="sheet__foot"><span>Live, from <a href="#src-${srcList(k.src)[0] + 1}">source ${srcList(k.src)[0] + 1}</a></span>${pauseBtn}</figcaption>
+<figcaption class="sheet__foot sheet__foot--end">${pauseBtn}</figcaption>
 </figure>
 </div>
 </section>
 
-<section class="section" aria-labelledby="facts-h">
+<section class="section--s" aria-labelledby="facts-h">
 <div class="container">
 <div class="headsplit"><h2 id="facts-h">What the record shows.</h2></div>
 <div class="rows facts">
@@ -437,30 +438,38 @@ ${related(c)}
 </div>
 </section>
 
-<section class="section" id="sources" aria-labelledby="src-h">
+<section class="section" id="sources" aria-labelledby="src-h" data-reveal data-open="Show all ${c.sources.length} sources" data-close="Hide the sources">
 <div class="container">
-<div class="headsplit"><h2 id="src-h">Sources.</h2><p class="lead">Every figure on this page, numbered as above.</p></div>
-<ol class="sources">
+<div class="headsplit"><h2 id="src-h">Sources.</h2><p class="lead">Each number on this page links to one. <span data-reveal-button></span></p></div>
+<ol class="sources" data-reveal-body>
 ${srcs}
 </ol>
 </div>
 </section>`;
-  return page({ route: '/city/' + c.slug, title: `${c.name}: ${c.h1.replace(/\.$/, '')} | Global Warming Clock`, desc: `${c.lede} A live, cited climate clock for ${c.name}.`, body, current: 'cities', og: c.slug });
+  return page({ route: '/city/' + c.slug, title: `${c.name}: ${c.h1.replace(/\.$/, '')} | Global Warming Clock`, desc: `${c.lede} A live, cited climate clock for ${c.name}.`, body, current: 'cities', og: c.slug, scripts: [`<script src="${asset('js/reveal.js')}" defer></script>`] });
 }
 
 // ---------- learn ----------
+// Quizlet's import box takes one card per line: question, a tab, then the answer.
+const tsv = (d) => d.cards.map((c) => `${c.q}\t${c.a} (Source: ${c.src.t})`).join('\n') + '\n';
 function learn() {
   const deckData = JSON.stringify(decks.map((d) => ({ ...d, quizlet: config.quizlet[d.id] || '' }))).replace(/</g, '\\u003c');
   const tabs = decks.map((d, i) => `<button class="deck__tab" type="button" role="tab" id="tab-${d.id}" aria-selected="${i === 0}" aria-controls="deck-card"${i ? ' tabindex="-1"' : ''}>${esc(d.title)}<span class="num">${d.cards.length}</span></button>`).join('\n');
-  const lists = decks.map((d) => `<h2 class="qlist__h">${esc(d.title)}</h2><ul class="qlist">${d.cards.map((c) => `<li><details><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p><p class="card__src">Source: <a href="${esc(c.src.u)}" rel="noopener">${esc(c.src.t)}</a></p></details></li>`).join('')}</ul>`).join('\n');
+  const lists = decks.map((d) => `<h3 class="qlist__h">${esc(d.title)}</h3><ul class="qlist">${d.cards.map((c) => `<li><p class="qlist__q">${esc(c.q)}</p><p>${esc(c.a)}</p><p class="card__src">Source: <a href="${esc(c.src.u)}" rel="noopener">${esc(c.src.t)}</a></p></li>`).join('')}</ul>`).join('\n');
+  const qrows = decks.map((d) => {
+    const id = (config.quizlet[d.id] || '').trim();
+    return `<tr><th scope="row">${esc(d.title)}</th><td class="num" data-label="Cards">${d.cards.length}</td><td data-label="Get it"><button class="textbtn" type="button" data-copy="${d.id}" hidden>Copy for Quizlet</button> <a href="/quizlet/${d.id}.tsv" download>Download</a></td><td data-label="On Quizlet">${id ? `<a href="https://quizlet.com/${encodeURIComponent(id)}/flashcards" rel="noopener">Open the set</a>` : '<span class="muted">Coming soon</span>'}</td></tr>`;
+  }).join('\n');
   const body = `<section class="hero hero--short" aria-labelledby="h1">
 <div class="container headsplit headsplit--hero">
 <h1 id="h1">Fifty cards, each with its source.</h1>
-<p class="lead">Pick a deck, answer in your head, then check.</p>
+<p class="lead">Flip through a deck, test yourself, or take it to Quizlet.</p>
 </div>
 </section>
-<section aria-label="Flashcards">
+
+<section class="section--s" aria-labelledby="cards-h">
 <div class="container">
+<div class="headsplit"><h2 id="cards-h">Flip through a deck.</h2><p class="lead">Answer in your head, then check.</p></div>
 <div class="deck" data-deck hidden>
 <div class="deck__tabs" role="tablist" aria-label="Decks" aria-orientation="vertical">
 ${tabs}
@@ -477,15 +486,44 @@ ${tabs}
 <span class="card__tally" data-c="tally" aria-live="polite"></span>
 </div>
 </div>
-<p class="caption quizlet" data-c="quizlet" hidden><a href="https://quizlet.com/" rel="noopener">Study this deck on Quizlet</a></p>
 </div>
 </div>
 <noscript><div class="qlists">${lists}</div></noscript>
 </div>
+</section>
+
+<section class="section" aria-labelledby="test-h">
+<div class="container">
+<div class="headsplit"><h2 id="test-h">Test yourself.</h2><p class="lead">Ten questions from all five decks, four choices each.</p></div>
+<div class="sheet quiz" data-quiz hidden>
+<div class="quiz__top"><p class="card__count" data-z="count">Question 1 of 10</p><p class="card__tally" data-z="score" aria-live="polite">0 right</p></div>
+<p class="card__q" id="quiz-q" data-z="q" tabindex="-1"></p>
+<div class="quiz__opts" role="radiogroup" aria-labelledby="quiz-q" data-z="opts"></div>
+<p class="quiz__note" data-z="note" aria-live="polite" hidden></p>
+<div class="card__controls">
+<button class="btn btn--primary" type="button" data-z="check" disabled>Check</button>
+<button class="btn btn--primary" type="button" data-z="next" hidden>Next question</button>
+<button class="btn" type="button" data-z="again">New test</button>
+</div>
+</div>
+<noscript><p class="lead">The test needs JavaScript. Every card is listed above, with its answer.</p></noscript>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ql-h">
+<div class="container">
+<div class="headsplit"><h2 id="ql-h">Take it to Quizlet.</h2><p class="lead">Paste a copied deck into Quizlet’s import box.</p></div>
+<table class="table qtable">
+<thead><tr><th scope="col">Deck</th><th scope="col" class="ta-r">Cards</th><th scope="col">Get it</th><th scope="col">On Quizlet</th></tr></thead>
+<tbody>
+${qrows}
+</tbody>
+</table>
+</div>
 </section>`;
   return page({
     route: '/learn', title: 'Learn: climate flashcards with sources | Global Warming Clock',
-    desc: 'Fifty flashcards on the carbon budget, sea-level rise, heat, floods and fire in US cities, each answer linked to its source.',
+    desc: 'Fifty flashcards and a quick test on the carbon budget, sea-level rise, heat, floods and fire in US cities, each answer linked to its source.',
     body, current: 'learn', og: 'learn',
     scripts: [`<script type="application/json" id="decks-data">${deckData}</script>`, `<script src="${asset('js/learn.js')}" defer></script>`],
   });
@@ -493,19 +531,36 @@ ${tabs}
 
 // ---------- news ----------
 function newsPage() {
-  const items = news.map((n) => `<li id="${newsId(n)}"><div class="rows__key"><time datetime="${n.date}">${fmtDate(n.date)}</time></div><div class="rows__body" data-reveal data-open="Read the summary" data-close="Hide the summary"><h2 class="rows__title">${esc(n.title)}</h2><div data-reveal-body><p class="rows__text">${esc(n.summary)}</p></div><p class="rows__src">Source: ${n.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(', ')}</p><p class="rows__more" data-reveal-button></p></div></li>`).join('\n');
+  // grouped by month, newest first; news.js rebuilds the same markup from /api/news when the weekly task adds stories
+  const months = [];
+  for (const n of news) { const key = n.date.slice(0, 7); let m = months.find((x) => x.key === key); if (!m) months.push(m = { key, items: [] }); m.items.push(n); }
+  const label = (key) => `${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
+  const item = (n) => `<li id="${newsId(n)}" data-reveal data-open="Read summary" data-close="Hide summary"><div class="rows__key"><time datetime="${n.date}">${fmtDate(n.date)}</time></div><div class="rows__body"><h3 class="rows__title"><a href="${esc(n.sources[0].url)}" rel="noopener">${esc(n.title)}</a></h3><div data-reveal-body><p class="rows__text">${esc(n.summary)}</p></div><p class="rows__src">Source: ${n.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(', ')}</p><p class="rows__more" data-reveal-button></p></div></li>`;
+  const sections = months.map((m) => `<section class="section--s" aria-labelledby="m-${m.key}">
+<div class="container">
+<div class="headsplit"><h2 id="m-${m.key}">${label(m.key)}.</h2></div>
+<ol class="rows news">
+${m.items.map(item).join('\n')}
+</ol>
+</div>
+</section>`).join('\n');
   const body = `<section class="hero hero--short" aria-labelledby="h1">
 <div class="container headsplit headsplit--hero">
 <h1 id="h1">Climate news, summed up weekly.</h1>
-<p class="lead">Open a headline for a short summary and its sources.</p>
+<p class="lead">Headlines open the reporting. Summaries fold open below.</p>
 </div>
 </section>
-<section aria-label="Stories">
+<div data-news-archive data-latest="${news[0].date}">
+${sections}
+</div>
+<section class="section" aria-labelledby="made-h">
 <div class="container">
-<ol class="rows news" data-news data-latest="${news[0].date}">
-${items}
-</ol>
-<p class="caption news__note">Summaries are drafted every Monday by Claude, an AI model, from the reporting they link to. Read the originals for the full story.</p>
+<div class="headsplit"><h2 id="made-h">How these are made.</h2></div>
+<div class="rows facts">
+<div><div class="rows__key"><p class="fact__n">Mondays</p><p class="fact__k">When</p></div><div class="rows__body"><p>Claude, an AI model, reads the week’s climate reporting and picks three to five stories.</p></div></div>
+<div><div class="rows__key"><p class="fact__n">55 words</p><p class="fact__k">How long</p></div><div class="rows__body"><p>The most any summary runs. Each one links to the reporting it draws on.</p></div></div>
+<div><div class="rows__key"><p class="fact__k">Corrections</p></div><div class="rows__body"><p>Spot a mistake? <a href="${config.linkedin}" rel="noopener">Tell me on LinkedIn</a> and it gets fixed.</p></div></div>
+</div>
 </div>
 </section>`;
   return page({ route: '/news', title: 'Climate news, summed up weekly | Global Warming Clock', desc: 'Short, sourced summaries of the week’s climate news, from COP31 to US heat records.', body, current: 'news', og: 'news', scripts: [`<script src="${asset('js/reveal.js')}" defer></script>`, `<script src="${asset('js/news.js')}" defer></script>`] });
@@ -532,28 +587,25 @@ function give() {
 </div>
 </section>
 
-<section class="section" id="why" aria-labelledby="why-h">
+<section class="section--s" id="why" aria-labelledby="why-h">
 <div class="container">
 <div class="headsplit"><h2 id="why-h">Why Clean Air Task Force.</h2></div>
 <div class="rows facts">
-<div><p class="rows__key">Rated</p><div class="rows__body"><p>Giving Green, which researches climate charities in public, has listed it as a top climate nonprofit seven years running.${sup(1)}</p></div></div>
-<div><p class="rows__key">What it does</p><div class="rows__body"><p>It finds what blocks low-carbon technology and pushes for the policy that clears it, in the US first and now worldwide.${sup(0)}</p></div></div>
-<div><p class="rows__key">Why it fits</p><div class="rows__body"><p>The clocks on this site run on emissions. Cutting them is what slows every one.</p></div></div>
+<div><div class="rows__key"><p class="fact__n">7 years</p><p class="fact__k">Rated</p></div><div class="rows__body"><p>Named a top climate nonprofit by Giving Green, a public evaluator, every year since 2020.${sup([0, 1])}</p></div></div>
+<div><div class="rows__key"><p class="fact__k">What it does</p></div><div class="rows__body"><p>Finds what blocks low-carbon technology, then pushes for the policies that clear the way.${sup(0)}</p></div></div>
+<div><div class="rows__key"><p class="fact__k">Why it fits</p></div><div class="rows__body"><p>These clocks run on emissions. Cutting them slows every one.</p></div></div>
 </div>
 </div>
 </section>
 
 <section class="section--s" aria-labelledby="how-h">
 <div class="container">
-<div class="headsplit"><h2 id="how-h">How the money moves.</h2><p class="lead">A GoFundMe nonprofit fundraiser never pays the organizer.${sup([2, 3])}</p></div>
-<table class="table">
-<thead><tr><th scope="col">Step</th><th scope="col">What happens</th></tr></thead>
-<tbody>
-<tr><th scope="row">You give</th><td data-label="What happens">On GoFundMe, which takes 2.2% + $0.30 to process each gift. Tips to GoFundMe are optional.</td></tr>
-<tr><th scope="row">PayPal Giving Fund</th><td data-label="What happens">A registered US charity that receives the gift and grants it on.</td></tr>
-<tr><th scope="row">The charity</th><td data-label="What happens">Clean Air Task Force gets the money each month. Your gift is tax-deductible.</td></tr>
-</tbody>
-</table>
+<div class="headsplit"><h2 id="how-h">How the money moves.</h2></div>
+<ol class="flow">
+<li><p class="flow__n num" aria-hidden="true">1</p><h3 class="flow__t">You give on GoFundMe</h3><p>Its fee is 2.2% + $0.30 a gift. Tips are optional.${sup(2)}</p></li>
+<li><p class="flow__n num" aria-hidden="true">2</p><h3 class="flow__t">PayPal Giving Fund</h3><p>A registered US charity receives it and grants it on.${sup([2, 3])}</p></li>
+<li><p class="flow__n num" aria-hidden="true">3</p><h3 class="flow__t">Clean Air Task Force</h3><p>Paid monthly. Never to the organizer. Tax-deductible.${sup(3)}</p></li>
+</ol>
 </div>
 </section>
 
@@ -571,10 +623,10 @@ function give() {
 </div>
 </section>
 
-<section class="section" id="sources" aria-labelledby="src-h">
+<section class="section" id="sources" aria-labelledby="src-h" data-reveal data-open="Show all 4 sources" data-close="Hide the sources">
 <div class="container">
-<div class="headsplit"><h2 id="src-h">Sources.</h2></div>
-<ol class="sources">
+<div class="headsplit"><h2 id="src-h">Sources.</h2><p class="lead">Each number on this page links to one. <span data-reveal-button></span></p></div>
+<ol class="sources" data-reveal-body>
 <li id="src-1"><a href="https://www.catf.us/2026/10/clean-air-task-force-recognized-among-worlds-most-effective-climate-organizations-seventh-consecutive-year/" rel="noopener">Clean Air Task Force: seventh year on Giving Green’s list (October 2026)</a></li>
 <li id="src-2"><a href="https://www.givinggreen.earth/recommendations" rel="noopener">Giving Green: top climate nonprofits</a></li>
 <li id="src-3"><a href="https://support.gofundme.com/hc/en-us/articles/203603984" rel="noopener">GoFundMe: choosing a fundraiser type</a></li>
@@ -582,7 +634,7 @@ function give() {
 </ol>
 </div>
 </section>`;
-  return page({ route: '/give', title: 'Where donations go | Global Warming Clock', desc: 'Donations go through GoFundMe straight to Clean Air Task Force, a top climate nonprofit by Giving Green’s ratings seven years running.', body, current: 'give', og: 'give' });
+  return page({ route: '/give', title: 'Where donations go | Global Warming Clock', desc: 'Donations go through GoFundMe straight to Clean Air Task Force, a top climate nonprofit by Giving Green’s ratings seven years running.', body, current: 'give', og: 'give', scripts: [`<script src="${asset('js/reveal.js')}" defer></script>`] });
 }
 
 // ---------- about ----------
@@ -595,18 +647,18 @@ function about() {
 </div>
 </section>
 
-<section aria-labelledby="how-h" id="how">
+<section class="section--s" aria-labelledby="how-h" id="how">
 <div class="container">
 <div class="headsplit"><h2 id="how-h">The America clock.</h2></div>
 <table class="table">
 <thead><tr><th scope="col">Figure</th><th scope="col">How it is counted</th><th scope="col">Source</th></tr></thead>
 <tbody>
 <tr><th scope="row">Budget left for 1.5°C</th><td data-label="How it is counted">${b.gt} billion tonnes on 1 January 2027, minus ${b.rateGt} billion a year, about 1,372 tonnes a second</td><td data-label="Source"><a href="${ns[0].u}" rel="noopener">Global Carbon Budget 2026</a></td></tr>
-<tr><th scope="row">Time left</th><td data-label="How it is counted">What is left, divided by the same rate</td><td data-label="Source"><a href="${ns[1].u}" rel="noopener">University of Exeter</a></td></tr>
+<tr><th scope="row">Time left</th><td data-label="How it is counted">What is left, divided by that rate</td><td data-label="Source"><a href="${ns[1].u}" rel="noopener">University of Exeter</a></td></tr>
 <tr><th scope="row">US emissions this year</th><td data-label="How it is counted">${NF.format(national.us.mt)} million tonnes in 2025, spread evenly over this year</td><td data-label="Source"><a href="${ns[3].u}" rel="noopener">EIA</a></td></tr>
 </tbody>
 </table>
-<p class="caption about__note">A second estimate (<a href="${ns[2].u}" rel="noopener">Forster et al. 2026</a>) leaves less: 130 billion tonnes from January 2026, gone early in 2029. The clock uses the newer figure.</p>
+<p class="caption about__note">A lower estimate, <a href="${ns[2].u}" rel="noopener">Forster et al. 2026</a>: 130 billion tonnes from January 2026, gone early in 2029.</p>
 </div>
 </section>
 
@@ -614,9 +666,9 @@ function about() {
 <div class="container">
 <div class="headsplit"><h2 id="kinds-h">Three kinds of city clock.</h2></div>
 <div class="rows facts">
-<div><p class="rows__key">Countdown</p><div class="rows__body"><p>Time until a date a city or its scientists have put a number on, like Boston’s 21 inches in the 2050s.</p></div></div>
-<div><p class="rows__key">Counter</p><div class="rows__body"><p>A measured rate run forward from 1 January, like Louisiana’s football field of coast every 100 minutes.</p></div></div>
-<div><p class="rows__key">Since</p><div class="rows__body"><p>Time since a record the city lived through, like Seattle’s 108°F.</p></div></div>
+<div><div class="rows__key"><p class="fact__n">2050s</p><p class="fact__k">Countdown</p></div><div class="rows__body"><p>Time until a dated projection, like <a href="/city/boston">Boston’s</a> 21 inches in the 2050s.</p></div></div>
+<div><div class="rows__key"><p class="fact__n">100 min</p><p class="fact__k">Counter</p></div><div class="rows__body"><p>A measured rate run from 1 January, like <a href="/city/new-orleans">Louisiana’s</a> football field of coast.</p></div></div>
+<div><div class="rows__key"><p class="fact__n">108°F</p><p class="fact__k">Since</p></div><div class="rows__body"><p>Time since a record the city lived through, like <a href="/city/seattle">Seattle’s</a> heat dome.</p></div></div>
 </div>
 </div>
 </section>
@@ -625,8 +677,19 @@ function about() {
 <div class="container">
 <div class="headsplit"><h2 id="ai-h">Where AI is used.</h2></div>
 <div class="rows facts">
-<div><p class="rows__key">News</p><div class="rows__body"><p>Claude, an AI model, drafts the weekly summaries from the reporting each one links to.</p></div></div>
-<div><p class="rows__key">Research</p><div class="rows__body"><p>Claude helped find and check the sources. Every figure links to one, so you can check it too.</p></div></div>
+<div><div class="rows__key"><p class="fact__k">News</p></div><div class="rows__body"><p>Claude, an AI model, drafts the weekly summaries from the reporting each links to.</p></div></div>
+<div><div class="rows__key"><p class="fact__k">Research</p></div><div class="rows__body"><p>Claude helped find and check sources. Every figure links to one, so you can check too.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="who-h">
+<div class="container">
+<div class="headsplit"><h2 id="who-h">Who made it.</h2></div>
+<div class="maker">
+<p class="maker__name">${esc(config.author)}</p>
+<p class="maker__line">${esc(config.bio)}</p>
+<div class="actions"><a class="btn" href="${config.linkedin}" rel="noopener">Message me on LinkedIn</a><a class="btn" href="/give">Where donations go</a></div>
 </div>
 </div>
 </section>`;
@@ -663,7 +726,8 @@ const home_ = path.join(OUT, 'index.html');
 fs.writeFileSync(home_, fs.readFileSync(home_, 'utf8').replace('__SRI_THREE__', sri('three/build/three.min.js')).replace('__SRI_ORBIT__', sri('three/examples/js/controls/OrbitControls.js')));
 
 // ---------- bundle ----------
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+for (const d of decks) { write(`quizlet/${d.id}.tsv`, tsv(d)); fs.writeFileSync(path.join(ROOT, 'quizlet', `${d.id}.tsv`), tsv(d)); }
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.tsv': 'text/tab-separated-values; charset=utf-8' };
 const files = {};
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

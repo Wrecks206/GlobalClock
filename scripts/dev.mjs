@@ -6,7 +6,10 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.argv[2] || 8787);
-const worker = (await import(pathToFileURL(path.join(ROOT, 'worker/worker.js')).href)).default;
+// A fresh copy of the worker on each reload, so its in-memory cache starts empty.
+let worker = null;
+const load = async () => { worker = (await import(pathToFileURL(path.join(ROOT, 'worker/worker.js')).href + '?t=' + Date.now())).default; };
+await load();
 const store = new Map();
 function reload() { const s = fs.readFileSync(path.join(ROOT, 'dist/site.json'), 'utf8'); store.set('site', s); store.set('site:version', JSON.parse(s).version); }
 reload();
@@ -19,7 +22,9 @@ const env = {
 };
 http.createServer(async (req, res) => {
   try {
-    if (req.url === '/__reload') { reload(); res.end('reloaded'); return; }
+    if (req.url === '/__reload') { reload(); await load(); res.end('reloaded'); return; }
+    const og = req.url.match(/^\/img\/og\/([a-z0-9-]+\.png)$/); // served from GitHub in production
+    if (og) { const f = path.join(ROOT, 'og', og[1]); if (fs.existsSync(f)) { res.writeHead(200, { 'content-type': 'image/png' }); res.end(fs.readFileSync(f)); } else { res.writeHead(404); res.end(); } return; }
     const r = await worker.fetch(new Request('http://localhost:' + port + req.url, { method: req.method, headers: req.headers }), env, { waitUntil() {} });
     const h = {}; r.headers.forEach((v, k) => { h[k] = v; });
     res.writeHead(r.status, h);

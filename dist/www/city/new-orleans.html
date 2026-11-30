@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/hanken-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=a189e4469e">
+<link rel="stylesheet" href="/css/site.css?v=2e2204fb50">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,20 +47,20 @@
 <p class="readout readout--xl readout--accent panel__clock" role="timer" data-clock data-mode="rate" data-per="100" data-tz="-6" data-unit="football fields" data-label-for="clock-label" data-next="clock-next"><span class="u">one every 100 minutes</span></p>
 <p class="panel__label" id="clock-label">of coastal Louisiana lost since 1 January</p>
 <p class="panel__next">Next one in <span class="num" id="clock-next">100:00</span></p>
-<p class="panel__means">Counted at the US Geological Survey’s 2010 to 2016 average: one football field of land every 100 minutes.<a class="sup" href="#src-1" aria-label="Source 1">1</a></p>
-<figcaption class="sheet__foot"><span>Live, from <a href="#src-1">source 1</a></span><button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button></figcaption>
+<p class="panel__means">Counted from 1 January at the US Geological Survey’s 2010 to 2016 average.<a class="sup" href="#src-1" aria-label="Source 1">1</a></p>
+<figcaption class="sheet__foot sheet__foot--end"><button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button></figcaption>
 </figure>
 </div>
 </section>
 
-<section class="section" aria-labelledby="facts-h">
+<section class="section--s" aria-labelledby="facts-h">
 <div class="container">
 <div class="headsplit"><h2 id="facts-h">What the record shows.</h2></div>
 <div class="rows facts">
-<div><p class="rows__key">Measured</p><div class="rows__body"><p>Coastal Louisiana lost about 2,006 square miles of land from 1932 to 2016, roughly a quarter of what it had.<a class="sup" href="#src-1" aria-label="Source 1">1</a></p></div></div>
-<div><p class="rows__key">Slower, not stopped</p><div class="rows__body"><p>At the worst of it the coast lost a football field every 34 minutes. The 2010 to 2016 pace was one every 100.<a class="sup" href="#src-2" aria-label="Source 2">2</a></p></div></div>
-<div><p class="rows__key">Projected</p><div class="rows__body"><p>NOAA projects 14 to 18 inches of sea-level rise on the Gulf Coast by 2050, the most of any US coast.<a class="sup" href="#src-3" aria-label="Source 3">3</a></p></div></div>
-<div><p class="rows__key">Being done</p><div class="rows__body"><p>After Katrina, Congress paid $14.5 billion for a 130-mile ring of levees, gates and pumps around greater New Orleans. It held in Ida in 2021.<a class="sup" href="#src-4" aria-label="Source 4">4</a></p></div></div>
+<div><div class="rows__key"><p class="fact__n">2,006 sq mi</p><p class="fact__k">Measured</p></div><div class="rows__body"><p>Coastal Louisiana’s land loss from 1932 to 2016, about a quarter of what it had.<a class="sup" href="#src-1" aria-label="Source 1">1</a></p></div></div>
+<div><div class="rows__key"><p class="fact__n">34 min</p><p class="fact__k">Slower, not stopped</p></div><div class="rows__body"><p>At its worst, a football field went every 34 minutes. From 2010 to 2016, every 100.<a class="sup" href="#src-2" aria-label="Source 2">2</a></p></div></div>
+<div><div class="rows__key"><p class="fact__n">14 to 18 in</p><p class="fact__k">Projected</p></div><div class="rows__body"><p>NOAA’s sea-level rise for the Gulf Coast by 2050, the most of any US coast.<a class="sup" href="#src-3" aria-label="Source 3">3</a></p></div></div>
+<div><div class="rows__key"><p class="fact__n">$14.5B</p><p class="fact__k">Being done</p></div><div class="rows__body"><p>After Katrina: a 130-mile ring of levees, gates and pumps. It held during Ida in 2021.<a class="sup" href="#src-4" aria-label="Source 4">4</a></p></div></div>
 </div>
 </div>
 </section>
@@ -87,10 +87,10 @@
 </div>
 </section>
 
-<section class="section" id="sources" aria-labelledby="src-h">
+<section class="section" id="sources" aria-labelledby="src-h" data-reveal data-open="Show all 4 sources" data-close="Hide the sources">
 <div class="container">
-<div class="headsplit"><h2 id="src-h">Sources.</h2><p class="lead">Every figure on this page, numbered as above.</p></div>
-<ol class="sources">
+<div class="headsplit"><h2 id="src-h">Sources.</h2><p class="lead">Each number on this page links to one. <span data-reveal-button></span></p></div>
+<ol class="sources" data-reveal-body>
 <li id="src-1"><a href="https://pubs.usgs.gov/publication/sim3381" rel="noopener">USGS: Land area change in coastal Louisiana, 1932 to 2016 (SIM 3381)</a></li>
 <li id="src-2"><a href="https://www.usgs.gov/news/national-news-release/usgs-louisianas-rate-coastal-wetland-loss-continues-slow" rel="noopener">USGS: Louisiana’s rate of coastal wetland loss continues to slow</a></li>
 <li id="src-3"><a href="https://toolkit.climate.gov/topics/coastal/sea-level-rise" rel="noopener">NOAA 2022 Sea Level Rise Technical Report, via NOAA Climate.gov</a></li>
@@ -102,19 +102,19 @@
 <footer class="foot">
 <div class="container foot__grid">
 <div class="foot__letter">
-<p>I built these clocks so the numbers behind climate change have a place and a date. Every figure links to where it came from. If one is wrong, <a href="https://www.linkedin.com/in/christopherdudley1" rel="noopener">tell me on LinkedIn</a>.</p>
+<p>I built these clocks to give climate numbers a place and a date. If one is wrong, <a href="https://www.linkedin.com/in/christopherdudley1" rel="noopener">tell me on LinkedIn</a>.</p>
 <p class="foot__sig">Christopher Dudley</p>
 <p class="foot__date">New York, <time datetime="2026-11-29">29 November 2026</time></p>
 </div>
 <ul class="foot__links">
 <li><a href="/#map">Map</a></li><li><a href="/#cities">Every clock</a></li><li><a href="/learn">Learn</a></li><li><a href="/news">News</a></li><li><a href="/give">Give</a></li><li><a href="/about">About</a></li>
 </ul>
-<p class="foot__legal">News summaries are drafted by Claude, an AI model. Figures checked on 29 November 2026.</p>
+<p class="foot__legal">News summaries drafted by AI. Figures checked 29 November 2026.</p>
 </div>
 </footer>
 <script type="application/json" id="cities-index">[{"slug":"new-york","name":"New York City","short":"New York","state":"NY","risk":"Sea level","alt":"nyc manhattan brooklyn queens bronx staten"},{"slug":"new-orleans","name":"New Orleans","short":"New Orleans","state":"LA","risk":"Land loss","alt":"nola"},{"slug":"miami","name":"Miami","short":"Miami","state":"FL","risk":"Sea level","alt":""},{"slug":"houston","name":"Houston","short":"Houston","state":"TX","risk":"Extreme rain","alt":""},{"slug":"phoenix","name":"Phoenix","short":"Phoenix","state":"AZ","risk":"Heat","alt":""},{"slug":"los-angeles","name":"Los Angeles","short":"Los Angeles","state":"CA","risk":"Wildfire","alt":"la"},{"slug":"seattle","name":"Seattle","short":"Seattle","state":"WA","risk":"Heat","alt":""},{"slug":"chicago","name":"Chicago","short":"Chicago","state":"IL","risk":"Heat","alt":""},{"slug":"boston","name":"Boston","short":"Boston","state":"MA","risk":"Sea level","alt":""},{"slug":"denver","name":"Denver","short":"Denver","state":"CO","risk":"Fire and water","alt":"boulder colorado"},{"slug":"las-vegas","name":"Las Vegas","short":"Las Vegas","state":"NV","risk":"Heat and water","alt":""},{"slug":"san-francisco","name":"San Francisco","short":"San Francisco","state":"CA","risk":"Sea level","alt":""},{"slug":"washington-dc","name":"Washington, DC","short":"Washington","state":"DC","risk":"Tidal flooding","alt":"dc district columbia"},{"slug":"charleston","name":"Charleston","short":"Charleston","state":"SC","risk":"Tidal flooding","alt":""},{"slug":"norfolk","name":"Norfolk","short":"Norfolk","state":"VA","risk":"Sea level","alt":""},{"slug":"tampa-bay","name":"Tampa Bay","short":"Tampa Bay","state":"FL","risk":"Storm surge","alt":"tampa st petersburg clearwater"},{"slug":"dallas","name":"Dallas","short":"Dallas","state":"TX","risk":"Heat","alt":""},{"slug":"atlanta","name":"Atlanta","short":"Atlanta","state":"GA","risk":"Heat","alt":""},{"slug":"philadelphia","name":"Philadelphia","short":"Philadelphia","state":"PA","risk":"River flooding","alt":""},{"slug":"honolulu","name":"Honolulu","short":"Honolulu","state":"HI","risk":"Sea level","alt":"hawaii oahu maui lahaina"},{"slug":"anchorage","name":"Anchorage","short":"Anchorage","state":"AK","risk":"Heat","alt":""}]</script>
 <script src="/js/clock.js?v=6bc44f9831" defer></script>
 <script src="/js/find.js?v=f0f92b780f" defer></script>
-
+<script src="/js/reveal.js?v=3bd3843b3c" defer></script>
 </body>
 </html>

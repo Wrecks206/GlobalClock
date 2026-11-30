@@ -101,6 +101,14 @@ export default {
       return Response.json({ ok: r.ok, version: r.version, unchanged: !!r.unchanged, why: r.why || null }, { status: r.ok ? 200 : 502 });
     }
 
+    // Link-preview images (1200x630) live in the repo's og/ folder, outside the bundle; the edge keeps them a day.
+    const og = path.match(/^\/img\/og\/([a-z0-9-]+\.png)$/);
+    if (og) {
+      const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/og/${og[1]}`, { cf: { cacheTtl: 86400, cacheEverything: true } });
+      if (!r.ok) return new Response('Not found', { status: 404 });
+      return new Response(method === 'HEAD' ? null : r.body, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400', 'x-content-type-options': 'nosniff' } });
+    }
+
     const site = await loadSite(env, ctx);
     if (path === '/api/news') return news(env, site);
     if (!site) return new Response('The site is starting up. Try again in a minute.', { status: 503, headers: { 'retry-after': '60' } });
