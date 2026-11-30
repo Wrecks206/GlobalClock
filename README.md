@@ -16,6 +16,7 @@ Live at https://globalclock.ctdudley2008.workers.dev
 | Styles (Hallmark, theme Almanac) | `site/css/` |
 | Live clocks, map, search, cards | `site/js/` |
 | Page templates and the bundle | `scripts/build.mjs` → `dist/www/` and `dist/site.json` |
+| Link-preview images (1200×630) | `og/` (served at `/img/og/<page>.png`, rebuilt with the og script) |
 | Hosting | `worker/worker.js` on Cloudflare Workers, KV namespace `globalclock-site` |
 
 ## Changing something
@@ -29,6 +30,15 @@ Every figure on the site carries its source. Keep it that way: no number without
 
 ## News
 
-A scheduled Claude task runs every Monday. It finds 3 to 5 climate stories from the past week,
-writes a summary of 70 words or fewer for each, and merges them into the KV key `news`.
-The site reads that key at `/api/news`. The newest 60 items are kept.
+A scheduled Claude task ("Global Warming Clock weekly news") runs every Monday at 1:23 pm Central.
+It uses at most five web searches, picks 3 to 5 climate stories from the past week, writes a
+summary of 55 words or fewer for each with its sources, and merges them into the KV key `news`.
+The site reads that key at `/api/news`; the home page shows the latest three and the News page
+groups every story by month. The newest 60 items are kept.
+
+## Learn and Quizlet
+
+`npm run build` writes one Quizlet import file per deck to `quizlet/` and `/quizlet/<deck>.tsv`.
+In Quizlet: Create, then Import, paste the file, and set "Between term and definition" to Tab.
+Put each new set's ID (the number in its URL) in `site/data/config.json` under `quizlet`, rebuild
+and push; the Learn page then links to the set.

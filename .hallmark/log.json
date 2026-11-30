@@ -1,0 +1,33 @@
+[
+ {
+  "date": "2026-11-29",
+  "prompt": "Global Warming Clock: live, cited climate clocks for 21 US cities, an America clock, a 3D map, Learn, News, Give, About",
+  "shape": "Map / Diagram",
+  "theme": "almanac",
+  "genre": "editorial",
+  "axes": "mid/grotesk-sans/chromatic-magenta",
+  "hero": "banner",
+  "nav": "search-led bar",
+  "footer": "letter close",
+  "imagery": "the product built (clock sheets, 3D map), charts of cited data",
+  "photos": [],
+  "entry": "hero:banner",
+  "fingerprint": "almanac/map-diagram/banner/search-bar/letter-close",
+  "sections": [
+   "hero: America clock sheet",
+   "map: 3D USA with pins and a city panel",
+   "pair: New York and New Orleans",
+   "index: all 21 clocks",
+   "chart: the 1.5C budget line",
+   "news rows",
+   "learn cards",
+   "give band",
+   "footer"
+  ],
+  "signature": "the America clock: the 1.5C carbon budget counting down in tonnes on a sheet dated today",
+  "waived": [
+   "77"
+  ],
+  "mode": "build"
+ }
+]
