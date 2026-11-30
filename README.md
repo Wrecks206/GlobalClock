@@ -1,6 +1,6 @@
 # Global Warming Clock
 
-Live, cited climate clocks for the 1.5°C carbon budget and 21 American cities, with a 3D map,
+Live, cited climate clocks for the 1.5°C carbon budget and 48 American cities, with a 3D map,
 flashcards, weekly news and a donation page. Made by Christopher Dudley.
 
 Live at https://globalclock.ctdudley2008.workers.dev
@@ -11,6 +11,8 @@ Live at https://globalclock.ctdudley2008.workers.dev
 | --- | --- |
 | Facts, sources, clocks | `site/data/cities.json`, `site/data/national.json` |
 | Flashcards | `site/data/decks.json` (Quizlet import files in `quizlet/`) |
+| Explainers (served at `/explainers/<slug>`) | `site/data/explainers.json` |
+| Donation research and its sources | `GIVE_SOURCES` and `give()` in `scripts/build.mjs` |
 | Seed news (the live list is in Cloudflare KV, key `news`) | `site/data/news.json` |
 | GoFundMe link, Quizlet set IDs, LinkedIn | `site/data/config.json` |
 | Styles (Hallmark, theme Almanac) | `site/css/` |
