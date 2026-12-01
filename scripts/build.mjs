@@ -847,16 +847,6 @@ function about() {
 </div>
 </section>
 
-<section class="section--s" aria-labelledby="ai-h">
-<div class="container">
-<div class="headsplit"><h2 id="ai-h">Where AI is used.</h2></div>
-<div class="rows facts">
-<div><div class="rows__key"><p class="fact__k">News</p></div><div class="rows__body"><p>Claude, an AI model, drafts the weekly summaries from the reporting each links to.</p></div></div>
-<div><div class="rows__key"><p class="fact__k">Research</p></div><div class="rows__body"><p>Claude helped find and check sources. Every figure links to one, so you can check too.</p></div></div>
-</div>
-</div>
-</section>
-
 <section class="section" aria-labelledby="who-h">
 <div class="container">
 <div class="headsplit"><h2 id="who-h">Who made it.</h2></div>
@@ -867,7 +857,7 @@ function about() {
 </div>
 </div>
 </section>`;
-  return page({ route: '/about', title: 'How the clocks are counted | Global Warming Clock', desc: 'The sources and arithmetic behind every clock on Global Warming Clock, and where AI is used.', body, current: 'about', og: 'about' });
+  return page({ route: '/about', title: 'How the clocks are counted | Global Warming Clock', desc: 'The sources and arithmetic behind every clock on Global Warming Clock.', body, current: 'about', og: 'about' });
 }
 
 function notFound() {
