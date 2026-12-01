@@ -9,7 +9,6 @@
   const q = root.querySelector('[data-c="q"]'), a = root.querySelector('[data-c="a"]'), src = root.querySelector('[data-c="src"]');
   const back = root.querySelector('[data-c="back"]'), count = root.querySelector('[data-c="count"]'), tally = root.querySelector('[data-c="tally"]');
   const flip = root.querySelector('[data-act="flip"]'), know = root.querySelector('[data-act="know"]'), next = root.querySelector('[data-act="next"]');
-  const quiz = root.querySelector('[data-c="quizlet"]');
   let d = 0, i = 0; const known = decks.map(() => new Set());
 
   function show() {
@@ -20,11 +19,6 @@
     back.hidden = true; flip.textContent = 'Show the answer'; flip.setAttribute('aria-expanded', 'false');
     know.disabled = true;
     tally.textContent = known[d].size + ' of ' + deck.cards.length + ' known';
-    if (quiz) {
-      const id = (deck.quizlet || '').trim();
-      quiz.hidden = !id;
-      if (id) { const link = quiz.querySelector('a'); link.href = 'https://quizlet.com/' + encodeURIComponent(id) + '/flashcards'; }
-    }
   }
   function select(n, focus) {
     d = n; i = 0;
@@ -52,20 +46,6 @@
   function go(step) { i = (i + step + decks[d].cards.length) % decks[d].cards.length; show(); q.focus(); }
   root.hidden = false;
   select(0);
-
-  // Copy a deck in Quizlet's import format: question, a tab, the answer and its source.
-  const line = (c) => c.q + '\t' + c.a + ' (Source: ' + c.src.t + ')';
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    const deck = decks.find((x) => x.id === btn.dataset.copy);
-    if (!deck || !navigator.clipboard) return;
-    btn.hidden = false;
-    btn.addEventListener('click', () => {
-      navigator.clipboard.writeText(deck.cards.map(line).join('\n')).then(() => {
-        btn.textContent = 'Copied ' + deck.cards.length + ' cards';
-        setTimeout(() => { btn.textContent = 'Copy for Quizlet'; }, 2500);
-      }, () => { btn.textContent = 'Use Download instead'; });
-    });
-  });
 
   // Test: ten cards from all decks; the wrong choices are other answers from the same deck.
   const box = document.querySelector('[data-quiz]');

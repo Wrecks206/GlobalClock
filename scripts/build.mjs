@@ -594,22 +594,14 @@ ${sections}`;
 }
 
 // ---------- learn ----------
-// Quizlet's import box takes one card per line: question, a tab, then the answer.
-const tsv = (d) => d.cards.map((c) => `${c.q}\t${c.a} (Source: ${c.src.t})`).join('\n') + '\n';
 function learn() {
-  const deckData = JSON.stringify(decks.map((d) => ({ ...d, quizlet: config.quizlet[d.id] || '' }))).replace(/</g, '\\u003c');
+  const deckData = JSON.stringify(decks).replace(/</g, '\\u003c');
   const tabs = decks.map((d, i) => `<button class="deck__tab" type="button" role="tab" id="tab-${d.id}" aria-selected="${i === 0}" aria-controls="deck-card"${i ? ' tabindex="-1"' : ''}>${esc(d.title)}<span class="num">${d.cards.length}</span></button>`).join('\n');
   const lists = decks.map((d) => `<h3 class="qlist__h">${esc(d.title)}</h3><ul class="qlist">${d.cards.map((c) => `<li><p class="qlist__q">${esc(c.q)}</p><p>${esc(c.a)}</p><p class="card__src">Source: <a href="${esc(c.src.u)}" rel="noopener">${esc(c.src.t)}</a></p></li>`).join('')}</ul>`).join('\n');
-  // the "On Quizlet" column appears once at least one set is published (config.json, quizlet)
-  const anySet = decks.some((d) => (config.quizlet[d.id] || '').trim());
-  const qrows = decks.map((d) => {
-    const id = (config.quizlet[d.id] || '').trim();
-    return `<tr><th scope="row">${esc(d.title)}</th><td class="num" data-label="Cards">${d.cards.length}</td><td data-label="Get it"><button class="textbtn" type="button" data-copy="${d.id}" hidden>Copy for Quizlet</button> <a href="/quizlet/${d.id}.tsv" download>Download</a></td>${anySet ? `<td data-label="On Quizlet">${id ? `<a href="https://quizlet.com/${encodeURIComponent(id)}/flashcards" rel="noopener">Open the set</a>` : '<span class="muted">Not yet</span>'}</td>` : ''}</tr>`;
-  }).join('\n');
   const body = `<section class="hero hero--short" aria-labelledby="h1">
 <div class="container headsplit headsplit--hero">
 <h1 id="h1">Fifty cards, each with its source.</h1>
-<p class="lead">Flip through a deck, test yourself, or take it to Quizlet.</p>
+<p class="lead">Flip through a deck, then test yourself.</p>
 </div>
 </section>
 
@@ -660,18 +652,6 @@ ${tabs}
 <div class="container">
 <div class="headsplit"><h2 id="deep-h">Go deeper.</h2><p class="lead">Four explainers behind the cards.</p></div>
 ${explainerCards()}
-</div>
-</section>
-
-<section class="section" aria-labelledby="ql-h">
-<div class="container">
-<div class="headsplit"><h2 id="ql-h">Take it to Quizlet.</h2><p class="lead">Paste a copied deck into Quizlet’s import box.</p></div>
-<table class="table qtable">
-<thead><tr><th scope="col">Deck</th><th scope="col" class="ta-r">Cards</th><th scope="col">Get it</th>${anySet ? '<th scope="col">On Quizlet</th>' : ''}</tr></thead>
-<tbody>
-${qrows}
-</tbody>
-</table>
 </div>
 </section>`;
   return page({
@@ -887,6 +867,12 @@ write('give.html', give());
 write('about.html', about());
 write('404.html', notFound());
 
+// search engines: every page once, at the site's own address
+const SITE_URL = 'https://globalwarmingclock.org';
+const routes = ['/', '/cities', ...cities.map((c) => '/city/' + c.slug), '/learn', '/news', ...explainers.map((e) => '/explainers/' + e.slug), '/give', '/about'];
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r) => `<url><loc>${SITE_URL}${r === '/' ? '/' : r}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
 // subresource integrity for the two library files, from the same npm release
 const NM = process.env.NODE_MODULES || '/home/claude/build/deps/node_modules';
 const sri = (f) => 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(NM, f))).digest('base64');
@@ -895,8 +881,7 @@ fs.writeFileSync(home_, fs.readFileSync(home_, 'utf8').replace('__SRI_THREE__', 
 
 // ---------- bundle ----------
 write('data/cities-index.json', citiesIndex);
-for (const d of decks) { write(`quizlet/${d.id}.tsv`, tsv(d)); fs.writeFileSync(path.join(ROOT, 'quizlet', `${d.id}.tsv`), tsv(d)); }
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.tsv': 'text/tab-separated-values; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
 const files = {};
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -905,7 +890,7 @@ const files = {};
     if (e.isDirectory()) { walk(f); continue; }
     const rel = '/' + path.relative(OUT, f).split(path.sep).join('/');
     const ext = path.extname(f), buf = fs.readFileSync(f);
-    const text = /^(text|application\/json|image\/svg)/.test(TYPES[ext] || '');
+    const text = /^(text|application\/(json|xml)|image\/svg)/.test(TYPES[ext] || '');
     files[rel] = { type: TYPES[ext] || 'application/octet-stream', body: text ? buf.toString('utf8') : buf.toString('base64'), b64: !text };
   }
 })(OUT);

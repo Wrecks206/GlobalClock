@@ -3,18 +3,18 @@
 Live, cited climate clocks for the 1.5°C carbon budget and 48 American cities, with a 3D map,
 flashcards, weekly news and a donation page. Made by Christopher Dudley.
 
-Live at https://globalclock.ctdudley2008.workers.dev
+Live at https://globalwarmingclock.org (registered at Cloudflare, renews by hand each December)
 
 ## How it fits together
 
 | Part | Where |
 | --- | --- |
 | Facts, sources, clocks | `site/data/cities.json`, `site/data/national.json` |
-| Flashcards | `site/data/decks.json` (Quizlet import files in `quizlet/`) |
+| Flashcards and the test on the Learn page | `site/data/decks.json` |
 | Explainers (served at `/explainers/<slug>`) | `site/data/explainers.json` |
 | Donation research and its sources | `GIVE_SOURCES` and `give()` in `scripts/build.mjs` |
 | Seed news (the live list is in Cloudflare KV, key `news`) | `site/data/news.json` |
-| GoFundMe link, Quizlet set IDs, LinkedIn | `site/data/config.json` |
+| GoFundMe link, LinkedIn, the About bio | `site/data/config.json` |
 | Styles (Hallmark, theme Almanac) | `site/css/` |
 | Each city's live instrument: station IDs, flood lines, records | `site/data/instruments.json` |
 | The live dials (GSAP, d3-shape) | `src/dial.js`, bundled to `site/js/dial.js` by `scripts/bundle.mjs` |
@@ -43,10 +43,3 @@ It uses at most five web searches, picks 3 to 5 climate stories from the past we
 summary of 55 words or fewer for each with its sources, and merges them into the KV key `news`.
 The site reads that key at `/api/news`; the home page shows the latest three and the News page
 groups every story by month. The newest 60 items are kept.
-
-## Learn and Quizlet
-
-`npm run build` writes one Quizlet import file per deck to `quizlet/` and `/quizlet/<deck>.tsv`.
-In Quizlet: Create, then Import, paste the file, and set "Between term and definition" to Tab.
-Put each new set's ID (the number in its URL) in `site/data/config.json` under `quizlet`, rebuild
-and push; the Learn page then links to the set.

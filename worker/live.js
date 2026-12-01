@@ -4,7 +4,7 @@
 // RCC-ACIS climate records and the U.S. Drought Monitor. Answers are cached in the isolate and
 // at the edge, so each agency sees about one request per city every few minutes, not one per reader.
 
-const UA = { 'user-agent': 'GlobalWarmingClock/1.0 (city climate clocks; https://globalclock.ctdudley2008.workers.dev)', accept: 'application/json' };
+const UA = { 'user-agent': 'GlobalWarmingClock/1.0 (city climate clocks; https://globalwarmingclock.org)', accept: 'application/json' };
 const TTL = { tide: 360, heat: 600, fire: 600, river: 900, land: 600, drought: 21600 };
 const memo = new Map(); // slug -> { at, ttl, body, status }
 

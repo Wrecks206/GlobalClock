@@ -6,6 +6,7 @@
 import { liveApi } from './live.js';
 
 const REPO = 'Wrecks206/GlobalClock';
+const CANON = 'globalwarmingclock.org';
 const raw = (ref, file) => `https://raw.githubusercontent.com/${REPO}/${ref}/dist/${file}`;
 const CSP = [
   "default-src 'self'",
@@ -14,7 +15,6 @@ const CSP = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
-  'frame-src https://quizlet.com',
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
@@ -96,6 +96,9 @@ export default {
     const method = request.method;
     if (method !== 'GET' && method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     let path = url.pathname;
+
+    // one address: www and the workers.dev name send readers to globalwarmingclock.org
+    if (url.hostname === 'www.' + CANON || url.hostname.endsWith('.workers.dev')) return Response.redirect(`https://${CANON}${path}${url.search}`, 301);
 
     if (path === '/__sync') {
       if (!env.SYNC_KEY || url.searchParams.get('key') !== env.SYNC_KEY) return new Response('Not found', { status: 404 });
