@@ -97,7 +97,7 @@ export default {
     if (method !== 'GET' && method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     let path = url.pathname;
 
-    // one address: www sends readers to globalwarmingclock.org (workers.dev keeps serving until the new name resolves everywhere)
+    // one address: www sends readers to globalwarmingclock.org; workers.dev keeps serving as a fallback, and every page's canonical link names the .org
     if (url.hostname === 'www.' + CANON) return Response.redirect(`https://${CANON}${path}${url.search}`, 301);
 
     if (path === '/__sync') {
@@ -118,6 +118,8 @@ export default {
     if (path === '/api/news') return news(env, site);
     if (!site) return new Response('The site is starting up. Try again in a minute.', { status: 503, headers: { 'retry-after': '60' } });
     const origin = url.origin;
+    // pages always name the public address, even when read on the workers.dev fallback
+    const pub = url.hostname.endsWith('.workers.dev') ? 'https://' + CANON : origin;
 
     const live = path.match(/^\/api\/live\/([a-z0-9-]{2,40})$/);
     if (live) return liveApi(live[1], site, ctx);
@@ -138,8 +140,8 @@ export default {
 
     const key = path === '/' ? '/index.html' : site.files[path + '.html'] ? path + '.html' : path;
     const file = site.files[key];
-    if (!file || key === '/404.html') return serve(site.files['/404.html'], { status: 404, origin, method });
-    return serve(file, { origin, versioned: url.searchParams.has('v'), method });
+    if (!file || key === '/404.html') return serve(site.files['/404.html'], { status: 404, origin: pub, method });
+    return serve(file, { origin: pub, versioned: url.searchParams.has('v'), method });
   },
 
   async scheduled(event, env, ctx) {
