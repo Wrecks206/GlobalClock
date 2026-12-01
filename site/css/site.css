@@ -457,6 +457,7 @@ main:has(> .band--ink:last-child) + .foot { margin-top: 0; border-top: 0; }
 .dial__curline { stroke: var(--color-ink); stroke-width: 1; stroke-dasharray: 2 3; }
 .dial__curdot { fill: var(--color-sheet); stroke: var(--color-ink); stroke-width: 2; }
 .dial.is-scrubbing .dial__value { fill: var(--color-accent); }
+.map__panel [data-p="reading"] { margin-top: var(--space-xs); font: 400 var(--text-3xl)/1.05 var(--font-outlier); font-variant-numeric: tabular-nums; color: var(--color-accent); }
 .dial__off { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
 .dial.is-off .dial__wait { font-style: normal; }
 
