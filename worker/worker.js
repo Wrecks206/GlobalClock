@@ -97,8 +97,8 @@ export default {
     if (method !== 'GET' && method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     let path = url.pathname;
 
-    // one address: www and the workers.dev name send readers to globalwarmingclock.org
-    if (url.hostname === 'www.' + CANON || url.hostname.endsWith('.workers.dev')) return Response.redirect(`https://${CANON}${path}${url.search}`, 301);
+    // one address: www sends readers to globalwarmingclock.org (workers.dev keeps serving until the new name resolves everywhere)
+    if (url.hostname === 'www.' + CANON) return Response.redirect(`https://${CANON}${path}${url.search}`, 301);
 
     if (path === '/__sync') {
       if (!env.SYNC_KEY || url.searchParams.get('key') !== env.SYNC_KEY) return new Response('Not found', { status: 404 });
