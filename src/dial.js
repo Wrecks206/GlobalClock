@@ -97,7 +97,75 @@ class Dial {
     this.tUnit = el('text', { x: C, y: C + 29, class: 'dial__unit', 'text-anchor': 'middle' }, s);
     this.tTime = el('text', { x: C, y: C - 27, class: 'dial__time', 'text-anchor': 'middle' }, s);
     this.tValue.textContent = '…';
+    this.gCursor = el('g', { class: 'dial__cursor', visibility: 'hidden' }, s);
+    this.curLine = el('line', { x1: C, y1: C, x2: C, y2: C - R_RIM, class: 'dial__curline' }, this.gCursor);
+    this.curDot = el('circle', { cx: C, cy: C, r: 4.5, class: 'dial__curdot' }, this.gCursor);
     this.rotate(Date.now());
+    if (!this.wired) this.wire();
+  }
+
+  // ---------- reading the past: point at the disc (or use the arrow keys) to read any moment ----------
+  wire() {
+    this.wired = true;
+    const s = this.svg;
+    s.setAttribute('tabindex', '0');
+    const fromEvent = (e) => { const b = s.getBoundingClientRect(); const k = 400 / b.width; return [(e.clientX - b.left) * k - C, (e.clientY - b.top) * k - C]; };
+    s.addEventListener('pointermove', (e) => { const [x, y] = fromEvent(e); const rho = Math.hypot(x, y); if (rho < R_HUB || rho > R_RIM) { this.unscrub(); return; } this.scrubAt((Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, rho); });
+    s.addEventListener('pointerleave', () => this.unscrub());
+    s.addEventListener('blur', () => this.unscrub());
+    s.addEventListener('keydown', (e) => {
+      if (!this.scrub || !['ArrowLeft', 'ArrowRight', 'Escape'].includes(e.key)) return;
+      e.preventDefault();
+      if (e.key === 'Escape') { this.unscrub(); return; }
+      const list = this.scrub.spiral ? this.scrub.spiral : this.scrub.pts.filter((p) => p[1] != null);
+      let i = this.cursorIndex != null ? this.cursorIndex : list.length - 1;
+      i = clamp(i + (e.key === 'ArrowLeft' ? -1 : 1) * (this.scrub.spiral ? 1 : 4), 0, list.length - 1);
+      this.showPoint(list, i);
+    });
+  }
+  scrubAt(deg, rho) {
+    if (!this.scrub || !this.data) return;
+    const now = Date.now();
+    if (this.scrub.spiral) {
+      // the week nearest the pointer on the spiral
+      const [px, py] = polar(deg + this.discAngle(now), rho);
+      let best = 0, bd = Infinity;
+      this.scrub.spiral.forEach((p, i) => { const dd = (p[2][0] - px) ** 2 + (p[2][1] - py) ** 2; if (dd < bd) { bd = dd; best = i; } });
+      this.showPoint(this.scrub.spiral, best);
+      return;
+    }
+    const list = this.scrub.pts.filter((p) => p[1] != null);
+    if (!list.length) return;
+    const t1 = now + deg / 360 * this.span, t0 = t1 - this.span;
+    const lo = list[0][0], hi = list[list.length - 1][0];
+    const t = t1 <= hi + this.span / 48 ? t1 : t0;
+    if (t < lo - this.span / 48) return;
+    let best = 0, bd = Infinity;
+    list.forEach((p, i) => { const dd = Math.abs(p[0] - t); if (dd < bd) { bd = dd; best = i; } });
+    this.showPoint(list, best);
+  }
+  showPoint(list, i) {
+    const p = list[i], sc = this.scrub, z = this.tz;
+    this.cursorIndex = i; this.scrubbing = true;
+    const deg = this.at(p[0]) - this.discAngle(Date.now());
+    const r = this.scrub.spiral ? Math.hypot(p[2][0] - C, p[2][1] - C) : this.r(p[1]);
+    const [x, y] = polar(deg, r), [x2, y2] = polar(deg, R_RIM);
+    this.curLine.setAttribute('x2', x2); this.curLine.setAttribute('y2', y2);
+    this.curDot.setAttribute('cx', x); this.curDot.setAttribute('cy', y);
+    this.gCursor.setAttribute('visibility', 'visible');
+    this.tValue.textContent = sc.fmt(p[1]);
+    this.tTime.textContent = sc.when === 'hm' ? `${z.weekday(p[0]).slice(0, 3)} ${z.hm(p[0])}` : sc.when === 'md' ? `${z.weekday(p[0]).slice(0, 3)} ${z.md(p[0])}` : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(p[0]));
+    this.tUnit.textContent = p[2] && typeof p[2] === 'string' && p[2] !== 'measured' ? p[2] : sc.unit;
+    this.fig.classList.add('is-scrubbing');
+  }
+  unscrub() {
+    if (!this.scrubbing) return;
+    this.scrubbing = false; this.cursorIndex = null;
+    this.gCursor.setAttribute('visibility', 'hidden');
+    this.fig.classList.remove('is-scrubbing');
+    this.showValue(this.value);
+    this.tUnit.textContent = this.unitText || '';
+    this.tTime.textContent = this.tz.clock(Date.now());
   }
 
   drawTicks() {
@@ -214,7 +282,7 @@ class Dial {
     this.gRings.textContent = ''; this.gTrace.textContent = '';
     const series = (t0, dt, v) => v.map((x, i) => [(t0 + i * dt) * 1000, x]);
     const z = this.tz, c = this.cfg;
-    this.counter = null;
+    this.counter = null; this.scrub = null;
     if (d.type === 'tide') {
       const obs = series(d.t0, d.dt, d.obs).filter((p) => p[0] >= now - 16 * 36e5);
       const pred = series(d.predT0, 900, d.pred);
@@ -231,6 +299,7 @@ class Dial {
       this.ghost = this.ribbon([...obs, ...fut], rise, 'dial__ribbon');
       this.future = this.trace(fut, 'dial__trace--future', { maxGap: 36e5 });
       this.main = this.trace(obs, 'dial__trace--main', { maxGap: 36e5 });
+      this.scrub = { pts: [...obs.map((p) => [p[0], p[1], 'measured']), ...fut.slice(1).map((p) => [p[0], p[1], 'predicted'])], fmt: (v) => fmtN(v, 1), unit: 'ft of tide', when: 'hm' };
       const v = d.now ? d.now[1] : null;
       this.value = v; this.valueDigits = 1; this.tUnit.textContent = 'feet of tide';
       this.setPen(v);
@@ -249,6 +318,7 @@ class Dial {
       if (nm[0] != null && nm[1] != null) this.band(nm[1], nm[0], 'dial__band--normal');
       for (let v = vmin; v <= vmax; v += 10) this.ring(v, '', (v - vmin) % 20 === 0 ? v + '°' : null);
       this.main = this.trace(obs, 'dial__trace--main', { maxGap: 3 * 36e5 });
+      this.scrub = { pts: obs.map((p) => [p[0], p[1], 'measured']), fmt: (v) => Math.round(v) + '°', unit: 'degrees F', when: 'hm' };
       this.value = d.now ? d.now[1] : null; this.valueDigits = 0; this.unitSuffix = '°'; this.tUnit.textContent = 'degrees F';
       this.setPen(this.value);
       if (d.hi24) this.read('day', `${d.hi24[1]}° high, ${d.lo24[1]}° low`);
@@ -271,6 +341,7 @@ class Dial {
       });
       this.area(obs, 'dial__area--air');
       this.main = this.trace(obs, 'dial__trace--main', { maxGap: 3 * 36e5 });
+      this.scrub = { pts: obs.map((p) => [p[0], p[1], 'measured']), fmt: (v) => Math.round(v) + '%', unit: 'humidity', when: 'hm' };
       this.value = d.now ? d.now[1] : null; this.valueDigits = 0; this.unitSuffix = '%'; this.tUnit.textContent = 'humidity';
       this.setPen(this.value);
       if (d.wind) this.read('wind', d.wind[1] ? `${d.wind[0]} mph, gusts ${d.wind[1]}` : `${d.wind[0]} mph`);
@@ -308,6 +379,7 @@ class Dial {
       this.area(obs, 'dial__area--water');
       this.future = this.trace(fc.length ? [obs.filter((p) => p[1] != null).slice(-1)[0], ...fc] : [], 'dial__trace--future');
       this.main = this.trace(obs, 'dial__trace--main', { maxGap: 2 * DAY });
+      this.scrub = { pts: [...obs.map((p) => [p[0], p[1], 'measured']), ...fc.map((p) => [p[0], p[1], 'forecast'])], fmt: (v) => (c.unit === 'cfs' ? NF.format(Math.round(v)) : fmtN(v, 1)), unit: c.unit === 'cfs' ? 'cubic feet a second' : 'feet on the gauge', when: 'md' };
       // dates on the day ticks: one label a week, counting back from today
       this.gTicks.querySelectorAll('text').forEach((n) => n.remove());
       const today = Math.floor(now / DAY) * DAY;
@@ -339,6 +411,7 @@ class Dial {
         tx.textContent = y; tx.setAttribute('data-up', '1');
       });
       this.main = null;
+      this.scrub = { spiral: d.d1.map((v, i) => { const t = w0 + i * 7 * DAY; return [t, v, polar(this.at(t), rad(t))]; }), fmt: (v) => Math.round(v) + '%', unit: 'in drought', when: 'week' };
       this.value = d.now.d1; this.valueDigits = 0; this.unitSuffix = '%'; this.tUnit.textContent = 'in drought';
       this.setPen(null);
       this.penR = rad(now);
@@ -361,6 +434,7 @@ class Dial {
       this.value = null; this.counter = 'land';
     }
     this.lastRender = now;
+    this.unitText = this.tUnit.textContent;
   }
 
   // flood days a year since 1950, as a strip of bars under the dial
@@ -414,7 +488,7 @@ class Dial {
 
   // every second: the clock in the hub, the disc under the pen, the counters
   tick(now) {
-    this.tTime.textContent = this.tz.clock(now);
+    if (!this.scrubbing) this.tTime.textContent = this.tz.clock(now);
     this.rotate(now);
     if (this.dryFrom) {
       let s = Math.max(0, Math.floor((now - this.dryFrom) / 1000));
@@ -427,7 +501,7 @@ class Dial {
       const jan1 = Date.UTC(t.year, 0, 1) - this.tz.offset(Date.UTC(t.year, 0, 1));
       const since = now - jan1, left = per - (since % per);
       const mm = Math.floor(left / 6e4), ss = Math.floor((left % 6e4) / 1000);
-      this.tValue.textContent = `${mm}:${String(ss).padStart(2, '0')}`;
+      if (!this.scrubbing) this.tValue.textContent = `${mm}:${String(ss).padStart(2, '0')}`;
       this.tUnit.textContent = 'to the next field';
       // the share of this turn already gone under, as water filling the disc from the pen backwards
       const p = (since % per) / per;
