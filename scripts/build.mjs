@@ -108,7 +108,7 @@ function foot() {
 <ul class="foot__links">
 <li><a href="/#map">Map</a></li><li><a href="/cities">Every clock</a></li><li><a href="/learn">Learn</a></li><li><a href="/news">News</a></li><li><a href="/give">Give</a></li><li><a href="/about">About</a></li>
 </ul>
-<p class="foot__legal">News summaries drafted by AI. Figures checked ${fmtDate(BUILD_DATE)}.</p>
+<p class="foot__legal">Figures checked ${fmtDate(BUILD_DATE)}.</p>
 </div>
 </footer>`;
 }
@@ -560,7 +560,7 @@ ${others.map((x) => `<li><div class="rows__key"><p class="fact__n">${esc(x.card.
 </section>
 <section class="section" id="sources" aria-labelledby="src-h" data-reveal data-open="Show all ${e.sources.length} sources" data-close="Hide the sources">
 <div class="container">
-<div class="headsplit"><h2 id="src-h">Sources.</h2><p class="lead">Written with AI help. Each number links to its source. <span data-reveal-button></span></p></div>
+<div class="headsplit"><h2 id="src-h">Sources.</h2><p class="lead">Each number links to its source. <span data-reveal-button></span></p></div>
 <ol class="sources" data-reveal-body>
 ${srcs}
 </ol>
@@ -714,7 +714,7 @@ ${sections}
 <div class="container">
 <div class="headsplit"><h2 id="made-h">How these are made.</h2></div>
 <div class="rows facts">
-<div><div class="rows__key"><p class="fact__n">Mondays</p><p class="fact__k">When</p></div><div class="rows__body"><p>Claude, an AI model, reads the week’s climate reporting and picks three to five stories.</p></div></div>
+<div><div class="rows__key"><p class="fact__n">Mondays</p><p class="fact__k">When</p></div><div class="rows__body"><p>Three to five stories, picked from the week’s climate reporting.</p></div></div>
 <div><div class="rows__key"><p class="fact__n">55 words</p><p class="fact__k">How long</p></div><div class="rows__body"><p>The most any summary runs. Each one links to the reporting it draws on.</p></div></div>
 <div><div class="rows__key"><p class="fact__k">Corrections</p></div><div class="rows__body"><p>Spot a mistake? <a href="${config.linkedin}" rel="noopener">Tell me on LinkedIn</a> and it gets fixed.</p></div></div>
 </div>
