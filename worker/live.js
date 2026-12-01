@@ -220,7 +220,7 @@ export async function liveApi(slug, site, ctx) {
   const hit = memo.get(slug);
   if (hit && now - hit.at < hit.ttl * 1000) return json(hit.body, hit.status, Math.min(120, hit.ttl));
   const edge = typeof caches !== 'undefined' ? caches.default : null;
-  const key = new Request(`https://live.globalwarmingclock.invalid/${slug}?v=3`);
+  const key = new Request(`https://live.globalwarmingclock.invalid/${slug}?v=4`);
   if (edge) {
     const r = await edge.match(key).catch(() => null);
     if (r) { const body = await r.text(); memo.set(slug, { at: now, ttl: 60, body, status: 200 }); return json(body, 200, 60); }

@@ -857,7 +857,7 @@
   ],
   "name": "Denver Airport",
   "src": "https://www.weather.gov/wrh/timeseries?site=KDEN",
-  "title": "Fire weather in Denver Airport"
+  "title": "Fire weather at Denver Airport"
  },
  "colorado-springs": {
   "type": "fire",
@@ -870,7 +870,7 @@
   ],
   "name": "Colorado Springs Airport",
   "src": "https://www.weather.gov/wrh/timeseries?site=KCOS",
-  "title": "Fire weather in Colorado Springs Airport"
+  "title": "Fire weather at Colorado Springs Airport"
  },
  "columbus": {
   "type": "drought",

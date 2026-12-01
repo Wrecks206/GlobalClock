@@ -112,7 +112,7 @@ class Dial {
       }
     };
     if (t === 'tide' || t === 'heat' || t === 'fire') {
-      const names = { 0: 'midnight', 6: '6 am', 12: 'noon', 18: '6 pm' };
+      const names = { 0: '12 am', 6: '6 am', 12: 'noon', 18: '6 pm' };
       for (let h = 0; h < 24; h++) add(h * 15, h % 6 === 0, names[h]);
     } else if (t === 'river') {
       // one tick a day; the dates are placed once the feed says what "now" is
@@ -339,7 +339,7 @@ class Dial {
         tx.textContent = y; tx.setAttribute('data-up', '1');
       });
       this.main = null;
-      this.value = d.now.d1; this.valueDigits = 0; this.unitSuffix = '%'; this.tUnit.textContent = `of ${c.state} in drought`;
+      this.value = d.now.d1; this.valueDigits = 0; this.unitSuffix = '%'; this.tUnit.textContent = 'in drought';
       this.setPen(null);
       this.penR = rad(now);
       this.penDot.setAttribute('cy', C - this.penR); this.penPulse.setAttribute('cy', C - this.penR); this.penLine.setAttribute('y2', C - this.penR);
