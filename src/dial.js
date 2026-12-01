@@ -289,6 +289,7 @@ class Dial {
       const fut = pred.filter((p) => p[0] >= (d.now ? d.now[0] * 1000 : now) && p[0] <= now + 8 * 36e5);
       const rise = c.trend / 10 * ((now - Date.UTC(1950, 6, 1)) / YEAR) / 12; // feet of rise since mid-1950
       const vals = [...obs, ...fut].map((p) => p[1]).filter((v) => v != null);
+      if (!vals.length) throw new Error('no readings');
       const lo = Math.min(...vals) - rise, hi = Math.max(...vals);
       const vmin = Math.floor(Math.min(lo, 0) - 0.5), vmax = Math.ceil(Math.max(hi + 0.5, c.flood + 0.8));
       this.scale(vmin, vmax);
@@ -311,6 +312,7 @@ class Dial {
     } else if (d.type === 'heat') {
       const obs = series(d.t0, d.dt, d.obs).filter((p) => p[0] >= now - 23.5 * 36e5);
       const vals = obs.map((p) => p[1]).filter((v) => v != null);
+      if (!vals.length) throw new Error('no readings');
       const nm = d.normal || [];
       const lo = Math.min(...vals, nm[1] != null ? nm[1] : Infinity), hi = Math.max(...vals, nm[0] != null ? nm[0] : -Infinity);
       const vmin = Math.floor((lo - 6) / 10) * 10, vmax = Math.ceil((hi + 6) / 10) * 10;
@@ -362,6 +364,7 @@ class Dial {
       const obs = series(d.t0, d.dt, d.obs);
       const fc = (d.fc || []).map((p) => [p[0] * 1000, p[1]]).filter((p) => p[0] <= now + 5 * DAY);
       const vals = [...obs, ...fc].map((p) => p[1]).filter((v) => v != null);
+      if (!obs.some((p) => p[1] != null)) throw new Error('no readings');
       const fl = c.flood || [];
       const flood = fl[1] != null ? fl[1] : fl[0];
       const lowRec = c.low && c.low[0] ? c.low[0][1] : null;
@@ -524,7 +527,8 @@ class Dial {
       this.data = d;
       const now = Date.now();
       this.render(d, now);
-      this.fig.classList.add('is-live');
+      this.fig.classList.add('is-live'); this.fig.classList.remove('is-off');
+      const off = this.fig.querySelector('[data-dial-off]'); if (off) off.hidden = true;
       if (this.status) this.status.textContent = 'Live';
       if (!this.played) this.intro(); else this.showValue(this.value);
     } catch (e) {
