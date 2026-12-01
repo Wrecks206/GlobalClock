@@ -347,9 +347,9 @@ class Dial {
       this.read('week', z.md(Date.parse(d.now.date + 'T12:00:00Z')));
       const all = d.d1.map((v, i) => [w0 + i * 7 * DAY, v]);
       const pk = all.reduce((a, b) => (b[1] > a[1] ? b : a));
-      this.read('peak', `${pk[1]}% in ${new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(pk[0]))}`);
+      this.read('peak', `${Math.round(pk[1])}% in ${new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(pk[0]))}`);
       const p24 = all.filter((p) => new Date(p[0]).getUTCFullYear() === 2024).reduce((a, b) => (b[1] > a[1] ? b : a), [0, -1]);
-      if (p24[1] >= 0) this.read('p24', `${p24[1]}% in ${new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' }).format(new Date(p24[0]))}`);
+      if (p24[1] >= 0) this.read('p24', `${Math.round(p24[1])}% in ${new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' }).format(new Date(p24[0]))}`);
     } else if (d.type === 'land') {
       this.scale(0, 1);
       // the turf, with a yard line every five minutes

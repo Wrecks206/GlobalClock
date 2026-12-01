@@ -186,7 +186,7 @@ async function drought(c, now) {
   const rows = await getJSON(`https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=${c.fips}&startdate=1/1/2000&enddate=${us(end)}&statisticsType=1`, 21600);
   rows.sort((a, b) => a.mapDate.localeCompare(b.mapDate));
   const last = rows[rows.length - 1];
-  return { type: 'drought', unit: '%', w0: rows[0].mapDate.slice(0, 10), d1: rows.map((x) => Math.round(num(x.d1))),
+  return { type: 'drought', unit: '%', w0: rows[0].mapDate.slice(0, 10), d1: rows.map((x) => r1(num(x.d1))),
     now: { date: last.mapDate.slice(0, 10), d0: r1(num(last.d0)), d1: r1(num(last.d1)), d2: r1(num(last.d2)), d3: r1(num(last.d3)), d4: r1(num(last.d4)) } };
 }
 
