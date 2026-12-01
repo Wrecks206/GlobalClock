@@ -164,7 +164,7 @@ const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const AGENCY = { tide: 'NOAA tide gauge', heat: 'NWS station', fire: 'NWS station', river: 'NWS river gauge', drought: 'U.S. Drought Monitor', land: 'NOAA tide gauge' };
 function dialRows(c, d) {
   const row = (k, dd, read, extra = '') => `<div><dt>${esc(k)}</dt><dd${read ? ` data-read="${read}"` : ''}${extra}>${dd}</dd></div>`;
-  const live = '<span class="dial__wait">reading the feed</span>';
+  const live = '<span class="dial__wait">\u2026</span>';
   const rows = [];
   if (d.type === 'tide') {
     const rise = Math.round(d.trend * (YEAR_NOW - 1950.5) / 10);
@@ -173,7 +173,6 @@ function dialRows(c, d) {
     rows.push(row('Highest on record', `${ft1(d.record[0])} ft, ${esc(d.record[2])}, ${yr(d.record[1])}`));
     rows.push(row(d.trendNote ? `Sea level at ${d.trendNote} since 1950` : 'Sea level since 1950', `${rise} in higher`, 'rise'));
   } else if (d.type === 'heat') {
-    rows.push(row('Last 24 hours', live, 'day'));
     rows.push(row('Normal for the date', live, 'normal'));
     rows.push(row('Record for the date', live, 'record'));
     rows.push(row(`Days at ${d.hot}° or more this year`, live, 'hot'));
@@ -247,7 +246,7 @@ ${rows}
 </dl>`}
 </div>
 ${opts.mini ? '' : strip}
-<p class="dial__off" data-dial-off hidden>The live feed did not answer. The record figures still stand; the dial will try again in five minutes.</p>
+<p class="dial__off" data-dial-off hidden>Live feed paused. Trying again in five minutes.</p>
 ${opts.mini ? '' : `<figcaption class="sheet__foot"><span>${dialFeed(d)}</span>${pauseBtn}</figcaption>`}
 </figure>`;
 }
