@@ -1,0 +1,860 @@
+{
+ "new-york": {
+  "type": "tide",
+  "tz": "America/New_York",
+  "station": "8518750",
+  "name": "The Battery",
+  "flood": 7.2,
+  "floodBy": "NWS",
+  "record": [
+   14.04,
+   "2012-10-30",
+   "Sandy"
+  ],
+  "trend": 1.16,
+  "trendSince": 1856,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8518750"
+ },
+ "miami": {
+  "type": "tide",
+  "tz": "America/New_York",
+  "station": "8723214",
+  "name": "Virginia Key",
+  "flood": 3.55,
+  "floodBy": "NWS",
+  "record": [
+   5.81,
+   "2017-09-10",
+   "Irma"
+  ],
+  "trend": 1.26,
+  "trendSince": 1931,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8723214"
+ },
+ "boston": {
+  "type": "tide",
+  "tz": "America/New_York",
+  "station": "8443970",
+  "name": "Boston Harbor",
+  "flood": 12.5,
+  "floodBy": "NWS",
+  "record": [
+   15.16,
+   "2018-01-04",
+   "the January 2018 nor’easter"
+  ],
+  "trend": 1.17,
+  "trendSince": 1921,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8443970"
+ },
+ "san-francisco": {
+  "type": "tide",
+  "tz": "America/Los_Angeles",
+  "station": "9414290",
+  "name": "the Golden Gate",
+  "flood": 7.04,
+  "floodBy": "NWS",
+  "record": [
+   8.66,
+   "1983-01-27",
+   "the 1983 El Niño storms"
+  ],
+  "trend": 0.78,
+  "trendSince": 1897,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290"
+ },
+ "washington-dc": {
+  "type": "tide",
+  "tz": "America/New_York",
+  "station": "8594900",
+  "name": "the Washington Channel",
+  "flood": 5.3,
+  "floodBy": "NWS",
+  "record": [
+   11.05,
+   "1942-10-17",
+   "the 1942 Potomac flood"
+  ],
+  "trend": 1.4,
+  "trendSince": 1924,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8594900"
+ },
+ "charleston": {
+  "type": "tide",
+  "tz": "America/New_York",
+  "station": "8665530",
+  "name": "Charleston Harbor",
+  "flood": 7.01,
+  "floodBy": "NWS",
+  "record": [
+   12.53,
+   "1989-09-21",
+   "Hugo"
+  ],
+  "trend": 1.38,
+  "trendSince": 1901,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8665530"
+ },
+ "norfolk": {
+  "type": "tide",
+  "tz": "America/New_York",
+  "station": "8638610",
+  "name": "Sewells Point",
+  "flood": 4.5,
+  "floodBy": "NWS",
+  "record": [
+   8.02,
+   "1933-08-23",
+   "the 1933 hurricane"
+  ],
+  "trend": 1.9,
+  "trendSince": 1927,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8638610"
+ },
+ "honolulu": {
+  "type": "tide",
+  "tz": "Pacific/Honolulu",
+  "station": "1612340",
+  "name": "Honolulu Harbor",
+  "flood": 2.6,
+  "floodBy": "NWS",
+  "record": [
+   3.39,
+   "1967-02-14",
+   "a February 1967 high water"
+  ],
+  "trend": 0.62,
+  "trendSince": 1905,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1612340"
+ },
+ "baltimore": {
+  "type": "tide",
+  "tz": "America/New_York",
+  "station": "8574680",
+  "name": "Fort McHenry",
+  "flood": 3.39,
+  "floodBy": "NWS",
+  "record": [
+   8.14,
+   "2003-09-19",
+   "Isabel"
+  ],
+  "trend": 1.3,
+  "trendSince": 1902,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8574680"
+ },
+ "tampa-bay": {
+  "type": "tide",
+  "tz": "America/New_York",
+  "station": "8726520",
+  "name": "St. Petersburg",
+  "flood": 4.96,
+  "floodBy": "NWS",
+  "record": [
+   8.52,
+   "2024-09-27",
+   "Helene"
+  ],
+  "trend": 1.23,
+  "trendSince": 1947,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8726520"
+ },
+ "jacksonville": {
+  "type": "tide",
+  "tz": "America/New_York",
+  "station": "8720226",
+  "name": "the Southbank Riverwalk",
+  "flood": 3.44,
+  "floodBy": "NWS",
+  "record": [
+   6.84,
+   "2017-09-11",
+   "Irma"
+  ],
+  "trend": 1.15,
+  "trendSince": 1928,
+  "daysStation": "8720218",
+  "trendNote": "Mayport",
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8720226"
+ },
+ "houston": {
+  "type": "river",
+  "tz": "America/Chicago",
+  "lid": "BBST2",
+  "name": "Buffalo Bayou at Shepherd Drive",
+  "flood": [
+   17,
+   28,
+   29.5,
+   32
+  ],
+  "crests": [
+   [
+    "2017-08-28",
+    41.9,
+    "Harvey"
+   ],
+   [
+    "2001-06-09",
+    36.58,
+    "Allison"
+   ],
+   [
+    "1998-09-11",
+    36.33
+   ],
+   [
+    "1992-03-04",
+    34.63
+   ],
+   [
+    "2015-05-26",
+    33.64
+   ]
+  ],
+  "fc": true,
+  "src": "https://water.noaa.gov/gauges/bbst2"
+ },
+ "philadelphia": {
+  "type": "river",
+  "tz": "America/New_York",
+  "lid": "PADP1",
+  "name": "the Schuylkill at Philadelphia",
+  "flood": [
+   10,
+   11,
+   13,
+   15.5
+  ],
+  "crests": [
+   [
+    "1869-10-04",
+    17.0
+   ],
+   [
+    "2021-09-02",
+    16.35,
+    "Ida"
+   ],
+   [
+    "1902-03-01",
+    14.8
+   ],
+   [
+    "1933-08-24",
+    14.7
+   ],
+   [
+    "1972-06-23",
+    14.65,
+    "Agnes"
+   ]
+  ],
+  "fc": true,
+  "src": "https://water.noaa.gov/gauges/padp1"
+ },
+ "san-antonio": {
+  "type": "river",
+  "tz": "America/Chicago",
+  "lid": "MTST2",
+  "name": "the San Antonio River at Mitchell Street",
+  "flood": [
+   12,
+   13,
+   15,
+   19
+  ],
+  "crests": [
+   [
+    "2013-05-25",
+    14.67
+   ],
+   [
+    "2025-06-12",
+    14.39
+   ],
+   [
+    "2016-06-02",
+    14.34
+   ],
+   [
+    "1998-10-17",
+    12.94
+   ],
+   [
+    "2016-12-03",
+    11.74
+   ]
+  ],
+  "fc": false,
+  "src": "https://water.noaa.gov/gauges/mtst2"
+ },
+ "tulsa": {
+  "type": "river",
+  "tz": "America/Chicago",
+  "lid": "TLSO2",
+  "name": "the Arkansas River at Tulsa",
+  "flood": [
+   15,
+   18,
+   20,
+   22
+  ],
+  "crests": [
+   [
+    "1986-10-05",
+    25.21
+   ],
+   [
+    "2019-05-29",
+    23.51
+   ],
+   [
+    "1923-06-13",
+    22.8
+   ],
+   [
+    "1959-10-05",
+    22.0
+   ],
+   [
+    "1908-05-28",
+    21.8
+   ]
+  ],
+  "fc": false,
+  "src": "https://water.noaa.gov/gauges/tlso2"
+ },
+ "san-diego": {
+  "type": "river",
+  "tz": "America/Los_Angeles",
+  "lid": "FSNC1",
+  "name": "the San Diego River at Fashion Valley",
+  "flood": [
+   7.5,
+   10,
+   13.5,
+   16.5
+  ],
+  "crests": [
+   [
+    "1916-01-27",
+    19.3
+   ],
+   [
+    "1980-02-21",
+    16.3
+   ],
+   [
+    "2017-02-28",
+    14.15
+   ],
+   [
+    "2010-12-22",
+    14.01
+   ],
+   [
+    "1914-02-21",
+    13.48
+   ]
+  ],
+  "fc": true,
+  "src": "https://water.noaa.gov/gauges/fsnc1"
+ },
+ "san-jose": {
+  "type": "river",
+  "tz": "America/Los_Angeles",
+  "lid": "CYYC1",
+  "name": "Coyote Creek at William Street",
+  "flood": [
+   25,
+   28,
+   32.5,
+   null
+  ],
+  "crests": [],
+  "fc": false,
+  "src": "https://water.noaa.gov/gauges/cyyc1"
+ },
+ "sacramento": {
+  "type": "river",
+  "tz": "America/Los_Angeles",
+  "lid": "SACC1",
+  "name": "the Sacramento River at I Street",
+  "flood": [
+   27.5,
+   33.5,
+   35.4,
+   36.4
+  ],
+  "crests": [
+   [
+    "1986-02-19",
+    30.68
+   ],
+   [
+    "1997-01-03",
+    30.38
+   ],
+   [
+    "1950-11-21",
+    30.14
+   ],
+   [
+    "2017-02-09",
+    29.89
+   ],
+   [
+    "1909-01-17",
+    29.6
+   ]
+  ],
+  "fc": true,
+  "src": "https://water.noaa.gov/gauges/sacc1"
+ },
+ "detroit": {
+  "type": "river",
+  "tz": "America/New_York",
+  "lid": "DETM4",
+  "name": "the Rouge River at Detroit",
+  "flood": [
+   13,
+   15,
+   18,
+   20
+  ],
+  "crests": [
+   [
+    "1968-06-26",
+    21.4
+   ],
+   [
+    "2011-05-26",
+    20.23
+   ],
+   [
+    "1981-10-01",
+    19.92
+   ],
+   [
+    "2021-06-26",
+    18.94
+   ],
+   [
+    "1989-06-22",
+    17.72
+   ]
+  ],
+  "fc": false,
+  "src": "https://water.noaa.gov/gauges/detm4"
+ },
+ "milwaukee": {
+  "type": "river",
+  "tz": "America/Chicago",
+  "lid": "MEEW3",
+  "name": "the Milwaukee River at Estabrook Park",
+  "flood": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "crests": [
+   [
+    "2025-08-10",
+    11.2
+   ],
+   [
+    "2010-07-22",
+    10.48
+   ],
+   [
+    "1997-06-21",
+    10.0
+   ],
+   [
+    "1973-04-21",
+    9.29
+   ],
+   [
+    "2008-06-07",
+    8.07
+   ]
+  ],
+  "fc": false,
+  "src": "https://water.noaa.gov/gauges/meew3"
+ },
+ "omaha": {
+  "type": "river",
+  "tz": "America/Chicago",
+  "lid": "OMHN1",
+  "name": "the Missouri River at Omaha",
+  "flood": [
+   21,
+   27,
+   32,
+   40
+  ],
+  "crests": [
+   [
+    "1952-04-18",
+    40.2
+   ],
+   [
+    "2011-07-02",
+    36.29
+   ],
+   [
+    "2019-03-17",
+    34.4
+   ],
+   [
+    "1881-04-25",
+    34.22
+   ],
+   [
+    "2024-06-29",
+    32.77
+   ]
+  ],
+  "fc": true,
+  "src": "https://water.noaa.gov/gauges/omhn1"
+ },
+ "nashville": {
+  "type": "river",
+  "tz": "America/Chicago",
+  "lid": "NAST1",
+  "name": "the Cumberland River at Nashville",
+  "flood": [
+   30,
+   40,
+   42,
+   45
+  ],
+  "crests": [
+   [
+    "1927-01-01",
+    56.2
+   ],
+   [
+    "1937-01-26",
+    53.9
+   ],
+   [
+    "2010-05-03",
+    52.55
+   ],
+   [
+    "1929-03-30",
+    51.0
+   ],
+   [
+    "1918-02-05",
+    49.9
+   ]
+  ],
+  "fc": true,
+  "src": "https://water.noaa.gov/gauges/nast1"
+ },
+ "memphis": {
+  "type": "river",
+  "tz": "America/Chicago",
+  "lid": "MEMT1",
+  "name": "the Mississippi at Memphis",
+  "flood": [
+   28,
+   34,
+   40,
+   46
+  ],
+  "crests": [
+   [
+    "1937-02-10",
+    48.7
+   ],
+   [
+    "2011-05-10",
+    48.03
+   ],
+   [
+    "1927-04-23",
+    45.8
+   ],
+   [
+    "2019-03-04",
+    41.37
+   ],
+   [
+    "1997-03-14",
+    40.76
+   ]
+  ],
+  "fc": true,
+  "low": [
+   [
+    "2023-10-17",
+    -12.06
+   ],
+   [
+    "2022-10-21",
+    -10.81
+   ],
+   [
+    "1988-07-10",
+    -10.7
+   ]
+  ],
+  "src": "https://water.noaa.gov/gauges/memt1"
+ },
+ "albuquerque": {
+  "type": "river",
+  "tz": "America/Denver",
+  "lid": "ABQN5",
+  "name": "the Rio Grande at Albuquerque",
+  "flood": [
+   8,
+   8,
+   10,
+   12.5
+  ],
+  "crests": [
+   [
+    "1942-04-24",
+    12.3
+   ]
+  ],
+  "fc": true,
+  "use": "flow",
+  "unit": "cfs",
+  "src": "https://water.noaa.gov/gauges/abqn5"
+ },
+ "phoenix": {
+  "type": "heat",
+  "tz": "America/Phoenix",
+  "nws": "KPHX",
+  "acis": "PHXthr",
+  "hot": 100,
+  "name": "Phoenix Sky Harbor",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KPHX"
+ },
+ "seattle": {
+  "type": "heat",
+  "tz": "America/Los_Angeles",
+  "nws": "KSEA",
+  "acis": "SEAthr",
+  "hot": 80,
+  "name": "Seattle-Tacoma Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KSEA"
+ },
+ "chicago": {
+  "type": "heat",
+  "tz": "America/Chicago",
+  "nws": "KORD",
+  "acis": "ORDthr",
+  "hot": 90,
+  "name": "O’Hare",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KORD"
+ },
+ "dallas": {
+  "type": "heat",
+  "tz": "America/Chicago",
+  "nws": "KDFW",
+  "acis": "DFWthr",
+  "hot": 100,
+  "name": "DFW Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KDFW"
+ },
+ "atlanta": {
+  "type": "heat",
+  "tz": "America/New_York",
+  "nws": "KATL",
+  "acis": "ATLthr",
+  "hot": 90,
+  "name": "Hartsfield-Jackson",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KATL"
+ },
+ "anchorage": {
+  "type": "heat",
+  "tz": "America/Anchorage",
+  "nws": "PANC",
+  "acis": "ANCthr",
+  "hot": 70,
+  "name": "Ted Stevens Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=PANC"
+ },
+ "austin": {
+  "type": "heat",
+  "tz": "America/Chicago",
+  "nws": "KATT",
+  "acis": "ATTthr",
+  "hot": 100,
+  "name": "Camp Mabry",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KATT"
+ },
+ "el-paso": {
+  "type": "heat",
+  "tz": "America/Denver",
+  "nws": "KELP",
+  "acis": "ELPthr",
+  "hot": 100,
+  "name": "El Paso Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KELP"
+ },
+ "oklahoma-city": {
+  "type": "heat",
+  "tz": "America/Chicago",
+  "nws": "KOKC",
+  "acis": "OKCthr",
+  "hot": 100,
+  "name": "Will Rogers Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KOKC"
+ },
+ "fresno": {
+  "type": "heat",
+  "tz": "America/Los_Angeles",
+  "nws": "KFAT",
+  "acis": "FATthr",
+  "hot": 100,
+  "name": "Fresno Yosemite Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KFAT"
+ },
+ "portland": {
+  "type": "heat",
+  "tz": "America/Los_Angeles",
+  "nws": "KPDX",
+  "acis": "PDXthr",
+  "hot": 90,
+  "name": "Portland Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KPDX"
+ },
+ "tucson": {
+  "type": "heat",
+  "tz": "America/Phoenix",
+  "nws": "KTUS",
+  "acis": "TUSthr",
+  "hot": 100,
+  "name": "Tucson Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KTUS"
+ },
+ "indianapolis": {
+  "type": "heat",
+  "tz": "America/Indiana/Indianapolis",
+  "nws": "KIND",
+  "acis": "INDthr",
+  "hot": 90,
+  "name": "Indianapolis Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KIND"
+ },
+ "minneapolis": {
+  "type": "heat",
+  "tz": "America/Chicago",
+  "nws": "KMSP",
+  "acis": "MSPthr",
+  "hot": 90,
+  "name": "MSP Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KMSP"
+ },
+ "louisville": {
+  "type": "heat",
+  "tz": "America/Kentucky/Louisville",
+  "nws": "KSDF",
+  "acis": "SDFthr",
+  "hot": 90,
+  "name": "Louisville Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KSDF"
+ },
+ "kansas-city": {
+  "type": "heat",
+  "tz": "America/Chicago",
+  "nws": "KMCI",
+  "acis": "MCIthr",
+  "hot": 90,
+  "name": "Kansas City Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KMCI"
+ },
+ "charlotte": {
+  "type": "heat",
+  "tz": "America/New_York",
+  "nws": "KCLT",
+  "acis": "CLTthr",
+  "hot": 90,
+  "name": "Charlotte Douglas",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KCLT"
+ },
+ "raleigh": {
+  "type": "heat",
+  "tz": "America/New_York",
+  "nws": "KRDU",
+  "acis": "RDUthr",
+  "hot": 90,
+  "name": "Raleigh-Durham Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KRDU"
+ },
+ "los-angeles": {
+  "type": "fire",
+  "tz": "America/Los_Angeles",
+  "nws": "FHMC1",
+  "acis": "CQTthr",
+  "point": [
+   34.05,
+   -118.24
+  ],
+  "name": "downtown Los Angeles",
+  "nwsAlt": "KVNY",
+  "src": "https://www.weather.gov/wrh/timeseries?site=FHMC1"
+ },
+ "denver": {
+  "type": "fire",
+  "tz": "America/Denver",
+  "nws": "KDEN",
+  "acis": "DENthr",
+  "point": [
+   39.74,
+   -104.99
+  ],
+  "name": "Denver Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KDEN"
+ },
+ "colorado-springs": {
+  "type": "fire",
+  "tz": "America/Denver",
+  "nws": "KCOS",
+  "acis": "COSthr",
+  "point": [
+   38.83,
+   -104.82
+  ],
+  "name": "Colorado Springs Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KCOS"
+ },
+ "columbus": {
+  "type": "drought",
+  "tz": "America/New_York",
+  "fips": 39,
+  "state": "Ohio",
+  "peak": [
+   "2012-07-17",
+   98
+  ],
+  "src": "https://droughtmonitor.unl.edu/CurrentMap/StateDroughtMonitor.aspx?OH"
+ },
+ "new-orleans": {
+  "type": "land",
+  "tz": "America/Chicago",
+  "station": "8761724",
+  "name": "Grand Isle",
+  "trend": 3.59,
+  "trendSince": 1947,
+  "per": 100,
+  "src": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8761724"
+ },
+ "las-vegas": {
+  "type": "heat",
+  "tz": "America/Los_Angeles",
+  "nws": "KLAS",
+  "acis": "LASthr",
+  "hot": 110,
+  "name": "Harry Reid Airport",
+  "src": "https://www.weather.gov/wrh/timeseries?site=KLAS"
+ }
+}

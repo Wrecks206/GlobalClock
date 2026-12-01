@@ -1,7 +1,10 @@
 // Global Warming Clock: the Cloudflare Worker.
 // The whole site is one bundle (dist/site.json in the GitHub repo), copied into KV.
 // A cron checks GitHub every 10 minutes and copies a new bundle when the version changes;
-// /__sync?key=… does the same on demand. /api/news serves the weekly summaries from KV.
+// /__sync?key=… does the same on demand. /api/news serves the weekly summaries from KV;
+// /api/live/<city> serves each city clock's live reading (worker/live.js).
+import { liveApi } from './live.js';
+
 const REPO = 'Wrecks206/GlobalClock';
 const raw = (ref, file) => `https://raw.githubusercontent.com/${REPO}/${ref}/dist/${file}`;
 const CSP = [
@@ -112,6 +115,9 @@ export default {
     if (path === '/api/news') return news(env, site);
     if (!site) return new Response('The site is starting up. Try again in a minute.', { status: 503, headers: { 'retry-after': '60' } });
     const origin = url.origin;
+
+    const live = path.match(/^\/api\/live\/([a-z0-9-]{2,40})$/);
+    if (live) return liveApi(live[1], site, ctx);
 
     if (path === '/search') {
       const q = norm(url.searchParams.get('q') || '');
