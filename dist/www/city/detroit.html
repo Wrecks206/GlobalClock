@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/hanken-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=9e6cda6774">
+<link rel="stylesheet" href="/css/site.css?v=515a51e40a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,13 +42,21 @@
 <p class="lead">More than 5 inches fell in one night on 25 June.</p>
 <div class="actions"><a class="btn btn--primary" href="https://www.linkedin.com/sharing/share-offsite/?url=__ORIGIN_ENC__%2Fcity%2Fdetroit" rel="noopener">Share on LinkedIn</a><a class="btn" href="#sources">Sources</a></div>
 </div>
-<figure class="sheet" aria-labelledby="city-clock">
-<div class="sheet__head"><h2 class="sheet__title" id="city-clock">Detroit, MI</h2><span class="sheet__date">Floods</span></div>
-<p class="readout readout--xl readout--accent panel__clock" role="timer" data-clock data-mode="since" data-at="2021-06-25T22:00:00-04:00" data-label-for="clock-label"><span class="u">since 2021</span></p>
-<p class="panel__label" id="clock-label">since the June 2021 flood</p>
+<figure class="sheet dial dial--river" data-dial="detroit" data-type="river" aria-labelledby="dial-h">
+<script type="application/json">{"tz":"America/New_York","flood":[13,15,18,20],"name":"the Rouge River at Detroit"}</script>
+<div class="sheet__head"><h2 class="sheet__title" id="dial-h">The Rouge River at Detroit</h2><span class="sheet__date" data-dial-status>Live</span></div>
+<div class="dial__body">
+<svg class="dial__svg" viewBox="0 0 400 400" role="img" aria-labelledby="dial-desc"><desc id="dial-desc">A 36-day dial of the Rouge River at Detroit: 30 days measured, then the forecast, against flood stage.</desc><circle cx="200" cy="200" r="192" class="dial__rim"/><circle cx="200" cy="200" r="60" class="dial__hub"/></svg>
+<dl class="dial__read">
+<div><dt>Flood stage</dt><dd>15 ft</dd></div>
+<div><dt>Highest on record</dt><dd>21.4 ft, 1968</dd></div>
+<div><dt>Highest in 30 days</dt><dd data-read="peak"><span class="dial__wait">reading the feed</span></dd></div>
+<div><dt>The five highest crests</dt><dd>1968, 2011, 1981, 2021, 1989</dd></div>
+</dl>
+</div>
 
-<p class="panel__means">5.77 inches at Detroit City Airport, beating the 2014 record of 4.75.<a class="sup" href="#src-1" aria-label="Source 1">1</a></p>
-<figcaption class="sheet__foot sheet__foot--end"><button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button></figcaption>
+<p class="dial__off" data-dial-off hidden>The live feed did not answer. The record figures still stand; the dial will try again in five minutes.</p>
+<figcaption class="sheet__foot"><span>Live from <a href="https://water.noaa.gov/gauges/detm4" rel="noopener">NWS river gauge DETM4</a></span><button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button></figcaption>
 </figure>
 </div>
 </section>
@@ -67,10 +75,10 @@
 <section class="section" aria-labelledby="more-h">
 <div class="container">
 <div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/cities">See all 48 clocks</a></p></div>
-<table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">What it counts</th><th scope="col" class="num">Clock</th></tr></thead><tbody>
-<tr><th scope="row"><a href="/city/houston">Houston</a></th><td>Extreme rain</td><td class="num"><span data-clock data-mode="since" data-at="2017-08-25T22:00:00-05:00" data-compact><span class="u">since 2017</span></span></td></tr>
-<tr><th scope="row"><a href="/city/philadelphia">Philadelphia</a></th><td>River flooding</td><td class="num"><span data-clock data-mode="since" data-at="2021-09-02T00:00:00-04:00" data-compact><span class="u">since 2021</span></span></td></tr>
-<tr><th scope="row"><a href="/city/san-antonio">San Antonio</a></th><td>Flash floods</td><td class="num"><span data-clock data-mode="since" data-at="2025-06-12T04:15:00-05:00" data-compact><span class="u">since 2025</span></span></td></tr>
+<table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">Reads</th><th scope="col" class="num">Now</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/city/houston">Houston</a></th><td>River gauge</td><td class="num"><span data-now="houston">…</span></td></tr>
+<tr><th scope="row"><a href="/city/philadelphia">Philadelphia</a></th><td>River gauge</td><td class="num"><span data-now="philadelphia">…</span></td></tr>
+<tr><th scope="row"><a href="/city/san-antonio">San Antonio</a></th><td>River gauge</td><td class="num"><span data-now="san-antonio">…</span></td></tr>
 </tbody></table>
 </div>
 </section>
@@ -100,8 +108,10 @@
 <p class="foot__legal">News summaries drafted by AI. Figures checked 1 December 2026.</p>
 </div>
 </footer>
-<script src="/js/clock.js?v=6bc44f9831" defer></script>
+<script src="/js/clock.js?v=9b66baf230" defer></script>
 <script src="/js/find.js?v=5a388ede30" defer></script>
 <script src="/js/reveal.js?v=3bd3843b3c" defer></script>
+<script src="/js/now.js?v=5463bd8bb7" defer></script>
+<script src="/js/dial.js?v=36f772eb22" defer></script>
 </body>
 </html>

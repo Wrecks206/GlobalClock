@@ -9,31 +9,29 @@
   const byId = Object.fromEntries(pinEls.map((a) => [a.dataset.id, a]));
   let cities = null;
 
-  // ---- the panel beside the map ----
+  // ---- the panel beside the map: the picked city's instrument and its reading now ----
+  let inst = null, current = null;
   function fill(id) {
     if (!panel || !cities || !cities[id]) return;
-    const c = cities[id];
+    const c = cities[id], d = inst && inst[id];
+    current = id;
     pinEls.forEach((a) => a.classList.toggle('is-active', a.dataset.id === id));
     panel.querySelector('[data-p="city"]').textContent = c.name + ', ' + c.state;
     panel.querySelector('[data-p="risk"]').textContent = c.riskLabel;
-    panel.querySelector('[data-p="label"]').textContent = c.clock.label;
-    panel.querySelector('[data-p="means"]').textContent = c.clock.means;
+    panel.querySelector('[data-p="label"]').textContent = d ? d.title : '';
+    const reading = panel.querySelector('[data-p="reading"]'), means = panel.querySelector('[data-p="means"]');
+    reading.textContent = '\u2026'; means.textContent = '';
     const go = panel.querySelector('[data-p="go"]'); go.href = '/city/' + c.slug; go.textContent = 'Open the ' + c.short + ' clock';
-    const el = panel.querySelector('[data-clock]');
-    const keep = ['clock', 'labelFor', 'next'];
-    Object.keys(el.dataset).forEach((key) => { if (!keep.includes(key)) delete el.dataset[key]; });
-    const k = c.clock;
-    el.dataset.mode = k.mode;
-    if (k.at) el.dataset.at = k.at;
-    if (k.after) el.dataset.after = k.after;
-    if (k.mode === 'rate') { el.dataset.per = k.per; el.dataset.tz = '-6'; el.dataset.unit = k.unit; }
-    const nextLine = panel.querySelector('[data-p="nextline"]');
-    if (nextLine) nextLine.hidden = k.mode !== 'rate';
-    el._p = null; el._wired = false;
-    if (window.GWC) window.GWC.update(el, Date.now());
+    if (!window.GWCNow) return;
+    window.GWCNow.get(id).then((live) => {
+      if (current !== id) return;
+      reading.textContent = window.GWCNow.value(live) || 'Feed paused';
+      means.textContent = window.GWCNow.detail(live, d);
+    });
   }
-  fetch('/data/cities.json').then((r) => r.json()).then((list) => {
+  Promise.all([fetch('/data/cities.json').then((r) => r.json()), fetch('/data/instruments.json').then((r) => r.json())]).then(([list, ins]) => {
     cities = Object.fromEntries(list.map((c) => [c.slug, c]));
+    inst = ins;
   }).catch(() => {});
   pinEls.forEach((a) => {
     a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') fill(a.dataset.id); });

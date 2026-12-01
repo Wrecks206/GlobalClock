@@ -91,6 +91,8 @@
   }
 
   const clocks = () => document.querySelectorAll('[data-clock]');
+  // the live dials (dial.js) follow the same pause
+  const announce = () => { document.documentElement.toggleAttribute('data-clocks-paused', paused); document.dispatchEvent(new CustomEvent('gwc:pause', { detail: paused })); };
   let timer = null, paused = false;
   try { paused = localStorage.getItem('gwc-paused') === '1'; } catch (e) { /* storage blocked */ }
   function tick() { const now = Date.now(); clocks().forEach((el) => update(el, now)); }
@@ -100,7 +102,7 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-clock-toggle]'); if (!b) return;
     paused = !paused; try { localStorage.setItem('gwc-paused', paused ? '1' : '0'); } catch (err) { /* ignore */ }
-    syncButtons(); if (paused) stop(); else { tick(); start(); }
+    syncButtons(); announce(); if (paused) stop(); else { tick(); start(); }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else { tick(); start(); } });
 
@@ -110,5 +112,5 @@
     t.setAttribute('datetime', today.toISOString().slice(0, 10));
   });
   window.GWC = Object.assign(window.GWC || {}, { tick, update });
-  tick(); syncButtons(); start();
+  tick(); syncButtons(); if (paused) document.documentElement.setAttribute('data-clocks-paused', ''); start();
 })();

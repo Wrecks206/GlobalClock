@@ -23,6 +23,9 @@ const env = {
 http.createServer(async (req, res) => {
   try {
     if (req.url === '/__reload') { reload(); await load(); res.end('reloaded'); return; }
+    // live readings come from the agencies in production; locally they come from test fixtures
+    const lv = req.url.match(/^\/api\/live\/([a-z0-9-]+)/);
+    if (lv) { const f = path.join(ROOT, 'scripts/fixtures/live', lv[1] + '.json'); if (fs.existsSync(f)) { res.writeHead(200, { 'content-type': 'application/json' }); res.end(fs.readFileSync(f)); } else { res.writeHead(503, { 'content-type': 'application/json' }); res.end('{"error":"no fixture"}'); } return; }
     const og = req.url.match(/^\/img\/og\/([a-z0-9-]+\.png)$/); // served from GitHub in production
     if (og) { const f = path.join(ROOT, 'og', og[1]); if (fs.existsSync(f)) { res.writeHead(200, { 'content-type': 'image/png' }); res.end(fs.readFileSync(f)); } else { res.writeHead(404); res.end(); } return; }
     const r = await worker.fetch(new Request('http://localhost:' + port + req.url, { method: req.method, headers: req.headers }), env, { waitUntil() {} });

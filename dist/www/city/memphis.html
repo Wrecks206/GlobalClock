@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/hanken-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=9e6cda6774">
+<link rel="stylesheet" href="/css/site.css?v=515a51e40a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,13 +42,22 @@
 <p class="lead">Two years running, in October 2022 and October 2023.</p>
 <div class="actions"><a class="btn btn--primary" href="https://www.linkedin.com/sharing/share-offsite/?url=__ORIGIN_ENC__%2Fcity%2Fmemphis" rel="noopener">Share on LinkedIn</a><a class="btn" href="#sources">Sources</a></div>
 </div>
-<figure class="sheet" aria-labelledby="city-clock">
-<div class="sheet__head"><h2 class="sheet__title" id="city-clock">Memphis, TN</h2><span class="sheet__date">Low river</span></div>
-<p class="readout readout--xl readout--accent panel__clock" role="timer" data-clock data-mode="since" data-at="2023-10-17T12:00:00-05:00" data-label-for="clock-label"><span class="u">since 2023</span></p>
-<p class="panel__label" id="clock-label">since the river’s lowest level on record at Memphis</p>
+<figure class="sheet dial dial--river" data-dial="memphis" data-type="river" aria-labelledby="dial-h">
+<script type="application/json">{"tz":"America/Chicago","flood":[28,34,40,46],"low":[["2023-10-17",-12.06],["2022-10-21",-10.81],["1988-07-10",-10.7]],"name":"the Mississippi at Memphis"}</script>
+<div class="sheet__head"><h2 class="sheet__title" id="dial-h">The Mississippi at Memphis</h2><span class="sheet__date" data-dial-status>Live</span></div>
+<div class="dial__body">
+<svg class="dial__svg" viewBox="0 0 400 400" role="img" aria-labelledby="dial-desc"><desc id="dial-desc">A 36-day dial of the Mississippi at Memphis: 30 days measured, then the forecast, against flood stage.</desc><circle cx="200" cy="200" r="192" class="dial__rim"/><circle cx="200" cy="200" r="60" class="dial__hub"/></svg>
+<dl class="dial__read">
+<div><dt>Flood stage</dt><dd>34 ft</dd></div>
+<div><dt>Highest on record</dt><dd>48.7 ft, 1937</dd></div>
+<div><dt>Lowest on record</dt><dd>−12.1 ft, 2023</dd></div>
+<div><dt>Forecast</dt><dd data-read="fc"><span class="dial__wait">reading the feed</span></dd></div>
+<div><dt>The five highest crests</dt><dd>1937, 2011, 1927, 2019, 1997</dd></div>
+</dl>
+</div>
 
-<p class="panel__means">Lower than 2022’s record, minus 10.81 feet, for the second year in a row.<a class="sup" href="#src-1" aria-label="Source 1">1</a><span class="sup sup--sep" aria-hidden="true">,</span><a class="sup" href="#src-2" aria-label="Source 2">2</a></p>
-<figcaption class="sheet__foot sheet__foot--end"><button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button></figcaption>
+<p class="dial__off" data-dial-off hidden>The live feed did not answer. The record figures still stand; the dial will try again in five minutes.</p>
+<figcaption class="sheet__foot"><span>Live from <a href="https://water.noaa.gov/gauges/memt1" rel="noopener">NWS river gauge MEMT1</a></span><button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button></figcaption>
 </figure>
 </div>
 </section>
@@ -67,10 +76,10 @@
 <section class="section" aria-labelledby="more-h">
 <div class="container">
 <div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/cities">See all 48 clocks</a></p></div>
-<table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">What it counts</th><th scope="col" class="num">Clock</th></tr></thead><tbody>
-<tr><th scope="row"><a href="/city/los-angeles">Los Angeles</a></th><td>Wildfire</td><td class="num"><span data-clock data-mode="since" data-at="2025-01-07T10:30:00-08:00" data-compact><span class="u">since 2025</span></span></td></tr>
-<tr><th scope="row"><a href="/city/denver">Denver</a></th><td>Fire and water</td><td class="num"><span data-clock data-mode="since" data-at="2021-12-30T11:09:00-07:00" data-compact><span class="u">since 2021</span></span></td></tr>
-<tr><th scope="row"><a href="/city/las-vegas">Las Vegas</a></th><td>Heat and water</td><td class="num"><span data-clock data-mode="countdown" data-at="2027-01-01T00:00:00-08:00" data-after="since Nevada’s decorative-grass ban started" data-compact><span class="u">until 2027</span></span></td></tr>
+<table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">Reads</th><th scope="col" class="num">Now</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/city/los-angeles">Los Angeles</a></th><td>Fire weather</td><td class="num"><span data-now="los-angeles">…</span></td></tr>
+<tr><th scope="row"><a href="/city/denver">Denver</a></th><td>Fire weather</td><td class="num"><span data-now="denver">…</span></td></tr>
+<tr><th scope="row"><a href="/city/las-vegas">Las Vegas</a></th><td>Weather station</td><td class="num"><span data-now="las-vegas">…</span></td></tr>
 </tbody></table>
 </div>
 </section>
@@ -100,8 +109,10 @@
 <p class="foot__legal">News summaries drafted by AI. Figures checked 1 December 2026.</p>
 </div>
 </footer>
-<script src="/js/clock.js?v=6bc44f9831" defer></script>
+<script src="/js/clock.js?v=9b66baf230" defer></script>
 <script src="/js/find.js?v=5a388ede30" defer></script>
 <script src="/js/reveal.js?v=3bd3843b3c" defer></script>
+<script src="/js/now.js?v=5463bd8bb7" defer></script>
+<script src="/js/dial.js?v=36f772eb22" defer></script>
 </body>
 </html>

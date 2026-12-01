@@ -16,7 +16,10 @@ Live at https://globalclock.ctdudley2008.workers.dev
 | Seed news (the live list is in Cloudflare KV, key `news`) | `site/data/news.json` |
 | GoFundMe link, Quizlet set IDs, LinkedIn | `site/data/config.json` |
 | Styles (Hallmark, theme Almanac) | `site/css/` |
-| Live clocks, map, search, cards | `site/js/` |
+| Each city's live instrument: station IDs, flood lines, records | `site/data/instruments.json` |
+| The live dials (GSAP, d3-shape) | `src/dial.js`, bundled to `site/js/dial.js` by `scripts/bundle.mjs` |
+| Live readings API, `/api/live/<city>` (NOAA, NWS, NWPS, ACIS, Drought Monitor) | `worker/live.js` |
+| The America clock, map, search, cards | `site/js/` |
 | Page templates and the bundle | `scripts/build.mjs` → `dist/www/` and `dist/site.json` |
 | Link-preview images (1200×630) | `og/` (served at `/img/og/<page>.png`, rebuilt with the og script) |
 | Hosting | `worker/worker.js` on Cloudflare Workers, KV namespace `globalclock-site` |
@@ -25,8 +28,11 @@ Live at https://globalclock.ctdudley2008.workers.dev
 
 1. Edit the data or templates.
 2. `npm run build` (needs Node 20+). Check it with `npm run dev`, then open http://localhost:8787.
+   After editing `src/dial.js`, run `node scripts/bundle.mjs` first (it needs `esbuild`, `gsap` and
+   `d3-shape` from npm). Locally the dials read test answers from `scripts/fixtures/live/`.
 3. Commit and push to `main`, including `dist/`. The Worker checks GitHub every 10 minutes and
-   switches to the new bundle once `dist/version.txt` changes.
+   switches to the new bundle once `dist/version.txt` changes. Changes to `worker/` are deployed
+   to Cloudflare separately (both modules, `worker.js` and `live.js`).
 
 Every figure on the site carries its source. Keep it that way: no number without a link.
 

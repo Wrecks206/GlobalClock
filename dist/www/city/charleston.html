@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/hanken-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=9e6cda6774">
+<link rel="stylesheet" href="/css/site.css?v=515a51e40a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,13 +42,25 @@
 <p class="lead">Tidal floods went from 2 days in 1950 to 25 in 2014.</p>
 <div class="actions"><a class="btn btn--primary" href="https://www.linkedin.com/sharing/share-offsite/?url=__ORIGIN_ENC__%2Fcity%2Fcharleston" rel="noopener">Share on LinkedIn</a><a class="btn" href="#sources">Sources</a></div>
 </div>
-<figure class="sheet" aria-labelledby="city-clock">
-<div class="sheet__head"><h2 class="sheet__title" id="city-clock">Charleston, SC</h2><span class="sheet__date">Tidal flooding</span></div>
-<p class="readout readout--xl readout--accent panel__clock" role="timer" data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00" data-label-for="clock-label"><span class="u">until 2050</span></p>
-<p class="panel__label" id="clock-label">until 2050</p>
-
-<p class="panel__means">NOAA scientists project 45 to 115 days of high-tide flooding a year by then.<a class="sup" href="#src-3" aria-label="Source 3">3</a></p>
-<figcaption class="sheet__foot sheet__foot--end"><button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button></figcaption>
+<figure class="sheet dial dial--tide" data-dial="charleston" data-type="tide" aria-labelledby="dial-h">
+<script type="application/json">{"tz":"America/New_York","flood":7.01,"trend":1.38,"name":"Charleston Harbor"}</script>
+<div class="sheet__head"><h2 class="sheet__title" id="dial-h">The tide at Charleston Harbor</h2><span class="sheet__date" data-dial-status>Live</span></div>
+<div class="dial__body">
+<svg class="dial__svg" viewBox="0 0 400 400" role="img" aria-labelledby="dial-desc"><desc id="dial-desc">A 24-hour dial of the water level at Charleston Harbor, with the next eight hours predicted and the same tide on 1950’s sea level dashed beneath it.</desc><circle cx="200" cy="200" r="192" class="dial__rim"/><circle cx="200" cy="200" r="60" class="dial__hub"/></svg>
+<dl class="dial__read">
+<div><dt>Next high tide</dt><dd data-read="next"><span class="dial__wait">reading the feed</span></dd></div>
+<div><dt>Flooding starts at</dt><dd>7.0 ft</dd></div>
+<div><dt>Highest on record</dt><dd>12.5 ft, Hugo, 1989</dd></div>
+<div><dt>Sea level since 1950</dt><dd data-read="rise">11 in higher</dd></div>
+</dl>
+</div>
+<div class="dial__strip">
+<p class="dial__striphead">High-tide flood days a year, NOAA’s count since 1950</p>
+<svg viewBox="0 0 400 66" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+<p class="dial__stripfoot"><span data-read="days0"></span><span data-read="days1"></span></p>
+</div>
+<p class="dial__off" data-dial-off hidden>The live feed did not answer. The record figures still stand; the dial will try again in five minutes.</p>
+<figcaption class="sheet__foot"><span>Live from <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8665530" rel="noopener">NOAA tide gauge 8665530</a></span><button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button></figcaption>
 </figure>
 </div>
 </section>
@@ -80,10 +92,10 @@
 <section class="section" aria-labelledby="more-h">
 <div class="container">
 <div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/cities">See all 48 clocks</a></p></div>
-<table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">What it counts</th><th scope="col" class="num">Clock</th></tr></thead><tbody>
-<tr><th scope="row"><a href="/city/new-york">New York City</a></th><td>Floods</td><td class="num"><span data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00" data-compact><span class="u">until 2050</span></span></td></tr>
-<tr><th scope="row"><a href="/city/new-orleans">New Orleans</a></th><td>Land loss</td><td class="num"><span data-clock data-mode="rate" data-per="100" data-tz="-6" data-unit="football fields" data-compact><span class="u">one every 100 minutes</span></span></td></tr>
-<tr><th scope="row"><a href="/city/miami">Miami</a></th><td>Sea level</td><td class="num"><span data-clock data-mode="countdown" data-at="2040-01-01T00:00:00-05:00" data-compact><span class="u">until 2040</span></span></td></tr>
+<table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">Reads</th><th scope="col" class="num">Now</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/city/new-york">New York City</a></th><td>Tide gauge</td><td class="num"><span data-now="new-york">…</span></td></tr>
+<tr><th scope="row"><a href="/city/new-orleans">New Orleans</a></th><td>Land loss</td><td class="num"><span data-now="new-orleans">…</span></td></tr>
+<tr><th scope="row"><a href="/city/miami">Miami</a></th><td>Tide gauge</td><td class="num"><span data-now="miami">…</span></td></tr>
 </tbody></table>
 </div>
 </section>
@@ -114,8 +126,10 @@
 <p class="foot__legal">News summaries drafted by AI. Figures checked 1 December 2026.</p>
 </div>
 </footer>
-<script src="/js/clock.js?v=6bc44f9831" defer></script>
+<script src="/js/clock.js?v=9b66baf230" defer></script>
 <script src="/js/find.js?v=5a388ede30" defer></script>
 <script src="/js/reveal.js?v=3bd3843b3c" defer></script>
+<script src="/js/now.js?v=5463bd8bb7" defer></script>
+<script src="/js/dial.js?v=36f772eb22" defer></script>
 </body>
 </html>

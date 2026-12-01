@@ -71,6 +71,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- hero (banner) ---------- */
 .hero { padding-block: var(--space-3xl) var(--space-lg); }
 .hero__grid { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--space-3xl); align-items: center; }
+.hero:has(.dial) { padding-top: var(--space-2xl); }
+.hero__grid:has(.dial) { align-items: start; }
+.hero__grid:has(.dial) .hero__text { padding-top: var(--space-2xl); }
 .hero__text { min-width: 0; }
 .hero__text .lead { margin-top: var(--space-lg); }
 
@@ -386,6 +389,72 @@ main:has(> .band--ink:last-child) + .foot { margin-top: 0; border-top: 0; }
 .clocks--wide td { color: var(--color-ink-2); }
 
 /* ---------- responsive ---------- */
+/* ---------- the live dials (js/dial.js) ---------- */
+/* A chart-recorder disc turns under a fixed pen at twelve o'clock; the figures beside it update with the feed. */
+.dial__body { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); margin-top: var(--space-md); }
+.dial__svg { max-width: 25rem; margin-inline: auto; }
+.dial__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dial__svg text { font-family: var(--font-body); }
+.dial__rim { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; }
+.dial__hub { fill: var(--color-sheet); stroke: var(--color-ink); stroke-width: 1; }
+.dial__hubring { fill: none; stroke: var(--color-rule); stroke-width: 1; }
+.dial__bezel { fill: none; stroke: var(--color-ink-2); stroke-width: 0.75; }
+.dial__penpulse { fill: none; stroke: var(--color-accent); stroke-width: 1.5; opacity: 0; }
+.dial__band--turf { fill: var(--color-paper-2); }
+.dial__yard { stroke: color-mix(in oklch, var(--color-ink) 30%, transparent); stroke-width: 1; }
+.dial__yard--10 { stroke: var(--color-ink-2); stroke-width: 1.5; }
+.dial__ring--edge { stroke: var(--color-ink-2); }
+.dial__ribbon { fill: color-mix(in oklch, var(--color-accent) 34%, transparent); }
+.dial__wk { fill: none; stroke: var(--color-rule); stroke-width: 2.2; stroke-linecap: butt; }
+.dial__wk--dry { stroke: var(--color-accent); }
+.dial__ylabel { font-size: 11.5px; fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper); stroke-width: 3px; stroke-linejoin: round; }
+.dial__tick { stroke: var(--color-ink-2); stroke-width: 1; }
+.dial__tick--maj { stroke: var(--color-ink); stroke-width: 1.75; }
+.dial__tlabel { font-size: 13.5px; fill: var(--color-ink-2); }
+.dial__ring { fill: none; stroke: var(--color-rule); stroke-width: 1; }
+.dial__ring--alert { stroke: var(--color-accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.dial__ring--record { stroke: var(--color-ink-2); stroke-width: 1.25; stroke-dasharray: 1 3; stroke-linecap: round; }
+.dial__rlabel { font-size: 12px; fill: var(--color-muted); paint-order: stroke; stroke: var(--color-paper); stroke-width: 3px; stroke-linejoin: round; }
+.dial__ring--alert-label { fill: var(--color-accent); font-weight: 600; }
+.dial__ring--record-label { fill: var(--color-ink-2); }
+.dial__band--normal { fill: color-mix(in oklch, var(--color-ink) 9%, transparent); }
+.dial__band--alert { fill: color-mix(in oklch, var(--color-accent) 13%, transparent); }
+.dial__area--water { fill: color-mix(in oklch, var(--color-ink) 10%, transparent); }
+.dial--land .dial__area--water { fill: color-mix(in oklch, var(--color-accent) 30%, transparent); }
+.dial__area--air { fill: color-mix(in oklch, var(--color-ink) 7%, transparent); }
+.dial__trace path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dial__trace--main path { stroke: var(--color-ink); stroke-width: 2.5; }
+.dial__trace--future path { stroke: var(--color-ink-2); stroke-width: 2; stroke-dasharray: 0.5 4.5; }
+.dial__trace--ghost path { stroke: var(--color-accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.dial__trace--year path { stroke: color-mix(in oklch, var(--color-ink) 22%, transparent); stroke-width: 1; }
+.dial__trace--year-hl path { stroke: var(--color-ink-2); stroke-width: 1.25; }
+.dial__gust { stroke: var(--color-ink-2); stroke-width: 1; }
+.dial__gust--strong { stroke: var(--color-accent); stroke-width: 1.75; }
+.dial__penarm { stroke: var(--color-accent); stroke-width: 1.5; }
+.dial__pendot { fill: var(--color-accent); stroke: var(--color-sheet); stroke-width: 2; }
+.dial__value { font-family: var(--font-outlier) !important; font-size: 34px; fill: var(--color-ink); font-variant-numeric: tabular-nums; }
+.dial__unit { font-size: 12.5px; fill: var(--color-muted); }
+.dial__time { font-family: var(--font-outlier) !important; font-size: 12.5px; fill: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.dial__read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); margin: 0; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.dial__read dt { font-size: var(--text-xs); line-height: 1.3; color: var(--color-muted); }
+.dial__read dd { margin: var(--space-3xs) 0 0; font-size: var(--text-md); line-height: 1.35; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.dial__read dd[data-read="soak"], .dial__read dd[data-read="count"] { font-family: var(--font-outlier); font-size: var(--text-lg); color: var(--color-accent); }
+.dial__read dd[data-read="soak"] .dial__sub, .dial__read dd[data-read="count"] .dial__sub { font-family: var(--font-body); }
+.dial__sub { display: block; font-size: var(--text-xs); color: var(--color-muted); }
+.dial__wait { color: var(--color-muted); font-style: italic; }
+.dial__strip { margin-top: var(--space-lg); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.dial__striphead { font-size: var(--text-xs); color: var(--color-muted); margin-bottom: var(--space-xs); }
+.dial__strip svg { display: block; width: 100%; height: 66px; }
+.dial__bar { fill: color-mix(in oklch, var(--color-ink) 45%, transparent); }
+.dial__bar--recent { fill: var(--color-accent); }
+.dial__base { stroke: var(--color-ink); stroke-width: 1; }
+.dial__stripfoot { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-xs); font-size: var(--text-xs); color: var(--color-ink-2); }
+.dial--mini .dial__svg { max-width: 21rem; }
+.dial--mini .dial__rlabel, .dial--mini .dial__tlabel { display: none; }
+.dial--mini .sheet__title a { color: inherit; text-decoration-color: var(--color-accent); }
+.dial__off { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.dial.is-off .dial__wait { font-style: normal; }
+
 @media (max-width: 75rem) {
   .map__frame { grid-column: 1 / span 7; }
   .map__panel { grid-column: 8 / span 5; }
@@ -440,6 +509,9 @@ main:has(> .band--ink:last-child) + .foot { margin-top: 0; border-top: 0; }
   .table td[data-label]::before { content: attr(data-label) ": "; color: var(--color-muted); font-family: var(--font-body); }
 }
 @media (max-width: 40rem) {
+  .dial__read { column-gap: var(--space-md); }
+  .clocks td.num { font-size: var(--text-md); }
+  .clocks td { font-size: var(--text-sm); }
   .ix { grid-template-columns: minmax(0, 1fr); }
   .cards4 { grid-template-columns: minmax(0, 1fr); }
   .readout--xl .n { font-size: var(--text-2xl); }

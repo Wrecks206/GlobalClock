@@ -63,7 +63,9 @@ async function tide(c, now) {
   if (last) out.now = [sec(last[0]), r2(last[1])];
   if (htf && htf.MetYearAnnualFloodCount) {
     const by = {}; for (const x of htf.MetYearAnnualFloodCount) by[x.metYear] = x;
-    const years = Object.keys(by).map(Number), y1 = Math.max(...years);
+    // a met year runs May to April; leave out the one still under way
+    const d = new Date(now), done = d.getUTCMonth() >= 4 ? d.getUTCFullYear() - 1 : d.getUTCFullYear() - 2;
+    const years = Object.keys(by).map(Number), y1 = Math.min(Math.max(...years), done);
     const v = []; for (let y = 1950; y <= y1; y++) { const x = by[y]; v.push(!x || x.percent_completeness < 70 ? null : x.minCount + x.modCount + x.majCount); }
     out.days = { y0: 1950, v };
   }
@@ -80,6 +82,7 @@ async function stationDay(id, now) {
     rh: p.relativeHumidity ? p.relativeHumidity.value : null,
     wind: kmhToMph(p.windSpeed && p.windSpeed.value),
     gust: kmhToMph(p.windGust && p.windGust.value),
+    pcp: p.precipitationLastHour && p.precipitationLastHour.value != null ? p.precipitationLastHour.value / 25.4 : null,
   })).filter((o) => Number.isFinite(o.t)).sort((a, b) => a.t - b.t);
 }
 
@@ -143,6 +146,11 @@ async function fire(c, now) {
     out.alerts = alerts.features.map((f) => f.properties).filter((p) => keep.test(p.event) && !seen.has(p.event) && seen.add(p.event))
       .slice(0, 3).map((p) => [p.event, p.ends || p.expires || null]);
   }
+  // rain the station has measured in the last 24 hours (the largest last-hour report in each clock hour)
+  const hourly = {};
+  for (const o of obs) if (o.pcp != null && o.t > now - 864e5) { const h = Math.floor(o.t / 36e5); hourly[h] = Math.max(hourly[h] || 0, o.pcp); }
+  const wet = Object.entries(hourly).filter(([, v]) => v > 0);
+  if (wet.length) { out.rain24 = r2(wet.reduce((a, [, v]) => a + v, 0)); out.rainAt = Math.max(...wet.map(([h]) => +h)) * 3600 + 3600; }
   if (rain && rain.data) {
     const rows = rain.data.map((d) => [d[0], d[1] === 'T' ? 0 : num(d[1]), num(d[2])]);
     for (let i = rows.length - 1; i >= 0; i--) if (rows[i][1] != null && rows[i][1] >= 0.1) { out.soak = { date: rows[i][0], amt: rows[i][1] }; break; }

@@ -17,6 +17,7 @@ const decks = data('decks.json');
 const config = data('config.json');
 const geo = data('geo.json');
 const explainers = data('explainers.json');
+const instruments = data('instruments.json');
 // The date as it is in New York, where the footer is signed.
 const BUILD_DATE = process.env.BUILD_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
@@ -64,7 +65,7 @@ fs.copyFileSync(path.join(SITE, 'robots.txt'), path.join(OUT, 'robots.txt'));
   fs.writeFileSync(path.join(OUT, 'css', 'site.css'), head.join('\n') + '\n' + tokens + '\n' + base + '\n' + rest.join('\n'));
 }
 const V = {};
-for (const f of ['css/site.css', 'js/clock.js', 'js/find.js', 'js/map.js', 'js/news.js', 'js/learn.js', 'js/reveal.js']) V[f] = hash(fs.readFileSync(path.join(OUT, f)));
+for (const f of ['css/site.css', 'js/clock.js', 'js/find.js', 'js/map.js', 'js/news.js', 'js/learn.js', 'js/reveal.js', 'js/dial.js', 'js/now.js']) V[f] = hash(fs.readFileSync(path.join(OUT, f)));
 const asset = (f) => `/${f}?v=${V[f]}`;
 
 // ---------- chrome ----------
@@ -150,19 +151,106 @@ ${scripts.join('\n')}
 `;
 }
 
-// ---------- clock read-outs ----------
-// Without script each read-out holds its date in words; clock.js replaces it with live figures.
-function clockAttrs(c, extra = '') {
-  const k = c.clock;
-  if (k.mode === 'rate') return `data-clock data-mode="rate" data-per="${k.per}" data-tz="-6" data-unit="${esc(k.unit)}"${extra}`;
-  return `data-clock data-mode="${k.mode}" data-at="${k.at}"${k.after ? ` data-after="${esc(k.after)}"` : ''}${extra}`;
-}
-function clockFallback(c) {
-  const k = c.clock;
-  if (k.mode === 'rate') return `<span class="u">one every ${k.per} minutes</span>`;
-  return `<span class="u">${k.mode === 'since' ? 'since' : 'until'} ${k.at.slice(0, 4)}</span>`;
-}
 const pauseBtn = '<button class="textbtn" type="button" data-clock-toggle aria-pressed="false" hidden>Pause the clocks</button>';
+
+// ---------- the live dials ----------
+// Each city's clock is an instrument (site/data/instruments.json) drawn by js/dial.js from
+// /api/live/<city>. The page carries the figures that do not change (flood lines, records, the
+// sea-level trend) so the sheet reads in full before the feed answers, and without script.
+const YEAR_NOW = Number(BUILD_DATE.slice(0, 4)) + (Number(BUILD_DATE.slice(5, 7)) - 0.5) / 12;
+const ft1 = (v) => (v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(1);
+const yr = (d) => d.slice(0, 4);
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const AGENCY = { tide: 'NOAA tide gauge', heat: 'NWS station', fire: 'NWS station', river: 'NWS river gauge', drought: 'U.S. Drought Monitor', land: 'NOAA tide gauge' };
+function dialRows(c, d) {
+  const row = (k, dd, read, extra = '') => `<div><dt>${esc(k)}</dt><dd${read ? ` data-read="${read}"` : ''}${extra}>${dd}</dd></div>`;
+  const live = '<span class="dial__wait">reading the feed</span>';
+  const rows = [];
+  if (d.type === 'tide') {
+    const rise = Math.round(d.trend * (YEAR_NOW - 1950.5) / 10);
+    rows.push(row('Next high tide', live, 'next'));
+    rows.push(row('Flooding starts at', `${ft1(d.flood)} ft`));
+    rows.push(row('Highest on record', `${ft1(d.record[0])} ft, ${esc(d.record[2])}, ${yr(d.record[1])}`));
+    rows.push(row(d.trendNote ? `Sea level at ${d.trendNote} since 1950` : 'Sea level since 1950', `${rise} in higher`, 'rise'));
+  } else if (d.type === 'heat') {
+    rows.push(row('Last 24 hours', live, 'day'));
+    rows.push(row('Normal for the date', live, 'normal'));
+    rows.push(row('Record for the date', live, 'record'));
+    rows.push(row(`Days at ${d.hot}° or more this year`, live, 'hot'));
+    rows.push(row('This year so far', live, 'rank'));
+  } else if (d.type === 'fire') {
+    rows.push(row('Since a soaking rain', `${live}<span class="dial__sub" data-read="soakdate"></span>`, 'soak'));
+    rows.push(row('Wind now', live, 'wind'));
+    rows.push(row('Alerts', live, 'alerts'));
+    rows.push(row('Rain since 1 October', live, 'wy'));
+  } else if (d.type === 'river') {
+    const flood = d.flood[1] != null ? d.flood[1] : d.flood[0];
+    if (d.unit === 'cfs') rows.push(row('Flow now', live, 'now'));
+    else rows.push(row('Flood stage', `${flood} ft`));
+    const top = d.crests[0];
+    if (top) rows.push(row('Highest on record', `${top[1]} ft, ${top[2] ? esc(top[2]) + ', ' : ''}${yr(top[0])}`));
+    if (d.low) rows.push(row('Lowest on record', `${ft1(d.low[0][1])} ft, ${yr(d.low[0][0])}`));
+    rows.push(d.fc ? row('Forecast', live, 'fc') : row('Highest in 30 days', live, 'peak'));
+    if (d.crests.length >= 5) rows.push(row('The five highest crests', d.crests.map((x) => yr(x[0])).join(', ')));
+  } else if (d.type === 'drought') {
+    rows.push(row('Abnormally dry or worse', live, 'd0'));
+    rows.push(row('Worst week since 2000', `${d.peak[1]}%, July 2012`, 'peak'));
+    rows.push(row('2024 at its worst', live, 'p24'));
+    rows.push(row('Map of the week of', live, 'week'));
+  } else if (d.type === 'land') {
+    const rise = Math.round(d.trend * (YEAR_NOW - 1950.5) / 10);
+    rows.push(row('Lost since 1 January', live, 'count'));
+    rows.push(row(`Tide at ${d.name}`, live, 'gauge'));
+    rows.push(row('Sea level there since 1950', `${rise} in higher`));
+  }
+  const k = c.clock;
+  if (k.mode === 'countdown' && Date.parse(k.at) - Date.parse(BUILD_DATE) < 400 * 864e5 && Date.parse(k.at) > Date.parse(BUILD_DATE) - 60 * 864e5) {
+    rows.push(row(cap(k.label.replace(/^until /, '')), `${fmtDate(k.at)}`, 'countdown', ` data-countdown="${k.at}" data-after="in force since ${fmtDate(k.at)}"`));
+  }
+  return rows.join('\n');
+}
+const dialTitle = (d) => d.title;
+const READS = { tide: 'Tide gauge', heat: 'Weather station', fire: 'Fire weather', river: 'River gauge', drought: 'Drought map', land: 'Land loss' };
+function dialDesc(c, d) {
+  return { tide: `A 24-hour dial of the water level at ${d.name}, with the next eight hours predicted and the same tide on 1950’s sea level dashed beneath it.`,
+    heat: `A 24-hour dial of the temperature at ${d.name}, against the normal range for the date.`,
+    fire: `A 24-hour dial of the humidity in ${d.name}, with wind gusts as ticks and the red-flag dry zone shaded.`,
+    river: `A 36-day dial of ${d.name}: 30 days measured, then the forecast, against flood stage.`,
+    drought: `One ring a year since 2000 of the share of ${d.state} in drought.`,
+    land: 'A dial that turns once every 100 minutes, the time coastal Louisiana takes to lose about one football field of land.' }[d.type];
+}
+function dialFeed(d) {
+  const id = { tide: d.station, heat: d.nws, fire: d.nws, river: d.lid, drought: '', land: d.station }[d.type];
+  if (d.type === 'drought') return `<a href="${esc(d.src)}" rel="noopener">U.S. Drought Monitor</a>, every Thursday`;
+  if (d.type === 'land') return `Tide: <a href="${esc(d.src)}" rel="noopener">NOAA gauge ${d.station}</a>`;
+  if (d.type === 'heat' || d.type === 'fire') return `<a href="${esc(d.src)}" rel="noopener">NWS ${id}</a> and NOAA’s climate record`;
+  return `Live from <a href="${esc(d.src)}" rel="noopener">${AGENCY[d.type]} ${id}</a>`;
+}
+function dialSheet(c, opts = {}) {
+  const d = instruments[c.slug];
+  const id = opts.mini ? '-' + c.slug : '';
+  const cfg = { tz: d.tz, flood: d.flood, trend: d.trend, unit: d.unit, low: d.low, per: d.per, state: d.state, name: d.name };
+  const strip = d.type === 'tide' ? `<div class="dial__strip">
+<p class="dial__striphead">High-tide flood days a year${d.daysStation ? ' at Mayport' : ''}, NOAA’s count since 1950</p>
+<svg viewBox="0 0 400 66" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+<p class="dial__stripfoot"><span data-read="days0"></span><span data-read="days1"></span></p>
+</div>` : '';
+  const h = opts.mini ? 'h3' : 'h2';
+  const rows = opts.mini ? '' : dialRows(c, d);
+  return `<figure class="sheet dial dial--${d.type}${opts.mini ? ' dial--mini' : ''}" data-dial="${c.slug}" data-type="${d.type}" aria-labelledby="dial-h${id}">
+<script type="application/json">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>
+<div class="sheet__head"><${h} class="sheet__title" id="dial-h${id}">${opts.mini ? `<a href="/city/${c.slug}">${esc(c.name)}</a>` : esc(dialTitle(d))}</${h}><span class="sheet__date" data-dial-status>Live</span></div>
+<div class="dial__body">
+<svg class="dial__svg" viewBox="0 0 400 400" role="img" aria-labelledby="dial-desc${id}"><desc id="dial-desc${id}">${esc(dialDesc(c, d))}</desc><circle cx="200" cy="200" r="192" class="dial__rim"/><circle cx="200" cy="200" r="60" class="dial__hub"/></svg>
+${opts.mini ? '' : `<dl class="dial__read">
+${rows}
+</dl>`}
+</div>
+${opts.mini ? '' : strip}
+<p class="dial__off" data-dial-off hidden>The live feed did not answer. The record figures still stand; the dial will try again in five minutes.</p>
+${opts.mini ? '' : `<figcaption class="sheet__foot"><span>${dialFeed(d)}</span>${pauseBtn}</figcaption>`}
+</figure>`;
+}
 
 // ---------- home ----------
 function home() {
@@ -262,10 +350,9 @@ ${pins}
 <aside class="sheet map__panel" data-panel aria-label="The selected city’s clock">
 <p class="panel__city" data-p="city">${esc(ny.name)}, ${ny.state}</p>
 <p class="panel__risk" data-p="risk">${esc(ny.riskLabel)}</p>
-<p class="readout readout--l panel__clock" role="timer" ${clockAttrs(ny, ' data-label-for="panel-label" data-next="panel-next"')}>${clockFallback(ny)}</p>
-<p class="panel__label" id="panel-label" data-p="label">${esc(ny.clock.label)}</p>
-<p class="panel__next" data-p="nextline" hidden>Next one in <span class="num" id="panel-next">00:00</span></p>
-<p class="panel__means" data-p="means">${esc(ny.clock.means)}</p>
+<p class="panel__label" data-p="label">${esc(instruments[ny.slug].title)}</p>
+<p class="readout readout--l panel__clock" data-p="reading" data-now="${ny.slug}">\u2026</p>
+<p class="panel__means" data-p="means">Floods at ${ft1(instruments[ny.slug].flood)} ft. ${Math.round(instruments[ny.slug].trend * (YEAR_NOW - 1950.5) / 10)} in higher since 1950.</p>
 <p class="panel__go"><a data-p="go" href="/city/${ny.slug}">Open the ${esc(ny.short)} clock</a></p>
 </aside>
 </div>
@@ -277,20 +364,8 @@ ${pins}
 <div class="container">
 <div class="headsplit"><h2 id="pair-h">New York and New Orleans.</h2><p class="lead">Where this project started: rising water, sinking land.</p></div>
 <div class="pair">
-<article class="sheet">
-<div class="sheet__head"><h3 class="sheet__title">${esc(ny.name)}</h3><span class="sheet__date">${esc(ny.riskLabel)}</span></div>
-<p class="readout readout--xl panel__clock" role="timer" ${clockAttrs(ny)}>${clockFallback(ny)}</p>
-<p class="panel__label">${esc(ny.clock.label)}</p>
-<p class="pair__fact">Expected by the 2050s: 14 to 19 more inches.</p>
-<p class="pair__go"><a href="/city/${ny.slug}">Open the New York clock</a></p>
-</article>
-<article class="sheet">
-<div class="sheet__head"><h3 class="sheet__title">${esc(no.name)}</h3><span class="sheet__date">${esc(no.riskLabel)}</span></div>
-<p class="readout readout--xl readout--accent panel__clock" role="timer" ${clockAttrs(no, ' data-next="pair-next"')}>${clockFallback(no)}</p>
-<p class="panel__label">${esc(no.clock.label)}; the next one goes in <span class="num" id="pair-next">100:00</span></p>
-<p class="pair__fact">Lost from 1932 to 2016: about 2,006 square miles.</p>
-<p class="pair__go"><a href="/city/${no.slug}">Open the New Orleans clock</a></p>
-</article>
+${dialSheet(ny, { mini: true })}
+${dialSheet(no, { mini: true })}
 </div>
 </div>
 </section>
@@ -348,14 +423,16 @@ ${pickCards}
 </section>`;
   return page({
     route: '/', title: `Global Warming Clock: live climate clocks for ${cities.length} US cities`,
-    desc: `Live, cited countdowns for the 1.5°C carbon budget and ${cities.length} American cities, from New York’s rising harbor to Phoenix’s heat.`,
+    desc: `Live, cited clocks for the 1.5°C carbon budget and ${cities.length} American cities, each read from its own tide gauge, weather station or river gauge.`,
     body, current: '', og: 'home',
     scripts: [
       '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="__SRI_THREE__" crossorigin="anonymous" defer></script>',
       '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="__SRI_ORBIT__" crossorigin="anonymous" defer></script>',
+      `<script src="${asset('js/now.js')}" defer></script>`,
       `<script src="${asset('js/map.js')}" defer></script>`,
       `<script src="${asset('js/reveal.js')}" defer></script>`,
       `<script src="${asset('js/news.js')}" defer></script>`,
+      `<script src="${asset('js/dial.js')}" defer></script>`,
     ],
   });
 }
@@ -402,7 +479,7 @@ function related(c) {
   const same = cities.filter((x) => x.slug !== c.slug && group(x.risk) === g);
   const rest = cities.filter((x) => x.slug !== c.slug && group(x.risk) !== g);
   const pick = [...same, ...rest].slice(0, 3);
-  return pick.map((x, i) => `<tr><th scope="row"><a href="/city/${x.slug}">${esc(x.name)}</a></th><td>${esc(x.riskLabel)}</td><td class="num"><span ${clockAttrs(x, ' data-compact')}>${clockFallback(x)}</span></td></tr>`).join('\n');
+  return pick.map((x, i) => `<tr><th scope="row"><a href="/city/${x.slug}">${esc(x.name)}</a></th><td>${READS[instruments[x.slug].type]}</td><td class="num"><span data-now="${x.slug}">\u2026</span></td></tr>`).join('\n');
 }
 function cityPage(c) {
   const k = c.clock;
@@ -427,14 +504,7 @@ ${g.facts.map(fact).join('\n')}
 <p class="lead">${esc(c.lede)}</p>
 <div class="actions"><a class="btn btn--primary" href="${share}" rel="noopener">Share on LinkedIn</a><a class="btn" href="#sources">Sources</a></div>
 </div>
-<figure class="sheet" aria-labelledby="city-clock">
-<div class="sheet__head"><h2 class="sheet__title" id="city-clock">${esc(c.name)}, ${c.state}</h2><span class="sheet__date">${esc(c.riskLabel)}</span></div>
-<p class="readout readout--xl readout--accent panel__clock" role="timer" ${clockAttrs(c, ` data-label-for="clock-label"${k.mode === 'rate' ? ' data-next="clock-next"' : ''}`)}>${clockFallback(c)}</p>
-<p class="panel__label" id="clock-label">${esc(k.label)}</p>
-${k.mode === 'rate' ? '<p class="panel__next">Next one in <span class="num" id="clock-next">100:00</span></p>' : ''}
-<p class="panel__means">${esc(k.means)}${sup(k.src)}</p>
-<figcaption class="sheet__foot sheet__foot--end">${pauseBtn}</figcaption>
-</figure>
+${dialSheet(c)}
 </div>
 </section>
 
@@ -443,7 +513,7 @@ ${bars(c)}
 <section class="section" aria-labelledby="more-h">
 <div class="container">
 <div class="headsplit"><h2 id="more-h">Clocks like this one.</h2><p class="lead"><a href="/cities">See all ${cities.length} clocks</a></p></div>
-<table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">What it counts</th><th scope="col" class="num">Clock</th></tr></thead><tbody>
+<table class="clocks clocks--wide"><thead><tr><th scope="col">City</th><th scope="col">Reads</th><th scope="col" class="num">Now</th></tr></thead><tbody>
 ${related(c)}
 </tbody></table>
 </div>
@@ -457,7 +527,7 @@ ${srcs}
 </ol>
 </div>
 </section>`;
-  return page({ route: '/city/' + c.slug, title: `${c.name}: ${c.h1.replace(/\.$/, '')} | Global Warming Clock`, desc: `${c.lede} A live, cited climate clock for ${c.name}.`, body, current: 'cities', og: c.slug, scripts: [`<script src="${asset('js/reveal.js')}" defer></script>`] });
+  return page({ route: '/city/' + c.slug, title: `${c.name}: ${c.h1.replace(/\.$/, '')} | Global Warming Clock`, desc: `${c.lede} A live, cited climate clock for ${c.name}.`, body, current: 'cities', og: c.slug, scripts: [`<script src="${asset('js/reveal.js')}" defer></script>`, `<script src="${asset('js/now.js')}" defer></script>`, `<script src="${asset('js/dial.js')}" defer></script>`] });
 }
 
 // ---------- explainers ----------
@@ -504,11 +574,11 @@ ${srcs}
 function citiesPage() {
   const sections = GROUPS.map(([g, title], gi) => {
     const list = cities.filter((c) => group(c.risk) === g).sort((a, z) => a.short.localeCompare(z.short));
-    const rows = list.map((c) => `<tr><th scope="row"><a href="/city/${c.slug}">${esc(c.name)}</a><span class="clocks__st">${c.state}</span></th><td>${esc(c.riskLabel)}</td><td class="num"><span ${clockAttrs(c, ' data-compact')}>${clockFallback(c)}</span></td></tr>`).join('\n');
+    const rows = list.map((c) => `<tr><th scope="row"><a href="/city/${c.slug}">${esc(c.name)}</a><span class="clocks__st">${c.state}</span></th><td>${READS[instruments[c.slug].type]}</td><td class="num"><span data-now="${c.slug}">\u2026</span></td></tr>`).join('\n');
     return `<section class="${gi ? 'section' : 'section--s'}" id="${g}" aria-labelledby="g-${g}">
 <div class="container">
 <div class="headsplit"><h2 id="g-${g}">${title}.</h2><p class="lead">${list.length} cities.</p></div>
-<table class="clocks clocks--wide clocks--all"><thead><tr><th scope="col">City</th><th scope="col">What it counts</th><th scope="col" class="ta-r">Clock</th></tr></thead><tbody>
+<table class="clocks clocks--wide clocks--all"><thead><tr><th scope="col">City</th><th scope="col">Reads</th><th scope="col" class="ta-r">Now</th></tr></thead><tbody>
 ${rows}
 </tbody></table>
 </div>
@@ -517,11 +587,11 @@ ${rows}
   const body = `<section class="hero hero--short" aria-labelledby="h1">
 <div class="container headsplit headsplit--hero">
 <h1 id="h1">Every clock, live.</h1>
-<div class="headsplit__aside"><p class="lead">${cities.length} cities, sorted by what each one faces.</p><div class="actions">${pauseBtn}</div></div>
+<div class="headsplit__aside"><p class="lead">${cities.length} cities, each read from its own tide gauge, weather station or river gauge.</p></div>
 </div>
 </section>
 ${sections}`;
-  return page({ route: '/cities', title: `Every clock: ${cities.length} US cities, live | Global Warming Clock`, desc: `Live climate clocks for ${cities.length} American cities, grouped by rising seas, floods, heat, fire and drought.`, body, current: 'cities', og: 'cities' });
+  return page({ route: '/cities', title: `Every clock: ${cities.length} US cities, live | Global Warming Clock`, desc: `Live climate clocks for ${cities.length} American cities, grouped by rising seas, floods, heat, fire and drought.`, body, current: 'cities', og: 'cities', scripts: [`<script src="${asset('js/now.js')}" defer></script>`] });
 }
 
 // ---------- learn ----------
@@ -769,11 +839,11 @@ function about() {
 
 <section class="section" aria-labelledby="kinds-h">
 <div class="container">
-<div class="headsplit"><h2 id="kinds-h">Three kinds of city clock.</h2></div>
+<div class="headsplit"><h2 id="kinds-h">How a city dial reads.</h2></div>
 <div class="rows facts">
-<div><div class="rows__key"><p class="fact__n">2050s</p><p class="fact__k">Countdown</p></div><div class="rows__body"><p>Time until a dated projection, like <a href="/city/boston">Boston’s</a> 21 inches in the 2050s.</p></div></div>
-<div><div class="rows__key"><p class="fact__n">100 min</p><p class="fact__k">Counter</p></div><div class="rows__body"><p>A measured rate run from 1 January, like <a href="/city/new-orleans">Louisiana’s</a> football field of coast.</p></div></div>
-<div><div class="rows__key"><p class="fact__n">108°F</p><p class="fact__k">Since</p></div><div class="rows__body"><p>Time since a record the city lived through, like <a href="/city/seattle">Seattle’s</a> heat dome.</p></div></div>
+<div><div class="rows__key"><p class="fact__n">24 h</p><p class="fact__k">Tide and weather</p></div><div class="rows__body"><p>The last day at a NOAA or NWS gauge, now at the top.</p></div></div>
+<div><div class="rows__key"><p class="fact__n">36 d</p><p class="fact__k">Rivers</p></div><div class="rows__body"><p>Thirty days at an NWS river gauge, then its forecast.</p></div></div>
+<div><div class="rows__key"><p class="fact__n">1 yr</p><p class="fact__k">Drought and land</p></div><div class="rows__body"><p>Ohio’s drought in yearly rings; Louisiana’s lost field.</p></div></div>
 </div>
 </div>
 </section>

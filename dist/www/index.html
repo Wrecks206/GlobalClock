@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Global Warming Clock: live climate clocks for 48 US cities</title>
-<meta name="description" content="Live, cited countdowns for the 1.5°C carbon budget and 48 American cities, from New York’s rising harbor to Phoenix’s heat.">
+<meta name="description" content="Live, cited clocks for the 1.5°C carbon budget and 48 American cities, each read from its own tide gauge, weather station or river gauge.">
 <link rel="canonical" href="__ORIGIN__/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Global Warming Clock">
 <meta property="og:title" content="Global Warming Clock: live climate clocks for 48 US cities">
-<meta property="og:description" content="Live, cited countdowns for the 1.5°C carbon budget and 48 American cities, from New York’s rising harbor to Phoenix’s heat.">
+<meta property="og:description" content="Live, cited clocks for the 1.5°C carbon budget and 48 American cities, each read from its own tide gauge, weather station or river gauge.">
 <meta property="og:url" content="__ORIGIN__/">
 <meta property="og:image" content="__ORIGIN__/img/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/hanken-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=9e6cda6774">
+<link rel="stylesheet" href="/css/site.css?v=515a51e40a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -114,10 +114,9 @@
 <aside class="sheet map__panel" data-panel aria-label="The selected city’s clock">
 <p class="panel__city" data-p="city">New York City, NY</p>
 <p class="panel__risk" data-p="risk">Floods</p>
-<p class="readout readout--l panel__clock" role="timer" data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00" data-label-for="panel-label" data-next="panel-next"><span class="u">until 2050</span></p>
-<p class="panel__label" id="panel-label" data-p="label">until the 2050s begin</p>
-<p class="panel__next" data-p="nextline" hidden>Next one in <span class="num" id="panel-next">00:00</span></p>
-<p class="panel__means" data-p="means">Above the 1995 to 2014 average: the middle of the city climate panel’s range.</p>
+<p class="panel__label" data-p="label">The tide at the Battery</p>
+<p class="readout readout--l panel__clock" data-p="reading" data-now="new-york">…</p>
+<p class="panel__means" data-p="means">Floods at 7.2 ft. 9 in higher since 1950.</p>
 <p class="panel__go"><a data-p="go" href="/city/new-york">Open the New York clock</a></p>
 </aside>
 </div>
@@ -129,20 +128,28 @@
 <div class="container">
 <div class="headsplit"><h2 id="pair-h">New York and New Orleans.</h2><p class="lead">Where this project started: rising water, sinking land.</p></div>
 <div class="pair">
-<article class="sheet">
-<div class="sheet__head"><h3 class="sheet__title">New York City</h3><span class="sheet__date">Floods</span></div>
-<p class="readout readout--xl panel__clock" role="timer" data-clock data-mode="countdown" data-at="2050-01-01T00:00:00-05:00"><span class="u">until 2050</span></p>
-<p class="panel__label">until the 2050s begin</p>
-<p class="pair__fact">Expected by the 2050s: 14 to 19 more inches.</p>
-<p class="pair__go"><a href="/city/new-york">Open the New York clock</a></p>
-</article>
-<article class="sheet">
-<div class="sheet__head"><h3 class="sheet__title">New Orleans</h3><span class="sheet__date">Land loss</span></div>
-<p class="readout readout--xl readout--accent panel__clock" role="timer" data-clock data-mode="rate" data-per="100" data-tz="-6" data-unit="football fields" data-next="pair-next"><span class="u">one every 100 minutes</span></p>
-<p class="panel__label">of coastal Louisiana lost since 1 January; the next one goes in <span class="num" id="pair-next">100:00</span></p>
-<p class="pair__fact">Lost from 1932 to 2016: about 2,006 square miles.</p>
-<p class="pair__go"><a href="/city/new-orleans">Open the New Orleans clock</a></p>
-</article>
+<figure class="sheet dial dial--tide dial--mini" data-dial="new-york" data-type="tide" aria-labelledby="dial-h-new-york">
+<script type="application/json">{"tz":"America/New_York","flood":7.2,"trend":1.16,"name":"the Battery"}</script>
+<div class="sheet__head"><h3 class="sheet__title" id="dial-h-new-york"><a href="/city/new-york">New York City</a></h3><span class="sheet__date" data-dial-status>Live</span></div>
+<div class="dial__body">
+<svg class="dial__svg" viewBox="0 0 400 400" role="img" aria-labelledby="dial-desc-new-york"><desc id="dial-desc-new-york">A 24-hour dial of the water level at the Battery, with the next eight hours predicted and the same tide on 1950’s sea level dashed beneath it.</desc><circle cx="200" cy="200" r="192" class="dial__rim"/><circle cx="200" cy="200" r="60" class="dial__hub"/></svg>
+
+</div>
+
+<p class="dial__off" data-dial-off hidden>The live feed did not answer. The record figures still stand; the dial will try again in five minutes.</p>
+
+</figure>
+<figure class="sheet dial dial--land dial--mini" data-dial="new-orleans" data-type="land" aria-labelledby="dial-h-new-orleans">
+<script type="application/json">{"tz":"America/Chicago","trend":3.59,"per":100,"name":"Grand Isle"}</script>
+<div class="sheet__head"><h3 class="sheet__title" id="dial-h-new-orleans"><a href="/city/new-orleans">New Orleans</a></h3><span class="sheet__date" data-dial-status>Live</span></div>
+<div class="dial__body">
+<svg class="dial__svg" viewBox="0 0 400 400" role="img" aria-labelledby="dial-desc-new-orleans"><desc id="dial-desc-new-orleans">A dial that turns once every 100 minutes, the time coastal Louisiana takes to lose about one football field of land.</desc><circle cx="200" cy="200" r="192" class="dial__rim"/><circle cx="200" cy="200" r="60" class="dial__hub"/></svg>
+
+</div>
+
+<p class="dial__off" data-dial-off hidden>The live feed did not answer. The record figures still stand; the dial will try again in five minutes.</p>
+
+</figure>
 </div>
 </div>
 </section>
@@ -260,12 +267,14 @@
 <p class="foot__legal">News summaries drafted by AI. Figures checked 1 December 2026.</p>
 </div>
 </footer>
-<script src="/js/clock.js?v=6bc44f9831" defer></script>
+<script src="/js/clock.js?v=9b66baf230" defer></script>
 <script src="/js/find.js?v=5a388ede30" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous" defer></script>
-<script src="/js/map.js?v=5f8009641d" defer></script>
+<script src="/js/now.js?v=5463bd8bb7" defer></script>
+<script src="/js/map.js?v=b7e91abecb" defer></script>
 <script src="/js/reveal.js?v=3bd3843b3c" defer></script>
 <script src="/js/news.js?v=91095810b0" defer></script>
+<script src="/js/dial.js?v=36f772eb22" defer></script>
 </body>
 </html>
