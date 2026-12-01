@@ -600,9 +600,11 @@ function learn() {
   const deckData = JSON.stringify(decks.map((d) => ({ ...d, quizlet: config.quizlet[d.id] || '' }))).replace(/</g, '\\u003c');
   const tabs = decks.map((d, i) => `<button class="deck__tab" type="button" role="tab" id="tab-${d.id}" aria-selected="${i === 0}" aria-controls="deck-card"${i ? ' tabindex="-1"' : ''}>${esc(d.title)}<span class="num">${d.cards.length}</span></button>`).join('\n');
   const lists = decks.map((d) => `<h3 class="qlist__h">${esc(d.title)}</h3><ul class="qlist">${d.cards.map((c) => `<li><p class="qlist__q">${esc(c.q)}</p><p>${esc(c.a)}</p><p class="card__src">Source: <a href="${esc(c.src.u)}" rel="noopener">${esc(c.src.t)}</a></p></li>`).join('')}</ul>`).join('\n');
+  // the "On Quizlet" column appears once at least one set is published (config.json, quizlet)
+  const anySet = decks.some((d) => (config.quizlet[d.id] || '').trim());
   const qrows = decks.map((d) => {
     const id = (config.quizlet[d.id] || '').trim();
-    return `<tr><th scope="row">${esc(d.title)}</th><td class="num" data-label="Cards">${d.cards.length}</td><td data-label="Get it"><button class="textbtn" type="button" data-copy="${d.id}" hidden>Copy for Quizlet</button> <a href="/quizlet/${d.id}.tsv" download>Download</a></td><td data-label="On Quizlet">${id ? `<a href="https://quizlet.com/${encodeURIComponent(id)}/flashcards" rel="noopener">Open the set</a>` : '<span class="muted">Coming soon</span>'}</td></tr>`;
+    return `<tr><th scope="row">${esc(d.title)}</th><td class="num" data-label="Cards">${d.cards.length}</td><td data-label="Get it"><button class="textbtn" type="button" data-copy="${d.id}" hidden>Copy for Quizlet</button> <a href="/quizlet/${d.id}.tsv" download>Download</a></td>${anySet ? `<td data-label="On Quizlet">${id ? `<a href="https://quizlet.com/${encodeURIComponent(id)}/flashcards" rel="noopener">Open the set</a>` : '<span class="muted">Not yet</span>'}</td>` : ''}</tr>`;
   }).join('\n');
   const body = `<section class="hero hero--short" aria-labelledby="h1">
 <div class="container headsplit headsplit--hero">
@@ -665,7 +667,7 @@ ${explainerCards()}
 <div class="container">
 <div class="headsplit"><h2 id="ql-h">Take it to Quizlet.</h2><p class="lead">Paste a copied deck into Quizlet’s import box.</p></div>
 <table class="table qtable">
-<thead><tr><th scope="col">Deck</th><th scope="col" class="ta-r">Cards</th><th scope="col">Get it</th><th scope="col">On Quizlet</th></tr></thead>
+<thead><tr><th scope="col">Deck</th><th scope="col" class="ta-r">Cards</th><th scope="col">Get it</th>${anySet ? '<th scope="col">On Quizlet</th>' : ''}</tr></thead>
 <tbody>
 ${qrows}
 </tbody>
